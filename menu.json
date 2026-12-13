@@ -1642,6 +1642,26 @@
        "sizeEn": "",
        "price": 200,
        "hidden": false
+      },
+      {
+       "name": "Tequila Silver",
+       "nameEn": "Tequila Silver",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Tequila Chocolate",
+       "nameEn": "Tequila Chocolate",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 250,
+       "hidden": false
       }
      ]
     },
@@ -1713,16 +1733,6 @@
        "hidden": false
       },
       {
-       "name": "Tequila Silver",
-       "nameEn": "Tequila Silver",
-       "desc": "Olmeca Silver",
-       "descEn": "Olmeca Silver",
-       "size": "",
-       "sizeEn": "",
-       "price": 200,
-       "hidden": false
-      },
-      {
        "name": "Jäger Bomb",
        "nameEn": "Jäger Bomb",
        "desc": "Jägermeister e Red Bull",
@@ -1730,16 +1740,6 @@
        "size": "",
        "sizeEn": "",
        "price": 300,
-       "hidden": false
-      },
-      {
-       "name": "Tequila Chocolate",
-       "nameEn": "Tequila Chocolate",
-       "desc": "Olmeca Chocolate",
-       "descEn": "Olmeca Chocolate",
-       "size": "",
-       "sizeEn": "",
-       "price": 250,
        "hidden": false
       },
       {
