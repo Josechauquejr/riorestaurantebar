@@ -1,27 +1,49 @@
 // Servidor só para testar no computador: `npm run dev` e abrir http://localhost:3000
+// - /api/*  → as mesmas funções que correm na Vercel
+// - /admin  → o admin em React (Vite, com recarregamento automático)
+// - resto   → o site público (index.html, menu.json, imagens)
 // Sem BLOB_READ_WRITE_TOKEN, o menu gravado fica em .data/ (não vai para a Vercel).
-// Defina a palavra-passe local com: $env:ADMIN_PASSWORD="teste"; npm run dev
+// Palavra-passe local: "teste", ou outra com: $env:ADMIN_PASSWORD="..."; npm run dev
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
+import { createServer as createVite } from "vite";
 
 const PORT = Number(process.env.PORT) || 3000;
 process.env.ADMIN_PASSWORD ||= "teste";
-const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".png": "image/png", ".pdf": "application/pdf", ".js": "text/javascript" };
+const ROOT = process.cwd();
+const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".pdf": "application/pdf", ".svg": "image/svg+xml" };
 const API = { menu: "./api/menu.js", login: "./api/login.js", history: "./api/history.js" };
+const PRIVATE = /[\\/](\.data|\.git|node_modules|lib|api|admin-app|scripts|dist)([\\/]|$)/;
 
-http.createServer(async (req, res) => {
+const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
   const m = url.pathname.match(/^\/api\/(\w+)$/);
   if (m && API[m[1]]) return (await import(API[m[1]])).default(req, res);
+  if (url.pathname === "/admin" || url.pathname === "/admin.html") { res.writeHead(302, { Location: "/admin/" }); return res.end(); }
+  if (url.pathname.startsWith("/admin/") || url.pathname.startsWith("/@") || url.pathname.startsWith("/node_modules/"))
+    return vite.middlewares(req, res);
+
   let p = decodeURIComponent(url.pathname);
   if (p === "/") p = "/index.html";
   else if (!extname(p)) p += ".html";
-  const file = normalize(join(process.cwd(), p));
-  if (!file.startsWith(process.cwd()) || /[\\/](\.data|node_modules|lib|api)[\\/]/.test(file.slice(process.cwd().length))) { res.statusCode = 404; return res.end(); }
+  const file = normalize(join(ROOT, p));
+  if (!file.startsWith(ROOT) || PRIVATE.test(file.slice(ROOT.length))) { res.statusCode = 404; return res.end("404"); }
   try {
     const body = await readFile(file);
     res.setHeader("Content-Type", TYPES[extname(file)] || "application/octet-stream");
     res.end(body);
   } catch { res.statusCode = 404; res.end("404"); }
-}).listen(PORT, () => console.log(`http://localhost:${PORT}  (admin: /admin, palavra-passe: ${process.env.ADMIN_PASSWORD})`));
+});
+
+const vite = await createVite({
+  configFile: "admin-app/vite.config.js",
+  server: { middlewareMode: true, hmr: { server } },
+  appType: "spa",
+});
+
+server.on("error", err => {
+  if (err.code !== "EADDRINUSE") throw err;
+  console.error(`\nA porta ${PORT} já está ocupada: o servidor do menu já está a correr noutro terminal.\nPare-o lá com Ctrl+C, ou use outra porta: $env:PORT="3001"; npm run dev\n`);
+  process.exit(1);
+}).listen(PORT, () => console.log(`\n  Site:  http://localhost:${PORT}\n  Admin: http://localhost:${PORT}/admin  (palavra-passe: ${process.env.ADMIN_PASSWORD})\n`));
