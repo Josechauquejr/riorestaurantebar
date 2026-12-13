@@ -51,3 +51,16 @@ export const device = {
   setPending: m => write("rio-pending", m),
   clearPending: () => localStorage.removeItem("rio-pending"),
 };
+
+// Entrar sem rede: depois de uma entrada com rede guarda-se só uma impressão (SHA-256) da palavra-passe.
+// Sem rede, aceita-se a mesma palavra-passe neste aparelho; o servidor volta a confirmá-la ao publicar.
+const PW_KEY = "rio-pw-check";
+async function digest(pw) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("rio-admin:" + pw));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+export const offlineLogin = {
+  remember: async pw => { try { localStorage.setItem(PW_KEY, await digest(pw)); } catch { /* sem crypto: sem entrada offline */ } },
+  check: async pw => { const h = localStorage.getItem(PW_KEY); return !!h && h === (await digest(pw).catch(() => "")); },
+  available: () => !!localStorage.getItem(PW_KEY),
+};

@@ -30,6 +30,7 @@ Cache e memória do aparelho:
 - O menu vem sempre da rede primeiro; sem rede, usa a última cópia guardada.
 - Uma alteração feita sem rede fica guardada no aparelho e é publicada sozinha quando a rede voltar, mesmo que a app seja fechada pelo meio.
 - Quando há uma versão nova da app, aparece "Há uma versão nova → Atualizar".
+- Entrar sem rede: depois da primeira entrada com internet, o mesmo aparelho aceita a palavra-passe sem rede (guarda só uma impressão SHA-256, nunca a palavra-passe em texto). Só o Histórico precisa de internet.
 
 O service worker só existe na versão compilada. Para testar a app instalável no computador: `npm run preview`.
 

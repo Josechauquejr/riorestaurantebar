@@ -18,7 +18,7 @@ export default function HistoryScreen({ sync, onRetry, act }) {
       <TopBar title="Histórico" sync={sync} onRetry={onRetry} />
       {state.loading ? <><div className="skel" /><div className="skel" /><div className="skel" /></>
         : state.err ? (
-          <State kind={state.err.status === 0 ? "offline" : "error"} title="Não foi possível ver o histórico" text={state.err.message}>
+          <State kind={state.err.status === 0 ? "offline" : "error"} title={state.err.status === 0 ? "O histórico precisa de internet" : "Não foi possível ver o histórico"} text={state.err.status === 0 ? "As versões estão guardadas no servidor. O resto da app funciona sem rede." : state.err.message}>
             <button type="button" className="btn primary" onClick={load}><RefreshCw size={18} />Tentar de novo</button>
           </State>
         ) : !state.list.length ? (

@@ -1,7 +1,7 @@
 const LOGO = import.meta.env.BASE_URL + "rio-logo.png";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LayoutGrid, EyeOff, History, Ellipsis, Plus, Pencil, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Trash2, FolderPlus, RefreshCw, LogIn, RotateCcw } from "lucide-react";
-import { auth, device, login, loadMenu, saveMenu, getVersion } from "./api.js";
+import { auth, device, offlineLogin, login, loadMenu, saveMenu, getVersion } from "./api.js";
 import { State } from "./ui/Illustration.jsx";
 import Toast from "./ui/Toast.jsx";
 import Confirm from "./ui/Confirm.jsx";
@@ -29,14 +29,19 @@ function Login({ onIn, notice }) {
   async function submit(e) {
     e.preventDefault(); if (!pw) return;
     setBusy(true); setErr(null);
-    try { await login(pw); auth.set(pw, keep); onIn(); }
-    catch (x) { setErr(x); setBusy(false); }
+    try { await login(pw); await offlineLogin.remember(pw); auth.set(pw, keep); onIn(); }
+    catch (x) {
+      // Sem rede: entra se for a mesma palavra-passe já usada neste aparelho
+      if (x.status === 0 && await offlineLogin.check(pw)) { auth.set(pw, keep); return onIn(true); }
+      if (x.status === 0 && !offlineLogin.available()) x = Object.assign(new Error("A primeira entrada neste aparelho precisa de internet. Depois já dá para entrar sem rede."), { status: 0 });
+      setErr(x); setBusy(false);
+    }
   }
   return (
     <main className="login">
       <form onSubmit={submit}>
         {err ? <State kind={err.status === 0 ? "offline" : "lock"} title={err.status === 0 ? "Sem ligação" : err.status === 401 ? "Palavra-passe errada" : "Entrar no admin"}
-            text={err.status === 0 ? "Verifique a internet e tente de novo." : err.status === 401 ? "Confirme as letras e tente de novo." : err.message} />
+            text={err.status === 0 ? (err.message.startsWith("A primeira") ? err.message : "Palavra-passe diferente da última usada neste aparelho. Com internet, tente de novo.") : err.status === 401 ? "Confirme as letras e tente de novo." : err.message} />
           : <><div className="logo"><img src={LOGO} alt="Rio Restaurante & Bar" /></div><h1>Admin do menu</h1><p>Rio Restaurante &amp; Bar</p></>}
         <label className="field"><span>Palavra-passe</span><input className="input" type="password" value={pw} onChange={e => setPw(e.target.value)} autoComplete="current-password" autoFocus /></label>
         <label className="keep"><input type="checkbox" checked={keep} onChange={e => setKeep(e.target.checked)} />Manter sessão neste aparelho</label>
@@ -229,7 +234,7 @@ export default function App() {
   }
 
   // ---------- Ecrãs ----------
-  if (!authed) return <Login notice={notice} onIn={() => { setNotice(""); setAuthed(true); }} />;
+  if (!authed) return <Login notice={notice} onIn={off => { setNotice(""); setAuthed(true); if (off) showToast("Entrou sem rede. As alterações são publicadas quando a internet voltar."); }} />;
   if (loadErr) return <main className="app"><div className="screen" style={{ paddingTop: "12vh" }}>
     <State kind={loadErr.status === 0 ? "offline" : "error"} title={loadErr.status === 0 ? "Sem ligação" : "Não foi possível abrir o menu"} text={loadErr.message}>
       <button type="button" className="btn primary" onClick={load}><RefreshCw size={18} />Tentar de novo</button>
