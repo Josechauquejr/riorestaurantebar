@@ -1239,6 +1239,36 @@
        "sizeEn": "",
        "price": 400,
        "hidden": false
+      },
+      {
+       "name": "Maracujá Tonic",
+       "nameEn": "Passion Fruit Tonic",
+       "desc": "Tanqueray, polpa de maracujá, gomos de laranja e tónica",
+       "descEn": "Tanqueray, passion fruit pulp, orange segments and tonic",
+       "size": "",
+       "sizeEn": "",
+       "price": 450,
+       "hidden": false
+      },
+      {
+       "name": "Tia Tonic",
+       "nameEn": "Tia Tonic",
+       "desc": "Beefeater Pink, frutos vermelhos, chá vermelho, framboesas e tónica",
+       "descEn": "Beefeater Pink, red berries, rooibos tea, raspberries and tonic",
+       "size": "",
+       "sizeEn": "",
+       "price": 500,
+       "hidden": false
+      },
+      {
+       "name": "Kiwi Tonic",
+       "nameEn": "Kiwi Tonic",
+       "desc": "Gin Bombay, polpa de kiwi e tónica",
+       "descEn": "Bombay gin, kiwi pulp and tonic",
+       "size": "",
+       "sizeEn": "",
+       "price": 600,
+       "hidden": false
       }
      ]
     },
@@ -1596,6 +1626,16 @@
       {
        "name": "Absolut",
        "nameEn": "Absolut",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "1818",
+       "nameEn": "1818",
        "desc": "",
        "descEn": "",
        "size": "",
