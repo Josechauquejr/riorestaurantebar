@@ -219,12 +219,12 @@ export default function App() {
       try { m = await loadMenuJson(); } catch (e) { return showToast(e.message, null, true); }
       // Mantém o esgotado/disponível de hoje em cada item que já existe (pelo nome): o menu.json traz
       // os pratos e preços, o admin sabe o que acabou agora.
-      const key = s => String(s).trim().toLowerCase();
+      const key = it => String(it.name).trim().toLowerCase() + "|" + String(it.size || "").trim().toLowerCase();
       const now = new Map();
-      menuRef.current.groups.forEach(G => G.categories.forEach(C => C.items.forEach(it => now.set(key(it.name), !!it.hidden))));
+      menuRef.current.groups.forEach(G => G.categories.forEach(C => C.items.forEach(it => now.set(key(it), !!it.hidden))));
       let added = 0;
-      m.groups.forEach(G => G.categories.forEach(C => C.items.forEach(it => { if (now.has(key(it.name))) it.hidden = now.get(key(it.name)); else added++; })));
-      const names = new Set(); m.groups.forEach(G => G.categories.forEach(C => C.items.forEach(it => names.add(key(it.name)))));
+      m.groups.forEach(G => G.categories.forEach(C => C.items.forEach(it => { if (now.has(key(it))) it.hidden = now.get(key(it)); else added++; })));
+      const names = new Set(); m.groups.forEach(G => G.categories.forEach(C => C.items.forEach(it => names.add(key(it)))));
       const gone = [...now.keys()].filter(k => !names.has(k)).length;
       const cats = m.groups.reduce((s, G) => s + G.categories.length, 0);
       const items = m.groups.reduce((s, G) => s + G.categories.reduce((t, C) => t + C.items.length, 0), 0);

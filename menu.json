@@ -60,7 +60,7 @@
        "hidden": false
       },
       {
-       "name": "Entrada do dia",
+       "name": "Petisco de Dia",
        "nameEn": "Starter of the day",
        "desc": "Pergunte ao empregado qual é a de hoje",
        "descEn": "Ask your waiter what today's starter is",
@@ -77,6 +77,16 @@
        "size": "",
        "sizeEn": "",
        "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Camarão ao alinho",
+       "nameEn": "Garlic prawns",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 350,
        "hidden": false
       }
      ]
@@ -202,6 +212,16 @@
        "hidden": false
       },
       {
+       "name": "Camarão TM",
+       "nameEn": "Prawns TM",
+       "desc": "Camarão grelhado",
+       "descEn": "Grilled prawns",
+       "size": "",
+       "sizeEn": "",
+       "price": 2220,
+       "hidden": false
+      },
+      {
        "name": "Lulas",
        "nameEn": "Squid",
        "desc": "Lulas grelhadas",
@@ -226,8 +246,8 @@
        "nameEn": "Red fish",
        "desc": "Peixe grelhado",
        "descEn": "Grilled fish",
-       "size": "650 g",
-       "sizeEn": "650 g",
+       "size": "600 g",
+       "sizeEn": "600 g",
        "price": 1150,
        "hidden": false
       },
@@ -248,7 +268,7 @@
        "descEn": "Grilled grouper",
        "size": "450 g",
        "sizeEn": "450 g",
-       "price": 1050,
+       "price": 1150,
        "hidden": false
       },
       {
@@ -280,11 +300,11 @@
       {
        "name": "Prego no prato",
        "nameEn": "Prego steak plate",
-       "desc": "Bife em molho, servido no prato",
-       "descEn": "Steak in sauce, served on a plate",
+       "desc": "Bife em molho, com ovo e salada, servido no prato",
+       "descEn": "Steak in sauce, with egg and salad, served on a plate",
        "size": "",
        "sizeEn": "",
-       "price": 500,
+       "price": 650,
        "hidden": false
       },
       {
@@ -529,13 +549,23 @@
        "hidden": false
       },
       {
-       "name": "Dry lemon",
-       "nameEn": "Dry lemon",
+       "name": "Ginger ale",
+       "nameEn": "Ginger ale",
        "desc": "",
        "descEn": "",
        "size": "",
        "sizeEn": "",
        "price": 110,
+       "hidden": false
+      },
+      {
+       "name": "Dry lemon Fitch & Leedes",
+       "nameEn": "Dry lemon Fitch & Leedes",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
        "hidden": false
       },
       {
@@ -1103,7 +1133,7 @@
        "descEn": "",
        "size": "",
        "sizeEn": "",
-       "price": 1900,
+       "price": 2200,
        "hidden": false
       }
      ]
@@ -1581,7 +1611,7 @@
        "hidden": false
       },
       {
-       "name": "Tia Tonic",
+       "name": "Tea Tonic",
        "nameEn": "Tia Tonic",
        "desc": "Beefeater Pink, frutos vermelhos, chá vermelho, framboesas e tónica",
        "descEn": "Beefeater Pink, red berries, rooibos tea, raspberries and tonic",
@@ -1812,16 +1842,6 @@
        "hidden": false
       },
       {
-       "name": "Jägermeister",
-       "nameEn": "Jägermeister",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 220,
-       "hidden": false
-      },
-      {
        "name": "Bacardi Branco",
        "nameEn": "Bacardi Branco",
        "desc": "",
@@ -1892,6 +1912,16 @@
        "size": "",
        "sizeEn": "",
        "price": 300,
+       "hidden": false
+      },
+      {
+       "name": "Jägermeister",
+       "nameEn": "Jägermeister",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 220,
        "hidden": false
       },
       {
