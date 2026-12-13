@@ -579,16 +579,6 @@
        "hidden": false
       },
       {
-       "name": "Sumo natural",
-       "nameEn": "Fresh juice",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 400,
-       "hidden": false
-      },
-      {
        "name": "Sumol",
        "nameEn": "Sumol",
        "desc": "",
@@ -616,6 +606,42 @@
        "size": "",
        "sizeEn": "",
        "price": 200,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Sumos naturais",
+     "nameEn": "Fresh juices",
+     "items": [
+      {
+       "name": "Sumo do dia",
+       "nameEn": "Juice of the day",
+       "desc": "Fruta da época",
+       "descEn": "Seasonal fruit",
+       "size": "",
+       "sizeEn": "",
+       "price": 400,
+       "hidden": false
+      },
+      {
+       "name": "Get Started",
+       "nameEn": "Get Started",
+       "desc": "Laranja e cenoura",
+       "descEn": "Orange and carrot",
+       "size": "",
+       "sizeEn": "",
+       "price": 350,
+       "hidden": false
+      },
+      {
+       "name": "A Must",
+       "nameEn": "A Must",
+       "desc": "Maçã e ananás",
+       "descEn": "Apple and pineapple",
+       "size": "",
+       "sizeEn": "",
+       "price": 400,
        "hidden": false
       }
      ]
