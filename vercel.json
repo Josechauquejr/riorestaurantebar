@@ -72,5 +72,10 @@
       "destination": "/admin/",
       "permanent": false
     }
-  ]
+  ],
+  "functions": {
+    "api/menu.js": {
+      "includeFiles": "menu.json"
+    }
+  }
 }

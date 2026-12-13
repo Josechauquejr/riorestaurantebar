@@ -5,7 +5,7 @@ import { State } from "../ui/Illustration.jsx";
 import { InstallCard } from "../ui/Install.jsx";
 import { GROUP_ICONS, catIcon, norm, plural } from "../icons.jsx";
 
-export default function MenuScreen({ menu, curG, setCurG, sync, onRetry, go, act }) {
+export default function MenuScreen({ menu, curG, setCurG, sync, onRetry, go, act, admin }) {
   const [q, setQ] = useState("");
   const [searching, setSearching] = useState(false);
   const G = menu.groups[curG];
@@ -36,7 +36,7 @@ export default function MenuScreen({ menu, curG, setCurG, sync, onRetry, go, act
           <div className="section-t"><span>{plural(results.length, "resultado", "resultados")}</span></div>
           <div className="items">
             {results.slice(0, 60).map(({ it, g, c, i, C }) => (
-              <ItemRow key={`${g}.${c}.${i}`} it={it} sub={C.name} onEdit={() => act.editItem(g, c, i)} onToggle={on => act.toggle(g, c, i, on)} />
+              <ItemRow key={`${g}.${c}.${i}`} it={it} sub={C.name} onEdit={admin ? () => act.editItem(g, c, i) : undefined} onToggle={on => act.toggle(g, c, i, on)} />
             ))}
           </div>
         </> : <State kind="search" title="Nada encontrado" text={`Não há nada com “${q.trim()}”. Experimente outra palavra, em português ou inglês.`}>
@@ -44,7 +44,7 @@ export default function MenuScreen({ menu, curG, setCurG, sync, onRetry, go, act
         </State>
       ) : !menu.groups.length ? (
         <State kind="default" title="O menu está vazio" text="Comece por criar um grupo, por exemplo “Comida”.">
-          <button type="button" className="btn primary" onClick={act.addGroup}><Plus size={18} />Novo grupo</button>
+          {admin && <button type="button" className="btn primary" onClick={act.addGroup}><Plus size={18} />Novo grupo</button>}
         </State>
       ) : <>
         <div className="chips" role="tablist" aria-label="Grupos">
@@ -56,7 +56,7 @@ export default function MenuScreen({ menu, curG, setCurG, sync, onRetry, go, act
 
         <div className="section-t">
           <span>{G.name} · {plural(G.categories.length, "categoria", "categorias")}</span>
-          <MoreButton label={`Opções do grupo ${G.name}`} onClick={() => act.groupOptions(curG)} />
+          {admin && <MoreButton label={`Opções do grupo ${G.name}`} onClick={() => act.groupOptions(curG)} />}
         </div>
 
         {G.categories.length ? (
@@ -72,11 +72,11 @@ export default function MenuScreen({ menu, curG, setCurG, sync, onRetry, go, act
                   <ChevronRight className="chev" size={22} />
                 </button>);
             })}
-            <button type="button" className="addcard" onClick={() => act.addCategory(curG)}><FolderPlus size={20} />Nova categoria em {G.name}</button>
+            {admin && <button type="button" className="addcard" onClick={() => act.addCategory(curG)}><FolderPlus size={20} />Nova categoria em {G.name}</button>}
           </div>
         ) : (
           <State kind="empty" title={`${G.name} ainda não tem categorias`} text="Crie a primeira e adicione logo os itens.">
-            <button type="button" className="btn primary" onClick={() => act.addCategory(curG)}><FolderPlus size={18} />Nova categoria</button>
+            {admin && <button type="button" className="btn primary" onClick={() => act.addCategory(curG)}><FolderPlus size={18} />Nova categoria</button>}
           </State>
         )}
       </>}

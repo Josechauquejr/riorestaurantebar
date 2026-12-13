@@ -3,7 +3,7 @@ import { State } from "../ui/Illustration.jsx";
 import { plural } from "../icons.jsx";
 
 // Tudo o que está esgotado num só sítio: voltar a ativar = interruptor + confirmação
-export default function HiddenScreen({ menu, sync, onRetry, go, act }) {
+export default function HiddenScreen({ menu, sync, onRetry, go, act, admin }) {
   const groups = [];
   menu.groups.forEach((G, g) => G.categories.forEach((C, c) => {
     const items = C.items.map((it, i) => ({ it, i })).filter(x => x.it.hidden);
@@ -21,7 +21,7 @@ export default function HiddenScreen({ menu, sync, onRetry, go, act }) {
           <section key={`${g}.${c}`}>
             <div className="section-t"><span>{G.name} · {C.name}</span></div>
             <div className="items">
-              {items.map(({ it, i }) => <ItemRow key={i} it={it} onEdit={() => act.editItem(g, c, i)} onToggle={on => act.toggle(g, c, i, on)} />)}
+              {items.map(({ it, i }) => <ItemRow key={i} it={it} onEdit={admin ? () => act.editItem(g, c, i) : undefined} onToggle={on => act.toggle(g, c, i, on)} />)}
             </div>
           </section>
         ))}

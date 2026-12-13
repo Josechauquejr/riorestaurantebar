@@ -36,10 +36,14 @@ export function ItemRow({ it, sub, onEdit, onToggle, flash }) {
   const line = sub ?? [it.size, it.desc].filter(Boolean).join(" · ");
   return (
     <div className={"irow" + (it.hidden ? " off" : "") + (flash ? " flash" : "")}>
-      <button type="button" className="irow-main" onClick={onEdit}>
+      {/* Garçom: sem editar, a linha é só informação */}
+      {onEdit ? <button type="button" className="irow-main" onClick={onEdit}>
         <b><span className="nm">{it.name}</span>{it.hidden && <span className="tag">Esgotado</span>}</b>
         {line && <small>{line}</small>}
-      </button>
+      </button> : <div className="irow-main">
+        <b><span className="nm">{it.name}</span>{it.hidden && <span className="tag">Esgotado</span>}</b>
+        {line && <small>{line}</small>}
+      </div>}
       <span className="price">{fmt(it.price)}<i>MT</i></span>
       <Toggle on={!it.hidden} onChange={onToggle} label={`${it.name}: disponível`} />
     </div>

@@ -1,7 +1,7 @@
 const LOGO = import.meta.env.BASE_URL + "rio-logo.png";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LayoutGrid, EyeOff, Eye, History, Ellipsis, Plus, Pencil, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Trash2, FolderPlus, RefreshCw, LogIn, RotateCcw } from "lucide-react";
-import { auth, device, offlineLogin, login, loadMenu, saveMenu, getVersion } from "./api.js";
+import { LayoutGrid, EyeOff, Eye, History, Ellipsis, Plus, Pencil, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Trash2, FolderPlus, RefreshCw, LogIn, RotateCcw, FileDown } from "lucide-react";
+import { auth, device, offlineLogin, login, loadMenu, loadMenuJson, saveMenu, getVersion } from "./api.js";
 import { State } from "./ui/Illustration.jsx";
 import Toast from "./ui/Toast.jsx";
 import Confirm from "./ui/Confirm.jsx";
@@ -29,10 +29,11 @@ function Login({ onIn, notice }) {
   async function submit(e) {
     e.preventDefault(); if (!pw) return;
     setBusy(true); setErr(null);
-    try { await login(pw); await offlineLogin.remember(pw); auth.set(pw, keep); onIn(); }
+    try { const { role = "admin" } = await login(pw); await offlineLogin.remember(pw, role); auth.set(pw, keep, role); onIn(); }
     catch (x) {
       // Sem rede: entra se for a mesma palavra-passe já usada neste aparelho
-      if (x.status === 0 && await offlineLogin.check(pw)) { auth.set(pw, keep); return onIn(true); }
+      const known = x.status === 0 && await offlineLogin.check(pw);
+      if (known) { auth.set(pw, keep, known); return onIn(true); }
       if (x.status === 0 && !offlineLogin.available()) x = Object.assign(new Error("A primeira entrada neste aparelho precisa de internet. Depois já dá para entrar sem rede."), { status: 0 });
       setErr(x); setBusy(false);
     }
@@ -40,9 +41,9 @@ function Login({ onIn, notice }) {
   return (
     <main className="login">
       <form onSubmit={submit}>
-        {err ? <State kind={err.status === 0 ? "offline" : "lock"} title={err.status === 0 ? "Sem ligação" : err.status === 401 ? "Palavra-passe errada" : "Entrar no admin"}
+        {err ? <State kind={err.status === 0 ? "offline" : "lock"} title={err.status === 0 ? "Sem ligação" : err.status === 401 ? "Palavra-passe errada" : "Entrar"}
             text={err.status === 0 ? (err.message.startsWith("A primeira") ? err.message : "Palavra-passe diferente da última usada neste aparelho. Com internet, tente de novo.") : err.status === 401 ? "Confirme as letras e tente de novo." : err.message} />
-          : <><div className="logo"><img src={LOGO} alt="Rio Restaurante & Bar" /></div><h1>Admin do menu</h1><p>Rio Restaurante &amp; Bar</p></>}
+          : <><div className="logo"><img src={LOGO} alt="Rio Restaurante & Bar" /></div><h1>Menu do Rio</h1><p>Administração e garçons</p></>}
         <label className="field"><span>Palavra-passe</span><input className="input" type="password" value={pw} onChange={e => setPw(e.target.value)} autoComplete="current-password" autoFocus /></label>
         <label className="keep"><input type="checkbox" checked={keep} onChange={e => setKeep(e.target.checked)} />Manter sessão neste aparelho</label>
         <button className="btn primary block" disabled={busy || !pw}>{busy ? <RefreshCw className="spin" size={19} /> : <LogIn size={19} />}{busy ? "A entrar…" : "Entrar"}</button>
@@ -53,6 +54,13 @@ function Login({ onIn, notice }) {
 
 export default function App() {
   const [authed, setAuthed] = useState(!!auth.get());
+  const [role, setRole] = useState(auth.role());
+  const admin = role === "admin";
+  useEffect(() => {
+    if (!authed) return;
+    setRole(auth.role());
+    login(auth.get()).then(r => { if (r.role) { auth.setRole(r.role); setRole(r.role); } }, () => {});
+  }, [authed]);
   const [notice, setNotice] = useState("");
   const [menu, setMenu] = useState(null);
   const [loadErr, setLoadErr] = useState(null);
@@ -84,7 +92,12 @@ export default function App() {
       while (pending.current) {
         const m = pending.current; pending.current = null;
         setSync("saving");
-        try { await saveMenu(m); device.saveMenu(m); }
+        try {
+          const r = await saveMenu(m);
+          const saved = r?.menu || m;
+          device.saveMenu(saved);
+          if (auth.role() !== "admin" && !pending.current) { menuRef.current = saved; setMenu(saved); }
+        }
         catch (e) {
           if (!pending.current) pending.current = m;
           setSync("error");
@@ -199,6 +212,14 @@ export default function App() {
       try { const m = await getVersion(v.id); commit(m, "Versão restaurada"); go("#/"); }
       catch (e) { if (e.status !== 401) showToast(e.message, null, true); }
     },
+    async importJson() {
+      let m;
+      try { m = await loadMenuJson(); } catch (e) { return showToast(e.message, null, true); }
+      const cats = m.groups.reduce((s, G) => s + G.categories.length, 0);
+      const items = m.groups.reduce((s, G) => s + G.categories.reduce((t, C) => t + C.items.length, 0), 0);
+      if (!await confirm({ title: "Importar o menu.json?", text: `O menu do site passa a ser o do menu.json: ${m.groups.length} grupos, ${cats} categorias e ${items} itens. O que foi mudado só aqui no admin perde-se. Pode desfazer logo a seguir ou voltar atrás no Histórico.`, ok: "Importar", Icon: FileDown, tone: "danger", illus: "history" })) return;
+      commit(m, "menu.json importado"); setCurG(0); go("#/");
+    },
   };
 
   // ---------- Submissões dos formulários ----------
@@ -252,7 +273,7 @@ export default function App() {
   if (!menu) return <main className="app"><div className="screen" style={{ paddingTop: 80 }}>{[0, 1, 2, 3, 4].map(k => <div key={k} className="skel" />)}</div></main>;
 
   const hiddenCount = menu.groups.reduce((n, G) => n + G.categories.reduce((s, C) => s + C.items.filter(x => x.hidden).length, 0), 0);
-  const common = { menu, sync, onRetry: retry, go, act };
+  const common = { menu, sync, onRetry: retry, go, act, admin };
   const tab = route[0] === "esgotados" ? "hidden" : route[0] === "historico" ? "history" : route[0] === "mais" ? "more" : "menu";
   const sheetItemCount = sheet?.kind === "item" && sheet.mode === "edit" ? menu.groups[sheet.at.g]?.categories[sheet.at.c]?.items.length ?? 0 : 0;
 
@@ -261,16 +282,16 @@ export default function App() {
       <main>
         {here ? <CategoryScreen {...common} g={here.g} c={here.c} flash={flash} />
           : tab === "hidden" ? <HiddenScreen {...common} />
-          : tab === "history" ? <HistoryScreen {...common} />
-          : tab === "more" ? <MoreScreen {...common} onLogout={async () => { if (await confirm({ title: "Sair do admin?", text: "Vai precisar da palavra-passe para voltar a entrar.", ok: "Sair", Icon: LogIn, tone: "danger", illus: "lock" })) { auth.clear(); setAuthed(false); setNotice(""); } }} />
+          : tab === "history" && admin ? <HistoryScreen {...common} />
+          : tab === "more" ? <MoreScreen {...common} onLogout={async () => { if (await confirm({ title: "Sair?", text: "Vai precisar da palavra-passe para voltar a entrar.", ok: "Sair", Icon: LogIn, tone: "danger", illus: "lock" })) { auth.clear(); setAuthed(false); setNotice(""); } }} />
           : <MenuScreen {...common} curG={Math.min(curG, Math.max(0, menu.groups.length - 1))} setCurG={setCurG} />}
       </main>
 
-      <div className="tabbar"><nav aria-label="Secções">
+      <div className={"tabbar" + (admin ? "" : " few")}><nav aria-label="Secções">
         <button type="button" className="tab" aria-current={tab === "menu" ? "page" : undefined} onClick={() => go("#/")}><LayoutGrid size={22} />Menu</button>
         <button type="button" className="tab" aria-current={tab === "hidden" ? "page" : undefined} onClick={() => go("#/esgotados")}><EyeOff size={22} />Esgotados{hiddenCount > 0 && <span className="badge">{hiddenCount}</span>}</button>
-        <button type="button" className="fab" aria-label="Adicionar" onClick={() => setSheet({ kind: "add", key: Date.now() })}><Plus size={28} strokeWidth={2.6} /></button>
-        <button type="button" className="tab" aria-current={tab === "history" ? "page" : undefined} onClick={() => go("#/historico")}><History size={22} />Histórico</button>
+        {admin && <button type="button" className="fab" aria-label="Adicionar" onClick={() => setSheet({ kind: "add", key: Date.now() })}><Plus size={28} strokeWidth={2.6} /></button>}
+        {admin && <button type="button" className="tab" aria-current={tab === "history" ? "page" : undefined} onClick={() => go("#/historico")}><History size={22} />Histórico</button>}
         <button type="button" className="tab" aria-current={tab === "more" ? "page" : undefined} onClick={() => go("#/mais")}><Ellipsis size={22} />Mais</button>
       </nav></div>
 

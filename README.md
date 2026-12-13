@@ -34,6 +34,21 @@ Cache e memória do aparelho:
 
 O service worker só existe na versão compilada. Para testar a app instalável no computador: `npm run preview`.
 
+## Garçons
+
+Há dois acessos, cada um com a sua palavra-passe:
+
+| Acesso | Variável na Vercel | O que pode fazer |
+|---|---|---|
+| Administrador | `ADMIN_PASSWORD` | Tudo: preços, itens, categorias, grupos, histórico |
+| Garçom | `WAITER_PASSWORD` | Ver o menu e marcar esgotado/disponível |
+
+O servidor garante isto: quando um garçom grava, só o interruptor esgotado/disponível é aceite; preços e itens ficam como estavam.
+
+Para instalar nos telemóveis dos garçons: no admin, **Mais → Cartaz com QR code** (`/admin/qr.html`), imprimir e afixar. O garçom lê o QR, instala a app e entra com a palavra-passe dos garçons.
+
+Localmente, a palavra-passe de garçom é `garcom`.
+
 ## Testar no computador
 
 ```

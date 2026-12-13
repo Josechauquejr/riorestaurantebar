@@ -16,9 +16,9 @@ export default defineConfig({
       includeAssets: ["icons/apple-touch-icon.png", "rio-logo.png"],
       manifest: {
         id: "/admin/",
-        name: "Rio Admin · Menu",
-        short_name: "Rio Admin",
-        description: "Gerir o menu do Rio Restaurante & Bar: preços, itens e o que está esgotado.",
+        name: "Rio · Menu da equipa",
+        short_name: "Rio Menu",
+        description: "Menu do Rio Restaurante & Bar para a equipa: consultar pratos e preços e marcar o que está esgotado.",
         lang: "pt-PT",
         start_url: "/admin/",
         scope: "/admin/",
@@ -40,8 +40,10 @@ export default defineConfig({
       workbox: {
         // Ficheiros da app guardados no aparelho na instalação: abre logo, mesmo sem rede
         globPatterns: ["**/*.{js,css,html,png,svg,ico,webmanifest}"],
+        globIgnores: ["qr.html", "qr-app.svg"],   // o cartaz não precisa de ficar guardado no telemóvel
         navigateFallback: "/admin/index.html",
         navigateFallbackAllowlist: [/^\/admin/],
+        navigateFallbackDenylist: [/qr\.html$/],   // o cartaz abre sempre a página verdadeira
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           // Menu: tenta a rede primeiro (dados frescos); sem rede, usa a última cópia guardada

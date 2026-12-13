@@ -1,9 +1,9 @@
-import { ExternalLink, LogOut, Layers, Plus, ChevronRight, Download, CircleCheck } from "lucide-react";
+import { ExternalLink, LogOut, Layers, Plus, ChevronRight, Download, CircleCheck, QrCode, UserRound, FileDown } from "lucide-react";
 import { useInstall } from "../ui/Install.jsx";
 import { TopBar } from "./common.jsx";
 import { GROUP_ICONS, plural } from "../icons.jsx";
 
-export default function MoreScreen({ menu, sync, onRetry, act, onLogout }) {
+export default function MoreScreen({ menu, sync, onRetry, act, onLogout, admin }) {
   const { pwa, available, install, sheet } = useInstall();
   return (
     <div className="screen">
@@ -14,6 +14,14 @@ export default function MoreScreen({ menu, sync, onRetry, act, onLogout }) {
         </a>
         {available && <button type="button" className="opt" onClick={install}><span className="tile sm"><Download size={19} /></span><span className="ct"><b>Instalar a app</b><small>Ícone no telemóvel, abre num toque e funciona sem rede</small></span><ChevronRight className="chev" size={19} /></button>}
         {pwa.installed && <div className="opt"><span className="tile sm"><CircleCheck size={19} /></span><span className="ct"><b>App instalada</b><small>Atualiza-se sozinha quando houver versão nova</small></span></div>}
+      </div>
+
+      {admin && <>
+      <div className="section-t"><span>Garçons</span></div>
+      <div className="opts">
+        <a className="opt" href={import.meta.env.BASE_URL + "qr.html"} target="_blank" rel="noopener">
+          <span className="tile sm"><QrCode size={19} /></span><span className="ct"><b>Cartaz com QR code</b><small>Para imprimir: os garçons leem e instalam a app</small></span><ChevronRight className="chev" size={19} />
+        </a>
       </div>
 
       <div className="section-t"><span>Grupos</span></div>
@@ -27,16 +35,29 @@ export default function MoreScreen({ menu, sync, onRetry, act, onLogout }) {
         <button type="button" className="addcard" onClick={act.addGroup}><Plus size={19} />Novo grupo</button>
       </div>
 
+      <div className="section-t"><span>Importar</span></div>
+      <div className="opts">
+        <button type="button" className="opt" onClick={act.importJson}>
+          <span className="tile sm"><FileDown size={19} /></span><span className="ct"><b>Importar menu.json</b><small>Publica no site o menu que está no código, em vez do atual</small></span><ChevronRight className="chev" size={19} />
+        </button>
+      </div>
+      </>}
+
       <div className="section-t"><span>Como usar</span></div>
-      <ol className="steps">
+      {admin ? <ol className="steps">
         <li><span><b>Acabou um prato?</b> Desligue o interruptor dele. Fica em “Esgotados”, de onde volta a ativá-lo no mesmo interruptor.</span></li>
         <li><span><b>Item novo?</b> Toque no <b>+</b>, depois “Novo item”, escreva nome e preço e toque em “Adicionar”.</span></li>
         <li><span><b>Errou?</b> Toque em “Desfazer” no aviso, ou volte a uma versão em “Histórico”.</span></li>
         <li><span>Tudo o que muda é publicado no site em segundos. Não há botão “Gravar”.</span></li>
-      </ol>
+      </ol> : <ol className="steps">
+        <li><span><b>Acabou um prato ou bebida?</b> Desligue o interruptor dele e confirme. Sai do menu dos clientes.</span></li>
+        <li><span><b>Voltou a haver?</b> Abra “Esgotados” e ligue o interruptor.</span></li>
+        <li><span><b>Preços e pratos novos</b> são mudados pelo responsável. Aqui pode consultá-los.</span></li>
+      </ol>}
 
       <div className="section-t"><span>Conta</span></div>
       <div className="opts">
+        <div className="opt"><span className="tile sm"><UserRound size={19} /></span><span className="ct"><b>{admin ? "Administrador" : "Garçom"}</b><small>{admin ? "Pode mudar tudo no menu" : "Vê o menu e marca o que está esgotado"}</small></span></div>
         <button type="button" className="opt danger" onClick={onLogout}><span className="tile sm"><LogOut size={19} /></span><span className="ct"><b>Sair</b></span></button>
       </div>
       {sheet}

@@ -241,3 +241,5 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.72)}
 .sync.offline i{background:var(--amber)}
 @media (max-width:380px){.promo .ct small{display:none}}
 @media (display-mode:standalone){.topbar{padding-top:calc(env(safe-area-inset-top) + 12px)}}
+/* Garçom: sem o botão + no meio, os separadores ficam distribuídos por igual */
+.tabbar.few nav{grid-template-columns:repeat(3,1fr)}

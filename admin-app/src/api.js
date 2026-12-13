@@ -1,9 +1,13 @@
 // Ligação ao servidor (/api). A palavra-passe fica guardada neste aparelho se a pessoa escolher "Manter sessão".
 const KEY = "rio-admin";
+const ROLE = "rio-role";
 export const auth = {
   get: () => localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || "",
-  set(pw, keep) { this.clear(); (keep ? localStorage : sessionStorage).setItem(KEY, pw); },
-  clear() { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); },
+  set(pw, keep, role = "admin") { this.clear(); const st = keep ? localStorage : sessionStorage; st.setItem(KEY, pw); st.setItem(ROLE, role); },
+  clear() { for (const st of [localStorage, sessionStorage]) { st.removeItem(KEY); st.removeItem(ROLE); } },
+  // "admin" muda tudo; "waiter" (garçom) só vê e marca esgotado/disponível
+  role: () => localStorage.getItem(ROLE) || sessionStorage.getItem(ROLE) || "admin",
+  setRole(role) { for (const st of [localStorage, sessionStorage]) if (st.getItem(KEY)) st.setItem(ROLE, role); },
 };
 
 export class ApiError extends Error {
@@ -39,6 +43,16 @@ export async function loadMenu() {
   return r.json();
 }
 
+// O menu.json do repositório (o que se edita no código), para o importar para o site
+export async function loadMenuJson() {
+  let r;
+  try { r = await fetch("/menu.json?t=" + Date.now(), { cache: "no-store" }); } catch { throw new ApiError(0, "Sem ligação à internet."); }
+  if (!r.ok) throw new ApiError(r.status, "Não foi possível ler o menu.json.");
+  const m = await r.json().catch(() => null);
+  if (!Array.isArray(m?.groups)) throw new ApiError(0, "O menu.json não é um menu válido.");
+  return m;
+}
+
 // Cópia do menu guardada neste aparelho (memória local):
 // - "rio-menu": a última versão publicada, para abrir sem rede;
 // - "rio-pending": alterações ainda não publicadas, para não se perderem se a app fechar sem rede.
@@ -60,7 +74,8 @@ async function digest(pw) {
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
 }
 export const offlineLogin = {
-  remember: async pw => { try { localStorage.setItem(PW_KEY, await digest(pw)); } catch { /* sem crypto: sem entrada offline */ } },
-  check: async pw => { const h = localStorage.getItem(PW_KEY); return !!h && h === (await digest(pw).catch(() => "")); },
-  available: () => !!localStorage.getItem(PW_KEY),
+  // Guarda { impressão: acesso } para cada palavra-passe já usada neste aparelho
+  remember: async (pw, role) => { try { const m = JSON.parse(localStorage.getItem(PW_KEY) || "{}"); if (typeof m !== "object") throw 0; m[await digest(pw)] = role; localStorage.setItem(PW_KEY, JSON.stringify(m)); } catch { try { localStorage.setItem(PW_KEY, JSON.stringify({ [await digest(pw)]: role })); } catch { /* sem crypto */ } } },
+  check: async pw => { try { const m = JSON.parse(localStorage.getItem(PW_KEY) || "{}"); return m[await digest(pw)] || null; } catch { return null; } },
+  available: () => { try { return Object.keys(JSON.parse(localStorage.getItem(PW_KEY) || "{}")).length > 0; } catch { return false; } },
 };

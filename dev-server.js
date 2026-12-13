@@ -14,6 +14,7 @@ const DIST = process.argv.includes("--dist");
 
 const PORT = Number(process.env.PORT) || 3000;
 process.env.ADMIN_PASSWORD ||= "teste";
+process.env.WAITER_PASSWORD ||= "garcom";
 const ROOT = process.cwd();
 const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".pdf": "application/pdf", ".svg": "image/svg+xml", ".js": "text/javascript", ".css": "text/css", ".webmanifest": "application/manifest+json" };
 const API = { menu: "./api/menu.js", login: "./api/login.js", history: "./api/history.js" };
@@ -58,4 +59,4 @@ server.on("error", err => {
   if (err.code !== "EADDRINUSE") throw err;
   console.error(`\nA porta ${PORT} já está ocupada: o servidor do menu já está a correr noutro terminal.\nPare-o lá com Ctrl+C, ou use outra porta: $env:PORT="3001"; npm run dev\n`);
   process.exit(1);
-}).listen(PORT, () => console.log(`\n  Site:  http://localhost:${PORT}\n  Admin: http://localhost:${PORT}/admin  (palavra-passe: ${process.env.ADMIN_PASSWORD})\n`));
+}).listen(PORT, () => console.log(`\n  Site:  http://localhost:${PORT}\n  Admin: http://localhost:${PORT}/admin  (admin: ${process.env.ADMIN_PASSWORD} · garçom: ${process.env.WAITER_PASSWORD})\n`));

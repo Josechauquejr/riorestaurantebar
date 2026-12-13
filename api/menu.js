@@ -1,7 +1,8 @@
 // GET  /api/menu  → menu atual (público). 404 se ainda não foi gravado nenhum: o site usa então /menu.json.
-// PUT  /api/menu  → grava um menu novo (precisa do cabeçalho x-admin-password).
+// PUT  /api/menu  → grava um menu novo (admin), ou só o esgotado/disponível (garçom).
 import { send, fail, readJson, HttpError } from "../lib/http.js";
-import { requireAdmin } from "../lib/auth.js";
+import { requireUser } from "../lib/auth.js";
+import { currentMenu, applyAvailability } from "../lib/waiter.js";
 import { cleanMenu } from "../lib/validate.js";
 import { loadMenu, saveMenu } from "../lib/store.js";
 
@@ -14,8 +15,15 @@ export default async function handler(req, res) {
       return send(res, 200, menu, { "Cache-Control": "public, max-age=0, s-maxage=10, stale-while-revalidate=60" });
     }
     if (req.method === "PUT") {
-      await requireAdmin(req);
-      const menu = cleanMenu(await readJson(req));
+      const role = await requireUser(req);
+      const sent = cleanMenu(await readJson(req));
+      let menu = sent;
+      if (role === "waiter") {
+        // Garçom: só o interruptor esgotado/disponível passa; o resto vem do menu gravado
+        const r = applyAvailability(await currentMenu(), sent);
+        menu = r.menu;
+        if (!r.changed) return send(res, 200, { ok: true, version: null, menu }, { "Cache-Control": "no-store" });
+      }
       const id = await saveMenu(menu);
       return send(res, 200, { ok: true, version: id, menu }, { "Cache-Control": "no-store" });
     }
