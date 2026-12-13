@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "node dev-server.js",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "preview": "npm run build && node dev-server.js --dist"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0",
@@ -17,6 +18,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.1",
-    "vite": "^8.4.2"
+    "vite": "^8.4.2",
+    "vite-plugin-pwa": "^2.0.0"
   }
 }

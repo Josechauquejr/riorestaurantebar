@@ -9,10 +9,13 @@ import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { createServer as createVite } from "vite";
 
+// npm run preview → serve o admin já compilado (dist/admin), com service worker e cache como na Vercel
+const DIST = process.argv.includes("--dist");
+
 const PORT = Number(process.env.PORT) || 3000;
 process.env.ADMIN_PASSWORD ||= "teste";
 const ROOT = process.cwd();
-const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".pdf": "application/pdf", ".svg": "image/svg+xml" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".pdf": "application/pdf", ".svg": "image/svg+xml", ".js": "text/javascript", ".css": "text/css", ".webmanifest": "application/manifest+json" };
 const API = { menu: "./api/menu.js", login: "./api/login.js", history: "./api/history.js" };
 const PRIVATE = /[\\/](\.data|\.git|node_modules|lib|api|admin-app|scripts|dist)([\\/]|$)/;
 
@@ -21,6 +24,15 @@ const server = http.createServer(async (req, res) => {
   const m = url.pathname.match(/^\/api\/(\w+)$/);
   if (m && API[m[1]]) return (await import(API[m[1]])).default(req, res);
   if (url.pathname === "/admin" || url.pathname === "/admin.html") { res.writeHead(302, { Location: "/admin/" }); return res.end(); }
+  if (DIST && url.pathname.startsWith("/admin/")) {
+    const rel = decodeURIComponent(url.pathname.slice("/admin/".length)) || "index.html";
+    const f = normalize(join(ROOT, "dist", "admin", rel));
+    if (!f.startsWith(join(ROOT, "dist", "admin"))) { res.statusCode = 404; return res.end("404"); }
+    const body = await readFile(f).catch(() => readFile(join(ROOT, "dist", "admin", "index.html")));
+    res.setHeader("Content-Type", TYPES[extname(f)] || TYPES[".html"]);
+    if (/sw.js$|.webmanifest$|index.html$/.test(f)) res.setHeader("Cache-Control", "no-cache");
+    return res.end(body);
+  }
   if (url.pathname.startsWith("/admin/") || url.pathname.startsWith("/@") || url.pathname.startsWith("/node_modules/"))
     return vite.middlewares(req, res);
 
@@ -36,7 +48,7 @@ const server = http.createServer(async (req, res) => {
   } catch { res.statusCode = 404; res.end("404"); }
 });
 
-const vite = await createVite({
+const vite = DIST ? null : await createVite({
   configFile: "admin-app/vite.config.js",
   server: { middlewareMode: true, hmr: { server } },
   appType: "spa",

@@ -38,3 +38,16 @@ export async function loadMenu() {
   if (!r.ok) throw new ApiError(r.status, "Não foi possível carregar o menu.");
   return r.json();
 }
+
+// Cópia do menu guardada neste aparelho (memória local):
+// - "rio-menu": a última versão publicada, para abrir sem rede;
+// - "rio-pending": alterações ainda não publicadas, para não se perderem se a app fechar sem rede.
+const read = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* memória cheia: segue sem cópia */ } };
+export const device = {
+  menu: () => read("rio-menu"),
+  saveMenu: m => write("rio-menu", m),
+  pending: () => read("rio-pending"),
+  setPending: m => write("rio-pending", m),
+  clearPending: () => localStorage.removeItem("rio-pending"),
+};

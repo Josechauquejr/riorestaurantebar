@@ -1,8 +1,10 @@
-import { ExternalLink, LogOut, Layers, Plus, ChevronRight } from "lucide-react";
+import { ExternalLink, LogOut, Layers, Plus, ChevronRight, Download, CircleCheck } from "lucide-react";
+import { useInstall } from "../ui/Install.jsx";
 import { TopBar } from "./common.jsx";
 import { GROUP_ICONS, plural } from "../icons.jsx";
 
 export default function MoreScreen({ menu, sync, onRetry, act, onLogout }) {
+  const { pwa, available, install, sheet } = useInstall();
   return (
     <div className="screen">
       <TopBar title="Mais" sync={sync} onRetry={onRetry} />
@@ -10,6 +12,8 @@ export default function MoreScreen({ menu, sync, onRetry, act, onLogout }) {
         <a className="opt" href="/" target="_blank" rel="noopener">
           <span className="tile sm"><ExternalLink size={19} /></span><span className="ct"><b>Ver o site</b><small>Como os clientes veem o menu</small></span>
         </a>
+        {available && <button type="button" className="opt" onClick={install}><span className="tile sm"><Download size={19} /></span><span className="ct"><b>Instalar a app</b><small>Ícone no telemóvel, abre num toque e funciona sem rede</small></span><ChevronRight className="chev" size={19} /></button>}
+        {pwa.installed && <div className="opt"><span className="tile sm"><CircleCheck size={19} /></span><span className="ct"><b>App instalada</b><small>Atualiza-se sozinha quando houver versão nova</small></span></div>}
       </div>
 
       <div className="section-t"><span>Grupos</span></div>
@@ -35,6 +39,7 @@ export default function MoreScreen({ menu, sync, onRetry, act, onLogout }) {
       <div className="opts">
         <button type="button" className="opt danger" onClick={onLogout}><span className="tile sm"><LogOut size={19} /></span><span className="ct"><b>Sair</b></span></button>
       </div>
+      {sheet}
     </div>
   );
 }

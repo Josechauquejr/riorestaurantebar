@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Search, X, ChevronRight, Plus, FolderPlus, EyeOff } from "lucide-react";
 import { TopBar, MoreButton, ItemRow } from "./common.jsx";
 import { State } from "../ui/Illustration.jsx";
+import { InstallCard } from "../ui/Install.jsx";
 import { GROUP_ICONS, catIcon, norm, plural } from "../icons.jsx";
 
 export default function MenuScreen({ menu, curG, setCurG, sync, onRetry, go, act }) {
@@ -19,6 +20,8 @@ export default function MenuScreen({ menu, curG, setCurG, sync, onRetry, go, act
     <div className="screen">
       <TopBar title="Menu" sync={sync} onRetry={onRetry}
         right={<button type="button" className="ib filled" aria-label="Procurar" onClick={() => { setSearching(s => !s); setQ(""); }}>{searching ? <X size={20} /> : <Search size={20} />}</button>} />
+
+      {!searching && <InstallCard />}
 
       {searching && (
         <div className="search">

@@ -227,3 +227,17 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.72)}
 .sheet .tile{background:var(--s1)}
 /* Com o botão "Novo item" fixo em baixo, o aviso sobe para não o tapar */
 .app:has(.dock) .toast{bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 84px)}
+
+/* ---------- App instalável ---------- */
+.promo{display:flex;align-items:center;gap:12px;padding:12px 6px 12px 12px;margin:4px 0 14px;border-radius:var(--r-card);background:var(--green-d);border:1px solid rgba(47,212,122,.22)}
+.promo .tile{background:rgba(47,212,122,.14)}
+.promo .ct{flex:1;min-width:0;display:grid;gap:2px}
+.promo .ct b{font-weight:700}
+.promo .ct small{font-size:12.5px;color:var(--muted)}
+.promo .btn{min-height:44px;padding:0 16px;font-size:14px}
+.promo.update{background:var(--s2);border-color:var(--line2)}
+.promo.update .tile{background:var(--s3);color:var(--cream)}
+.sync.offline{background:var(--amber-d);color:var(--amber)}
+.sync.offline i{background:var(--amber)}
+@media (max-width:380px){.promo .ct small{display:none}}
+@media (display-mode:standalone){.topbar{padding-top:calc(env(safe-area-inset-top) + 12px)}}

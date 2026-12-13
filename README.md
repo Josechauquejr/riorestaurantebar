@@ -17,6 +17,22 @@ Menu digital (PT/EN) com um admin, pensado para o telemóvel, para editar itens,
 
 Cada publicação guarda uma versão. As últimas 60 ficam no **Histórico** do admin, para se poder voltar atrás.
 
+## App no telemóvel
+
+O admin é uma app instalável (PWA):
+
+- **Android (Chrome):** abrir `/admin` e tocar em **Instalar** no cartão do Menu (ou em Mais → Instalar a app). O ícone do Rio fica no ecrã do telemóvel.
+- **iPhone (Safari):** Partilhar → Adicionar ao ecrã principal (a app mostra estes passos).
+
+Cache e memória do aparelho:
+
+- Os ficheiros da app ficam guardados no telemóvel: abre logo, mesmo sem rede.
+- O menu vem sempre da rede primeiro; sem rede, usa a última cópia guardada.
+- Uma alteração feita sem rede fica guardada no aparelho e é publicada sozinha quando a rede voltar, mesmo que a app seja fechada pelo meio.
+- Quando há uma versão nova da app, aparece "Há uma versão nova → Atualizar".
+
+O service worker só existe na versão compilada. Para testar a app instalável no computador: `npm run preview`.
+
 ## Testar no computador
 
 ```

@@ -1,6 +1,7 @@
+const LOGO = import.meta.env.BASE_URL + "rio-logo.png";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LayoutGrid, EyeOff, History, Ellipsis, Plus, Pencil, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Trash2, FolderPlus, RefreshCw, LogIn, RotateCcw } from "lucide-react";
-import { auth, login, loadMenu, saveMenu, getVersion } from "./api.js";
+import { auth, device, login, loadMenu, saveMenu, getVersion } from "./api.js";
 import { State } from "./ui/Illustration.jsx";
 import Toast from "./ui/Toast.jsx";
 import Confirm from "./ui/Confirm.jsx";
@@ -36,7 +37,7 @@ function Login({ onIn, notice }) {
       <form onSubmit={submit}>
         {err ? <State kind={err.status === 0 ? "offline" : "lock"} title={err.status === 0 ? "Sem ligação" : err.status === 401 ? "Palavra-passe errada" : "Entrar no admin"}
             text={err.status === 0 ? "Verifique a internet e tente de novo." : err.status === 401 ? "Confirme as letras e tente de novo." : err.message} />
-          : <><div className="logo"><img src="/rio-logo.png" alt="Rio Restaurante & Bar" /></div><h1>Admin do menu</h1><p>Rio Restaurante &amp; Bar</p></>}
+          : <><div className="logo"><img src={LOGO} alt="Rio Restaurante & Bar" /></div><h1>Admin do menu</h1><p>Rio Restaurante &amp; Bar</p></>}
         <label className="field"><span>Palavra-passe</span><input className="input" type="password" value={pw} onChange={e => setPw(e.target.value)} autoComplete="current-password" autoFocus /></label>
         <label className="keep"><input type="checkbox" checked={keep} onChange={e => setKeep(e.target.checked)} />Manter sessão neste aparelho</label>
         <button className="btn primary block" disabled={busy || !pw}>{busy ? <RefreshCw className="spin" size={19} /> : <LogIn size={19} />}{busy ? "A entrar…" : "Entrar"}</button>
@@ -64,12 +65,6 @@ export default function App() {
   const hideToast = useCallback(() => setToast(null), []);
   const confirm = opts => new Promise(res => setAsk({ ...opts, res }));
 
-  // ---------- Carregar ----------
-  const load = useCallback(() => {
-    setLoadErr(null); setMenu(null);
-    loadMenu().then(m => { menuRef.current = m; setMenu(m); setCurGState(g => (g < m.groups.length ? g : 0)); }, setLoadErr);
-  }, []);
-  useEffect(() => { if (authed) load(); }, [authed, load]);
   useEffect(() => {
     const out = () => { auth.clear(); setAuthed(false); setNotice("A sessão terminou. Entre de novo."); };
     addEventListener("rio:logout", out); return () => removeEventListener("rio:logout", out);
@@ -84,7 +79,7 @@ export default function App() {
       while (pending.current) {
         const m = pending.current; pending.current = null;
         setSync("saving");
-        try { await saveMenu(m); }
+        try { await saveMenu(m); device.saveMenu(m); }
         catch (e) {
           if (!pending.current) pending.current = m;
           setSync("error");
@@ -92,16 +87,38 @@ export default function App() {
           return;
         }
       }
+      device.clearPending();
+      setToast(t => (t?.bad ? null : t));   // o aviso de erro sai quando volta a publicar
       setSync("ok");
     } finally { busy.current = false; }
   }, []);
+
+  // ---------- Carregar ----------
+  // Se ficaram alterações por publicar neste aparelho (app fechada sem rede), essas ganham e são enviadas.
+  // Sem rede, usa a última cópia do menu guardada no aparelho.
+  const load = useCallback(() => {
+    setLoadErr(null); setMenu(null);
+    const show = m => { menuRef.current = m; setMenu(m); setCurGState(g => (g < m.groups.length ? g : 0)); };
+    const waiting = device.pending();
+    if (waiting) {
+      show(waiting); pending.current = waiting; flush();
+      showToast("Havia alterações por publicar neste aparelho. A enviar…");
+      return;
+    }
+    loadMenu().then(m => { device.saveMenu(m); show(m); }, err => {
+      const saved = device.menu();
+      if (!saved) return setLoadErr(err);
+      show(saved); showToast("Sem ligação: está a ver a última cópia guardada neste aparelho.", null, true);
+    });
+  }, [flush]);
+  useEffect(() => { if (authed) load(); }, [authed, load]);
   useEffect(() => { const on = () => { if (pending.current) flush(); }; addEventListener("online", on); return () => removeEventListener("online", on); }, [flush]);
-  useEffect(() => { const f = e => { if (pending.current || busy.current) { e.preventDefault(); e.returnValue = ""; } }; addEventListener("beforeunload", f); return () => removeEventListener("beforeunload", f); }, []);
   const retry = () => { if (!pending.current) pending.current = menuRef.current; flush(); };
 
   function commit(next, msg, { undo = true } = {}) {
     const prev = menuRef.current;
     menuRef.current = next; setMenu(next);
+    device.setPending(next);   // guardado no aparelho até estar publicado: não se perde se a app fechar
     pending.current = next; flush();
     if (msg) showToast(msg, undo ? { label: "Desfazer", run: () => commit(prev, "Desfeito", { undo: false }) } : null);
   }
