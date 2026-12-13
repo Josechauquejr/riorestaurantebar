@@ -43,7 +43,7 @@ export default defineConfig({
         globIgnores: ["qr.html", "qr-app.svg"],   // o cartaz não precisa de ficar guardado no telemóvel
         navigateFallback: "/admin/index.html",
         navigateFallbackAllowlist: [/^\/admin/],
-        navigateFallbackDenylist: [/qr\.html$/],   // o cartaz abre sempre a página verdadeira
+        navigateFallbackDenylist: [/\/qr(\.html)?$/],   // o cartaz abre sempre a página verdadeira
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           // Menu: tenta a rede primeiro (dados frescos); sem rede, usa a última cópia guardada

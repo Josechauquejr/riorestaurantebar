@@ -26,7 +26,8 @@ const server = http.createServer(async (req, res) => {
   if (m && API[m[1]]) return (await import(API[m[1]])).default(req, res);
   if (url.pathname === "/admin" || url.pathname === "/admin.html") { res.writeHead(302, { Location: "/admin/" }); return res.end(); }
   if (DIST && url.pathname.startsWith("/admin/")) {
-    const rel = decodeURIComponent(url.pathname.slice("/admin/".length)) || "index.html";
+    let rel = decodeURIComponent(url.pathname.slice("/admin/".length)) || "index.html";
+    if (rel === "qr") rel = "qr.html"; // como na Vercel (cleanUrls)
     const f = normalize(join(ROOT, "dist", "admin", rel));
     if (!f.startsWith(join(ROOT, "dist", "admin"))) { res.statusCode = 404; return res.end("404"); }
     const body = await readFile(f).catch(() => readFile(join(ROOT, "dist", "admin", "index.html")));

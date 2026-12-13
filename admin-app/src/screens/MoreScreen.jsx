@@ -19,7 +19,7 @@ export default function MoreScreen({ menu, sync, onRetry, act, onLogout, admin }
       {admin && <>
       <div className="section-t"><span>Garçons</span></div>
       <div className="opts">
-        <a className="opt" href={import.meta.env.BASE_URL + "qr.html"} target="_blank" rel="noopener">
+        <a className="opt" href={import.meta.env.BASE_URL + "qr"} target="_blank" rel="noopener">
           <span className="tile sm"><QrCode size={19} /></span><span className="ct"><b>Cartaz com QR code</b><small>Para imprimir: os garçons leem e instalam a app</small></span><ChevronRight className="chev" size={19} />
         </a>
       </div>
