@@ -3,9 +3,19 @@ import {
   CakeSlice, Salad, Sandwich,
 } from "lucide-react";
 
-// Ícones dos grupos (os mesmos 5 que o site público conhece)
-export const GROUP_ICONS = { food: UtensilsCrossed, drinks: CupSoda, wine: Wine, cock: Martini, spirit: GlassWater };
-export const GROUP_LABEL = { food: "Comida", drinks: "Bebidas", wine: "Vinhos", cock: "Cocktails", spirit: "Destilados" };
+// Copo de shot: o mesmo desenho que o site público usa (o lucide não tem um)
+export function Shot({ size = 24, strokeWidth = 2, className, ...rest }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true" {...rest}>
+      <path d="M6 7h12l-1.5 12.5A1.7 1.7 0 0 1 14.8 21H9.2a1.7 1.7 0 0 1-1.7-1.5ZM7.6 17h8.8M6.8 12h10.4M12 2v2M8.5 3l1 1.5M15.5 3l-1 1.5" />
+    </svg>
+  );
+}
+
+// Ícones dos grupos (os mesmos 6 que o site público conhece)
+export const GROUP_ICONS = { food: UtensilsCrossed, drinks: CupSoda, wine: Wine, cock: Martini, spirit: GlassWater, shot: Shot };
+export const GROUP_LABEL = { food: "Comida", drinks: "Bebidas", wine: "Vinhos", cock: "Cocktails", spirit: "Destilados", shot: "Shots" };
 
 export const norm = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
@@ -23,6 +33,7 @@ const BY_NAME = [
   [/acompanh|salada|legume/, Salad],
   [/refriger|sumo|agua|soda/, CupSoda],
   [/petisc|prato|lanche|hamb/, Sandwich],
+  [/shot/, Shot],
   [/whisk|gin|vodka|aperit|destil|rum|tequila/, GlassWater],
 ];
 export function catIcon(name, groupIcon) {

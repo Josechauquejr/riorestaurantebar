@@ -1670,7 +1670,14 @@
        "hidden": false
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "name": "Shots",
+   "nameEn": "Shots",
+   "icon": "shot",
+   "categories": [
     {
      "name": "Shots",
      "nameEn": "Shots",
