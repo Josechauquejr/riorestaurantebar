@@ -913,7 +913,7 @@
        "size": "",
        "sizeEn": "",
        "price": 1000,
-       "hidden": false
+       "hidden": true
       },
       {
        "name": "Cabriz",
@@ -933,7 +933,7 @@
        "size": "",
        "sizeEn": "",
        "price": 800,
-       "hidden": false
+       "hidden": true
       },
       {
        "name": "Musch Mais",
@@ -1085,7 +1085,7 @@
        "size": "",
        "sizeEn": "",
        "price": 950,
-       "hidden": false
+       "hidden": true
       },
       {
        "name": "Gatão",
@@ -1105,7 +1105,7 @@
        "size": "",
        "sizeEn": "",
        "price": 1000,
-       "hidden": false
+       "hidden": true
       }
      ]
     },
@@ -1131,7 +1131,7 @@
        "size": "",
        "sizeEn": "",
        "price": 1000,
-       "hidden": false
+       "hidden": true
       },
       {
        "name": "Tosti",
@@ -1267,6 +1267,16 @@
        "hidden": false
       },
       {
+       "name": "Tequila Sunrise",
+       "nameEn": "Tequila Sunrise",
+       "desc": "Tequila, ananás e triple sec",
+       "descEn": "Tequila, pineapple and triple sec",
+       "size": "",
+       "sizeEn": "",
+       "price": 450,
+       "hidden": false
+      },
+      {
        "name": "Maracujá Tonic",
        "nameEn": "Passion Fruit Tonic",
        "desc": "Tanqueray, polpa de maracujá, gomos de laranja e tónica",
@@ -1399,7 +1409,7 @@
        "size": "",
        "sizeEn": "",
        "price": 150,
-       "hidden": false
+       "hidden": true
       },
       {
        "name": "John Walker Black",
@@ -1419,7 +1429,7 @@
        "size": "",
        "sizeEn": "",
        "price": 500,
-       "hidden": false
+       "hidden": true
       },
       {
        "name": "Jameson Original",
@@ -1459,7 +1469,7 @@
        "size": "",
        "sizeEn": "",
        "price": 150,
-       "hidden": false
+       "hidden": true
       },
       {
        "name": "Chivas Regal",
@@ -1535,7 +1545,7 @@
        "size": "",
        "sizeEn": "",
        "price": 250,
-       "hidden": false
+       "hidden": true
       },
       {
        "name": "Beefeater Pink",
@@ -1682,11 +1692,11 @@
       {
        "name": "1818",
        "nameEn": "1818",
-       "desc": "",
-       "descEn": "",
+       "desc": "Smirnoff 1818",
+       "descEn": "Smirnoff 1818",
        "size": "",
        "sizeEn": "",
-       "price": 200,
+       "price": 150,
        "hidden": false
       }
      ]
