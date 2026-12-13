@@ -2,7 +2,7 @@ import { TopBar, ItemRow } from "./common.jsx";
 import { State } from "../ui/Illustration.jsx";
 import { plural } from "../icons.jsx";
 
-// Tudo o que está esgotado num só sítio: voltar a ativar = 1 toque no interruptor
+// Tudo o que está esgotado num só sítio: voltar a ativar = interruptor + confirmação
 export default function HiddenScreen({ menu, sync, onRetry, go, act }) {
   const groups = [];
   menu.groups.forEach((G, g) => G.categories.forEach((C, c) => {
@@ -26,7 +26,7 @@ export default function HiddenScreen({ menu, sync, onRetry, go, act }) {
           </section>
         ))}
       </> : (
-        <State kind="allgood" title="Está tudo disponível" text="Quando um prato ou bebida acabar, desligue o interruptor dele no menu. Aparece aqui, pronto a voltar com 1 toque.">
+        <State kind="allgood" title="Está tudo disponível" text="Quando um prato ou bebida acabar, desligue o interruptor dele no menu. Aparece aqui, pronto a voltar a ser ativado.">
           <button type="button" className="btn" onClick={() => go("#/")}>Ir para o menu</button>
         </State>
       )}

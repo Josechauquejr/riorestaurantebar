@@ -29,7 +29,7 @@ export default function MoreScreen({ menu, sync, onRetry, act, onLogout }) {
 
       <div className="section-t"><span>Como usar</span></div>
       <ol className="steps">
-        <li><span><b>Acabou um prato?</b> Desligue o interruptor dele. Fica em “Esgotados” e volta com 1 toque.</span></li>
+        <li><span><b>Acabou um prato?</b> Desligue o interruptor dele. Fica em “Esgotados”, de onde volta a ativá-lo no mesmo interruptor.</span></li>
         <li><span><b>Item novo?</b> Toque no <b>+</b>, depois “Novo item”, escreva nome e preço e toque em “Adicionar”.</span></li>
         <li><span><b>Errou?</b> Toque em “Desfazer” no aviso, ou volte a uma versão em “Histórico”.</span></li>
         <li><span>Tudo o que muda é publicado no site em segundos. Não há botão “Gravar”.</span></li>

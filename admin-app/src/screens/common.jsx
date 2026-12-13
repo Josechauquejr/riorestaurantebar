@@ -31,7 +31,7 @@ export function MoreButton({ onClick, label }) {
   return <button type="button" className="ib filled" onClick={onClick} aria-label={label}><MoreHorizontal size={20} /></button>;
 }
 
-// Linha de item: tocar no nome = editar; interruptor = disponível/esgotado (1 toque)
+// Linha de item: tocar no nome = editar; interruptor = disponível/esgotado (com confirmação)
 export function ItemRow({ it, sub, onEdit, onToggle, flash }) {
   const line = sub ?? [it.size, it.desc].filter(Boolean).join(" · ");
   return (

@@ -1,6 +1,6 @@
 const LOGO = import.meta.env.BASE_URL + "rio-logo.png";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LayoutGrid, EyeOff, History, Ellipsis, Plus, Pencil, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Trash2, FolderPlus, RefreshCw, LogIn, RotateCcw } from "lucide-react";
+import { LayoutGrid, EyeOff, Eye, History, Ellipsis, Plus, Pencil, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Trash2, FolderPlus, RefreshCw, LogIn, RotateCcw } from "lucide-react";
 import { auth, device, offlineLogin, login, loadMenu, saveMenu, getVersion } from "./api.js";
 import { State } from "./ui/Illustration.jsx";
 import Toast from "./ui/Toast.jsx";
@@ -138,8 +138,9 @@ export default function App() {
   const act = {
     async toggle(g, c, i, on) {
       const it = itemAt(g, c, i);
-      // Desativar pergunta primeiro; voltar a ativar é imediato
-      if (!on && !await confirm({ title: `Desativar “${it.name}”?`, text: "Deixa de aparecer no site e fica em Esgotados, de onde volta com 1 toque.", ok: "Desativar", Icon: EyeOff, tone: "danger", illus: "pause" })) return;
+      // Desativar e voltar a ativar perguntam primeiro
+      if (on && !await confirm({ title: `Voltar a ativar “${it.name}”?`, text: `Volta a aparecer no site por ${Number(it.price).toLocaleString("pt-PT")} MT.`, ok: "Ativar", Icon: Eye, illus: "allgood" })) return;
+      if (!on && !await confirm({ title: `Desativar “${it.name}”?`, text: "Deixa de aparecer no site e fica em Esgotados, de onde pode voltar a ativá-lo.", ok: "Desativar", Icon: EyeOff, tone: "danger", illus: "pause" })) return;
       update(m => { m.groups[g].categories[c].items[i].hidden = !on; }, on ? `“${it.name}” está disponível` : `“${it.name}” marcado como esgotado`);
     },
     addItem(g, c) { setSheet({ kind: "item", mode: "add", at: { g, c }, key: Date.now() }); },
@@ -152,7 +153,7 @@ export default function App() {
     editItem(g, c, i) { setSheet({ kind: "item", mode: "edit", at: { g, c }, i, item: itemAt(g, c, i), chooseCategory: true, key: `${g}.${c}.${i}` }); },
     async deleteItem(g, c, i) {
       const it = itemAt(g, c, i);
-      if (!await confirm({ title: `Apagar “${it.name}”?`, text: "Se só acabou, é melhor desligar o interruptor: fica em Esgotados e volta com 1 toque.", ok: "Apagar", Icon: Trash2, tone: "danger", illus: "trash" })) return;
+      if (!await confirm({ title: `Apagar “${it.name}”?`, text: "Se só acabou, é melhor desligar o interruptor: fica em Esgotados e pode voltar a ativá-lo quando quiser.", ok: "Apagar", Icon: Trash2, tone: "danger", illus: "trash" })) return;
       setSheet(null);
       update(m => { m.groups[g].categories[c].items.splice(i, 1); }, `“${it.name}” apagado`);
     },
@@ -211,7 +212,8 @@ export default function App() {
       go(`#/c/${to.g}/${to.c}`); pulse(`${to.g}.${to.c}.${i}`);
       setSheet(again ? { ...s, at: to, again: true, key: Date.now() } : null);
     } else {
-      if (it.hidden && !s.item?.hidden && !await confirm({ title: `Desativar “${it.name}”?`, text: "Deixa de aparecer no site e fica em Esgotados, de onde volta com 1 toque.", ok: "Guardar e desativar", Icon: EyeOff, tone: "danger", illus: "pause" })) return;
+      if (it.hidden && !s.item?.hidden && !await confirm({ title: `Desativar “${it.name}”?`, text: "Deixa de aparecer no site e fica em Esgotados, de onde pode voltar a ativá-lo.", ok: "Guardar e desativar", Icon: EyeOff, tone: "danger", illus: "pause" })) return;
+      if (!it.hidden && s.item?.hidden && !await confirm({ title: `Voltar a ativar “${it.name}”?`, text: `Volta a aparecer no site por ${Number(it.price).toLocaleString("pt-PT")} MT.`, ok: "Guardar e ativar", Icon: Eye, illus: "allgood" })) return;
       const { g, c } = s.at;
       let key;
       update(m => {
