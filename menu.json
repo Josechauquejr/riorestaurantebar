@@ -703,6 +703,32 @@
      ]
     },
     {
+     "name": "Sem álcool",
+     "nameEn": "Non-alcoholic",
+     "items": [
+      {
+       "name": "Heineken 0.0",
+       "nameEn": "Heineken 0.0",
+       "desc": "Cerveja sem álcool",
+       "descEn": "Alcohol-free beer",
+       "size": "",
+       "sizeEn": "",
+       "price": 220,
+       "hidden": false
+      },
+      {
+       "name": "Corona 0.0",
+       "nameEn": "Corona 0.0",
+       "desc": "Cerveja sem álcool",
+       "descEn": "Alcohol-free beer",
+       "size": "",
+       "sizeEn": "",
+       "price": 220,
+       "hidden": false
+      }
+     ]
+    },
+    {
      "name": "Sidras",
      "nameEn": "Ciders",
      "items": [
@@ -1202,8 +1228,8 @@
    "icon": "cock",
    "categories": [
     {
-     "name": "Cocktails",
-     "nameEn": "Cocktails",
+     "name": "Cocktails clássicos",
+     "nameEn": "Classic cocktails",
      "items": [
       {
        "name": "Margarita",
@@ -1216,10 +1242,26 @@
        "hidden": false
       },
       {
-       "name": "Piña Colada",
-       "nameEn": "Piña Colada",
-       "desc": "Rum, leite de coco e ananás",
-       "descEn": "Rum, coconut milk and pineapple",
+       "name": "Cosmopolitan",
+       "nameEn": "Cosmopolitan",
+       "desc": "Vodka, gelo, sumo de cranberry e granadina",
+       "descEn": "Vodka, ice, cranberry juice and grenadine",
+       "size": "",
+       "sizeEn": "",
+       "price": 500,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Cocktails long",
+     "nameEn": "Long cocktails",
+     "items": [
+      {
+       "name": "Blue Lagoon",
+       "nameEn": "Blue Lagoon",
+       "desc": "Vodka, curaçau azul e limonada",
+       "descEn": "Vodka, blue curaçao and lemonade",
        "size": "",
        "sizeEn": "",
        "price": 350,
@@ -1236,6 +1278,26 @@
        "hidden": false
       },
       {
+       "name": "Tequila Sunrise",
+       "nameEn": "Tequila Sunrise",
+       "desc": "Tequila, ananás e triple sec",
+       "descEn": "Tequila, pineapple and triple sec",
+       "size": "",
+       "sizeEn": "",
+       "price": 450,
+       "hidden": false
+      },
+      {
+       "name": "Piña Colada",
+       "nameEn": "Piña Colada",
+       "desc": "Rum, leite de coco e ananás",
+       "descEn": "Rum, coconut milk and pineapple",
+       "size": "",
+       "sizeEn": "",
+       "price": 350,
+       "hidden": false
+      },
+      {
        "name": "Long Island Ice Tea",
        "nameEn": "Long Island Ice Tea",
        "desc": "Vodka, gin, rum, tequila, triple sec e cola",
@@ -1244,27 +1306,13 @@
        "sizeEn": "",
        "price": 450,
        "hidden": false
-      },
-      {
-       "name": "Mojito",
-       "nameEn": "Mojito",
-       "desc": "Rum, hortelã, lima e açúcar",
-       "descEn": "Rum, mint, lime and sugar",
-       "size": "",
-       "sizeEn": "",
-       "price": 400,
-       "hidden": false
-      },
-      {
-       "name": "Blue Lagoon",
-       "nameEn": "Blue Lagoon",
-       "desc": "Vodka, curaçau azul e limonada",
-       "descEn": "Vodka, blue curaçao and lemonade",
-       "size": "",
-       "sizeEn": "",
-       "price": 350,
-       "hidden": false
-      },
+      }
+     ]
+    },
+    {
+     "name": "Frozen cocktails",
+     "nameEn": "Frozen cocktails",
+     "items": [
       {
        "name": "Strawberry Daiquiri",
        "nameEn": "Strawberry Daiquiri",
@@ -1286,10 +1334,30 @@
        "hidden": false
       },
       {
-       "name": "Tequila Sunrise",
-       "nameEn": "Tequila Sunrise",
-       "desc": "Tequila, ananás e triple sec",
-       "descEn": "Tequila, pineapple and triple sec",
+       "name": "Frozen Maracujá",
+       "nameEn": "Frozen passion fruit",
+       "desc": "Maracujá batido com gelo",
+       "descEn": "Passion fruit blended with ice",
+       "size": "",
+       "sizeEn": "",
+       "price": 0,
+       "hidden": true
+      },
+      {
+       "name": "Frozen Colada",
+       "nameEn": "Frozen Colada",
+       "desc": "Havana Club, licor de coco e sumo de ananás",
+       "descEn": "Havana Club, coconut liqueur and pineapple juice",
+       "size": "",
+       "sizeEn": "",
+       "price": 400,
+       "hidden": false
+      },
+      {
+       "name": "Frozen Margarita",
+       "nameEn": "Frozen Margarita",
+       "desc": "Tequila, triple sec, xarope de açúcar e limão",
+       "descEn": "Tequila, triple sec, sugar syrup and lime",
        "size": "",
        "sizeEn": "",
        "price": 450,
@@ -1339,6 +1407,42 @@
        "size": "",
        "sizeEn": "",
        "price": 350,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Caipiroskas",
+     "nameEn": "Caipiroskas",
+     "items": [
+      {
+       "name": "Caipiroska de morango",
+       "nameEn": "Strawberry caipiroska",
+       "desc": "Vodka, morango, gelo triturado e soda",
+       "descEn": "Vodka, strawberry, crushed ice and soda",
+       "size": "",
+       "sizeEn": "",
+       "price": 400,
+       "hidden": false
+      },
+      {
+       "name": "Mojito",
+       "nameEn": "Mojito",
+       "desc": "Hortelã, xarope de açúcar, rum Bacardi, limão e soda",
+       "descEn": "Mint, sugar syrup, Bacardi rum, lime and soda",
+       "size": "",
+       "sizeEn": "",
+       "price": 400,
+       "hidden": false
+      },
+      {
+       "name": "Caipiroska de maracujá",
+       "nameEn": "Passion fruit caipiroska",
+       "desc": "Polpa de maracujá, gelo, Havana Club e soda",
+       "descEn": "Passion fruit pulp, ice, Havana Club and soda",
+       "size": "",
+       "sizeEn": "",
+       "price": 400,
        "hidden": false
       }
      ]
