@@ -40,6 +40,12 @@ export default function Illustration({ kind }) {
       return <Base accent={C.red}><path d="M64 40h40M78 40v-6h12v6M68 40l3 40h26l3-40" stroke={C.red} strokeWidth="4" fill={C.bg2} /><path d="M80 52v18M88 52v18" stroke={C.faint} strokeWidth="3" /></Base>;
     case "history": // versões
       return <Base><circle cx="84" cy="54" r="24" stroke={C.cream} strokeWidth="4" fill={C.bg2} /><path d="M84 42v12l8 6" stroke={C.line} strokeWidth="4" /><path d="M56 40l4 8 8-3" stroke={C.cream} strokeWidth="4" /></Base>;
+    case "add": // confirmar criar: barras de pulso + um sinal de mais a brilhar
+      return <Base><Bars x={52} y={78} color={C.faint} /><circle cx="84" cy="46" r="22" fill={C.cream} /><path d="M84 35v22M73 46h22" stroke="#050706" strokeWidth="5" />
+        <path d="M118 26l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill={C.line} /></Base>;
+    case "pause": // confirmar desativar: prato com o olho fechado
+      return <Base accent={C.amber}><circle cx="84" cy="56" r="26" stroke={C.cream} strokeWidth="4" fill={C.bg2} />
+        <path d="M70 56c8 8 20 8 28 0M73 62l-4 5M84 65v6M95 62l4 5" stroke={C.amber} strokeWidth="4" /></Base>;
     default: // menu vazio
       return <Base><Bars x={58} y={56} color={C.line} /></Base>;
   }

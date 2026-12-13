@@ -136,8 +136,10 @@ export default function App() {
   const itemAt = (g, c, i) => menuRef.current.groups[g].categories[c].items[i];
 
   const act = {
-    toggle(g, c, i, on) {
+    async toggle(g, c, i, on) {
       const it = itemAt(g, c, i);
+      // Desativar pergunta primeiro; voltar a ativar é imediato
+      if (!on && !await confirm({ title: `Desativar “${it.name}”?`, text: "Deixa de aparecer no site e fica em Esgotados, de onde volta com 1 toque.", ok: "Desativar", Icon: EyeOff, tone: "danger", illus: "pause" })) return;
       update(m => { m.groups[g].categories[c].items[i].hidden = !on; }, on ? `“${it.name}” está disponível` : `“${it.name}” marcado como esgotado`);
     },
     addItem(g, c) { setSheet({ kind: "item", mode: "add", at: { g, c }, key: Date.now() }); },
@@ -199,13 +201,17 @@ export default function App() {
   };
 
   // ---------- Submissões dos formulários ----------
-  function submitItem(it, to, again) {
+  const fmtPrice = p => `${Number(p).toLocaleString("pt-PT")} MT`;
+  async function submitItem(it, to, again) {
     const s = sheet;
+    const where = menuRef.current.groups[to.g]?.categories[to.c]?.name || "";
     if (s.mode === "add") {
+      if (!await confirm({ title: `Adicionar “${it.name}”?`, text: `Entra em ${where} por ${fmtPrice(it.price)}${it.hidden ? ", como esgotado" : " e aparece logo no site"}.`, ok: "Adicionar", Icon: Plus, illus: "add" })) return;
       const i = update(m => m.groups[to.g].categories[to.c].items.push(it) - 1, `“${it.name}” adicionado`);
       go(`#/c/${to.g}/${to.c}`); pulse(`${to.g}.${to.c}.${i}`);
       setSheet(again ? { ...s, at: to, again: true, key: Date.now() } : null);
     } else {
+      if (it.hidden && !s.item?.hidden && !await confirm({ title: `Desativar “${it.name}”?`, text: "Deixa de aparecer no site e fica em Esgotados, de onde volta com 1 toque.", ok: "Guardar e desativar", Icon: EyeOff, tone: "danger", illus: "pause" })) return;
       const { g, c } = s.at;
       let key;
       update(m => {
@@ -216,9 +222,10 @@ export default function App() {
       pulse(key); setSheet(null);
     }
   }
-  function submitCategory(v, g, withItems) {
+  async function submitCategory(v, g, withItems) {
     const s = sheet;
     if (s.mode === "add") {
+      if (!await confirm({ title: `Criar a categoria “${v.name}”?`, text: `Fica em ${menuRef.current.groups[g].name}.${withItems ? " A seguir adiciona os itens." : " Só aparece no site quando tiver itens."}`, ok: "Criar", Icon: FolderPlus, illus: "add" })) return;
       const c = update(m => m.groups[g].categories.push({ ...v, items: [] }) - 1, `Categoria “${v.name}” criada`);
       setCurG(g); go(`#/c/${g}/${c}`);
       setSheet(withItems ? { kind: "item", mode: "add", at: { g, c }, key: Date.now() } : null);
@@ -226,9 +233,10 @@ export default function App() {
       update(m => { Object.assign(m.groups[s.g].categories[s.c], v); }, "Nome alterado"); setSheet(null);
     }
   }
-  function submitGroup(v) {
+  async function submitGroup(v) {
     const s = sheet;
-    if (s.mode === "add") { const g = update(m => m.groups.push({ ...v, categories: [] }) - 1, `Grupo “${v.name}” criado`); setCurG(g); go("#/"); }
+    if (s.mode === "add") {
+      if (!await confirm({ title: `Criar o grupo “${v.name}”?`, text: "Aparece como um novo separador no menu. Depois crie as categorias dele.", ok: "Criar", Icon: FolderPlus, illus: "add" })) return; const g = update(m => m.groups.push({ ...v, categories: [] }) - 1, `Grupo “${v.name}” criado`); setCurG(g); go("#/"); }
     else update(m => { Object.assign(m.groups[s.g], v); }, "Grupo atualizado");
     setSheet(null);
   }
