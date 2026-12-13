@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Download, X, Share, SquarePlus, Check, Sparkles, RefreshCw } from "lucide-react";
+import { Download, X, Share, SquarePlus, Check, Sparkles, RefreshCw, EllipsisVertical, Globe } from "lucide-react";
 import Sheet from "./Sheet.jsx";
 import { usePWA, installApp, applyUpdate, dismissUpdate } from "../pwa.js";
 
@@ -19,13 +19,30 @@ function IosSteps({ onClose }) {
   );
 }
 
+// Passos no Chrome (Android/computador) quando o Chrome ainda não ofereceu a instalação sozinho
+const inApp = /FBAN|FBAV|Instagram|Line\/|; wv\)|WhatsApp/i.test(navigator.userAgent);
+function ChromeSteps({ onClose }) {
+  return (
+    <Sheet title="Instalar a app" subtitle={inApp ? "Esta página está aberta dentro de outra app. Abra-a no Chrome primeiro." : "No Chrome, são 3 toques."} onClose={onClose}
+      footer={<button type="button" className="btn primary block" onClick={onClose}><Check size={19} />Percebi</button>}>
+      <ol className="steps" style={{ paddingBottom: 8 }}>
+        {inApp && <li><span>Toque no menu desta app e escolha <b>Abrir no Chrome</b> <Globe size={16} style={{ verticalAlign: "-3px" }} />.</span></li>}
+        <li><span>Toque no menu <b>⋮</b> <EllipsisVertical size={16} style={{ verticalAlign: "-3px" }} /> no canto de cima do Chrome.</span></li>
+        <li><span>Escolha <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b>).</span></li>
+        <li><span>Toque em <b>Instalar</b>. O ícone do Rio aparece no telemóvel.</span></li>
+      </ol>
+    </Sheet>
+  );
+}
+
 // Faz a instalação: no Android/Chrome abre a janela do Chrome; no iPhone mostra os passos
 export function useInstall() {
   const pwa = usePWA();
-  const [ios, setIos] = useState(false);
-  const available = !pwa.installed && (pwa.canInstall || pwa.ios);
-  const install = async () => { if (pwa.canInstall) await installApp(); else if (pwa.ios) setIos(true); };
-  const sheet = ios ? <IosSteps onClose={() => setIos(false)} /> : null;
+  const [steps, setSteps] = useState(null);
+  // Sempre disponível enquanto não estiver instalada: se o Chrome não abrir a janela sozinho, mostram-se os passos
+  const available = !pwa.installed;
+  const install = async () => { if (pwa.canInstall) await installApp(); else setSteps(pwa.ios ? "ios" : "chrome"); };
+  const sheet = steps === "ios" ? <IosSteps onClose={() => setSteps(null)} /> : steps ? <ChromeSteps onClose={() => setSteps(null)} /> : null;
   return { pwa, available, install, sheet };
 }
 

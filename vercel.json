@@ -2,15 +2,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/admin",
-      "destination": "/admin/index.html"
-    }
-  ],
   "headers": [
     {
-      "source": "/admin",
+      "source": "/admin/",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -18,7 +12,7 @@
         },
         {
           "key": "Cache-Control",
-          "value": "no-store"
+          "value": "no-cache"
         }
       ]
     },
@@ -31,7 +25,7 @@
         },
         {
           "key": "Cache-Control",
-          "value": "no-store"
+          "value": "no-cache"
         }
       ]
     },
@@ -65,6 +59,18 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/admin",
+      "destination": "/admin/",
+      "permanent": false
+    },
+    {
+      "source": "/admin.html",
+      "destination": "/admin/",
+      "permanent": false
     }
   ]
 }
