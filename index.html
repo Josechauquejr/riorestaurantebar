@@ -159,90 +159,28 @@ footer .dl span{font-size:14px;letter-spacing:0;text-transform:none}
   <div class="fbtns"><a class="ig" href="https://www.instagram.com/riorestauranteebar?exln=MWljdWY0emJ3Ymh3eg==" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg><span class="pt">Seguir no Instagram</span><span class="en">Follow on Instagram</span></a><a class="dl" id="dl" href="menu-rio-pt.pdf" download="Menu-Rio-PT.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 20h16"/></svg><span class="pt">Baixar menu (PDF)</span><span class="en">Download menu (PDF)</span></a></div></footer>
 <div id="dock" class="off"><div id="subs" hidden></div><nav id="pill" class="glass" aria-label="Categorias / Categories"></nav></div>
 <script>
-// Cada categoria: [nome, [[item, detalhe, preço em MT], ...]]
-const MENU=[
-["Entradas",[["Chamussas","",200],["Rissóis de camarão","",200],["Chouricinho","",250],["Pão de alho","",280],["Sopa do dia","",200],["Moelas","",200]]],
-["Carnes grelhadas",[["Picanha","350 g",1500],["Picanha","900 g",3500],["Alcatra","300 g",1100],["T-Bone","400 g",1200],["Costeletas de porco","300 g",750],["Entremeada","300 g",850],["Frango","½",550],["Frango inteiro","",1000],["Peito de frango","",650]]],
-["Mariscos grelhados",[["Camarão K","",1800],["Camarão S","",1200],["Lulas","",1150],["Peixe vermelho","450 g",900],["Peixe vermelho","650 g",1150],["Peixe vermelho","para 2",2000],["Peixe garoupa","450 g",1050],["Peixe garoupa","para 2",2200],["Lagosta média","para 2",1500]]],
-["Outros pratos",[["Prego no prato","",500],["Hambúrguer","",500],["Chouriço grelhado com batata frita","",600]]],
-["Petiscos",[["Babalaza","200 g",250],["Pescadinha frita","",200]]],
-["Acompanhantes",[["Arroz primavera","",200],["Puré de batata-doce","",200],["Vegetais salteados","",200],["Batata frita","",150],["Xima","",100],["Feijão preto","",100],["Quiabo","",100],["Couve salteada","",100],["Tseke","",100],["Salada de alface","",150]]],
-["Refrigerantes",[["Refrigerante","",100],["Soda water","",120],["Água tónica","",110],["Dry lemon","",110],["Compal","1 L",200],["Água Vumba","500 ml",100],["Água Vumba","1,5 L",150],["Água das Pedras","",200],["Sumo natural","",400],["Sumol","",120],["Tutti Frutti","",150],["Red Bull","",200]]],
-["Cafés e chás",[["Café expresso normal","",120],["Café descafeinado","",120],["Chá","",120]]],
-["Sidras",[["Savana Dry","",180],["Savana Lemon","",180],["Bernini garrafa","",180],["Brutal garrafa","",150],["Brutal lata","",200],["Hunters Gold","",160]]],
-["Cervejas",[["Heineken mini","",160],["Heineken lata","",150],["Txilar lata","",130],["Corona","",180],["Super Bock","",150],["Castle Lite","",150],["Stella","",180],["2M lata","",150],["2M mini","",120],["Impalinha","",110],["Laurentina preta","",120]]],
-["Vinhos tintos",[["Silk & Spice","",1900],["Portada","",1400],["Pé Tinto","",900],["Borba","",1000],["Cabriz","",1500],["Fat Bastard","",800],["Musch Mais","",2200],["Segredos de São Miguel","",1500],["Segredos de São Miguel Reserva","",1900],["Reserva da Família","",1400]]],
-["Vinhos brancos",[["Silk & Spice","",1900],["Planalto","",1800],["Portada","",1400],["Cabriz","",1500],["Borba","",1000],["Pé Branco","",900],["Boehendal","",1700]]],
-["Vinhos verdes",[["Aveleda Alvarinho","",1200],["Gazela","",950],["Gatão","",900],["Casal Garcia","",1000]]],
-["Espumantes",[["J.C. Le Domaine","",1400],["Anabelle","",1000],["Tosti","",1900],["Chandon","",700],["Moët & Chandon","",10000],["Veuve Clicquot","",9000]]],
-["Cocktails",[["Margarita","",350],["Piña Colada","",350],["Sex on the Beach","",400],["Long Island Ice Tea","",450],["Mojito","",400],["Blue Lagoon","",350],["Strawberry Daiquiri","",400],["Frozen de manga","",400]]],
-["Caipirinhas",[["Maracujá","",450],["Limão","",350],["Morango","",450],["Ananás","",350]]],
-["Sangrias",[["Dark Love","",1500],["Dark White","",1500],["Viva la Vida","",1800]]],
-["Whisky",[["John Walker Red","",150],["John Walker Black","",250],["John Walker Gold","",500],["Jameson Original","",150],["Jameson Black Barrel","",300],["Jack Daniel's","",200],["Macallan","",150],["Chivas Regal","",200],["Hennessy V.S. conhaque","",300]]],
-["Gin",[["Gordon's","",150],["Gordon's Pink","",200],["Tanqueray","",200],["Bombay","",200],["Hendrick's","",250],["Beefeater Pink","",250],["Beefeater Dry","",200]]],
-["Aperitivos",[["1920","",150],["São Domingos","",150],["Amarula","",150],["Martini","",150],["Jägermeister","",220],["Tequila Silver","",200],["Tequila Reposado","",200],["Tequila Chocolate","",250]]],
-["Vodka",[["Absolut","",200]]]
-];
-const T=(p,e)=>`<span class="pt">${p}</span><span class="en">${e??p}</span>`;
+// O menu vem de /api/menu (editado em /admin). Se a API não responder, usa-se o ficheiro menu.json.
+const T=(p,e)=>`<span class="pt">${p}</span><span class="en">${e||p}</span>`;
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");
-const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-const CEN={"Entradas":"Starters","Carnes grelhadas":"Grilled meats","Mariscos grelhados":"Grilled seafood","Outros pratos":"Other dishes","Petiscos":"Snacks","Acompanhantes":"Sides","Refrigerantes":"Soft drinks","Cafés e chás":"Coffee & tea","Sidras":"Ciders","Cervejas":"Beers","Vinhos tintos":"Red wines","Vinhos brancos":"White wines","Vinhos verdes":"Vinho verde","Espumantes":"Sparkling wines","Sangrias":"Sangrias","Aperitivos":"Aperitifs"};
-const EN={"Chamussas":"Samosas","Rissóis de camarão":"Shrimp rissoles","Chouricinho":"Chorizo","Pão de alho":"Garlic bread","Sopa do dia":"Soup of the day","Alcatra":"Rump steak","Costeletas de porco":"Pork chops","Entremeada":"Pork belly","Frango":"Chicken","Frango inteiro":"Whole chicken","Peito de frango":"Chicken breast","Camarão K":"Prawns K","Camarão S":"Prawns S","Lulas":"Squid","Peixe vermelho":"Red fish","Peixe garoupa":"Grouper","Lagosta média":"Medium lobster","Prego no prato":"Prego steak plate","Hambúrguer":"Hamburger","Chouriço grelhado com batata frita":"Grilled chorizo with fries","Moelas":"Gizzards","Pescadinha frita":"Fried whiting","Arroz primavera":"Spring rice","Puré de batata-doce":"Sweet potato purée","Vegetais salteados":"Sautéed vegetables","Batata frita":"French fries","Xima":"Xima","Feijão preto":"Black beans","Quiabo":"Okra","Couve salteada":"Sautéed greens","Salada de alface":"Lettuce salad","Café expresso normal":"Espresso coffee","Café descafeinado":"Decaffeinated coffee","Chá":"Tea","Refrigerante":"Soft drink","Água tónica":"Tonic water","Água Vumba":"Vumba water","Sumo natural":"Fresh juice","Bernini garrafa":"Bernini bottle","Brutal garrafa":"Brutal bottle","Brutal lata":"Brutal can","Heineken lata":"Heineken can","Txilar lata":"Txilar can","2M lata":"2M can","Laurentina preta":"Laurentina Preta","Segredos de São Miguel Reserva":"Segredos de São Miguel Reserve","Reserva da Família":"Family Reserve","Frozen de manga":"Frozen mango","Maracujá":"Passion fruit","Limão":"Lime","Morango":"Strawberry","Ananás":"Pineapple","Hennessy V.S. conhaque":"Hennessy V.S. cognac"};
-const DESC={
-"Chamussas":["Triângulos de massa fina, fritos e estaladiços","Thin, crispy fried pastry triangles"],
-"Rissóis de camarão":["Massa crocante recheada com camarão","Crispy pastry filled with shrimp"],
-"Chouricinho":["Chouriço fatiado e grelhado","Sliced, grilled chorizo"],
-"Pão de alho":["Pão tostado com manteiga de alho","Toasted bread with garlic butter"],
-"Sopa do dia":["Pergunte ao empregado qual é a de hoje","Ask your waiter what today's soup is"],
-"Picanha":["Corte nobre de vaca, grelhado","Prime beef cut, grilled"],
-"Alcatra":["Bife de alcatra grelhado","Grilled rump steak"],
-"T-Bone":["Bife com osso, grelhado","Bone-in steak, grilled"],
-"Costeletas de porco":["Costeletas de porco grelhadas","Grilled pork chops"],
-"Entremeada":["Entremeada de porco grelhada","Grilled pork belly"],
-"Frango":["Meio frango grelhado","Grilled half chicken"],
-"Frango inteiro":["Frango inteiro grelhado","Grilled whole chicken"],
-"Peito de frango":["Peito de frango grelhado","Grilled chicken breast"],
-"Camarão K":["Camarão grelhado","Grilled prawns"],
-"Camarão S":["Camarão grelhado","Grilled prawns"],
-"Lulas":["Lulas grelhadas","Grilled squid"],
-"Peixe vermelho":["Peixe grelhado","Grilled fish"],
-"Peixe garoupa":["Garoupa grelhada","Grilled grouper"],
-"Lagosta média":["Lagosta grelhada","Grilled lobster"],
-"Prego no prato":["Bife em molho, servido no prato","Steak in sauce, served on a plate"],
-"Hambúrguer":["Hambúrguer de carne grelhado","Grilled beef burger"],
-"Chouriço grelhado com batata frita":["Chouriço grelhado acompanhado de batata frita","Grilled chorizo served with fries"],
-"Moelas":["Moelas guisadas","Stewed gizzards"],
-"Pescadinha frita":["Pescadinhas fritas e crocantes","Crispy fried whiting"],
-"Arroz primavera":["Arroz com legumes","Rice with vegetables"],
-"Puré de batata-doce":["Puré cremoso de batata-doce","Creamy sweet potato purée"],
-"Vegetais salteados":["Legumes salteados","Sautéed vegetables"],
-"Batata frita":["Batata frita crocante","Crispy french fries"],
-"Xima":["Papa de milho tradicional","Traditional maize porridge"],
-"Feijão preto":["Feijão preto cozinhado","Cooked black beans"],
-"Quiabo":["Quiabo cozinhado","Cooked okra"],
-"Couve salteada":["Couve salteada","Sautéed greens"],
-"Margarita":["Tequila, triple sec e sumo de lima","Tequila, triple sec and lime juice"],
-"Piña Colada":["Rum, leite de coco e ananás","Rum, coconut milk and pineapple"],
-"Sex on the Beach":["Vodka, licor de pêssego, laranja e cranberry","Vodka, peach liqueur, orange and cranberry"],
-"Long Island Ice Tea":["Vodka, gin, rum, tequila, triple sec e cola","Vodka, gin, rum, tequila, triple sec and cola"],
-"Mojito":["Rum, hortelã, lima e açúcar","Rum, mint, lime and sugar"],
-"Blue Lagoon":["Vodka, curaçau azul e limonada","Vodka, blue curaçao and lemonade"],
-"Strawberry Daiquiri":["Rum, morango e lima","Rum, strawberry and lime"],
-"Frozen de manga":["Manga batida com gelo","Mango blended with ice"]};
-const CAIP={"Maracujá":["maracujá","passion fruit"],"Limão":["limão","lime"],"Morango":["morango","strawberry"],"Ananás":["ananás","pineapple"]};
-Object.entries(CAIP).forEach(([k,[p,e]])=>DESC["cai"+k]=[`Cachaça, ${p}, açúcar e gelo`,`Cachaça, ${e}, sugar and ice`]);
+const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const ICON={food:'<path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3Zm0 0v7"/>',
 drinks:'<path d="M17 11h1a3 3 0 0 1 0 6h-1M9 12v6M13 12v6M14 7.5c-1 0-1.4.5-3 .5s-2-.5-3-.5-1.7.5-2.5.5a2.5 2.5 0 0 1 0-5c.8 0 1.6.5 2.5.5S9.4 2 11 2s2 1.5 3 1.5 1.7-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.8 0-1.5-.5-2.5-.5ZM5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/>',
 wine:'<path d="M8 22h8M7 10h10M12 15v7M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/>',
 cock:'<path d="M8 22h8M12 11v11m7-19-7 8-7-8Z"/>',
 spirit:'<path d="M15.2 22H8.800a2 2 0 0 1-2-1.800L5 3h14l-1.8 17.200a2 2 0 0 1-2 1.800ZM6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0"/>'};
-const GROUPS=[["Comida","Food",0,6,"food"],["Bebidas","Drinks",6,10,"drinks"],["Vinhos","Wines",10,14,"wine"],["Cocktails","Cocktails",14,17,"cock"],["Destilados","Spirits",17,21,"spirit"]];
+(async()=>{
+let data;
+try{const r=await fetch("/api/menu");if(!r.ok)throw 0;data=await r.json()}
+catch(e){data=await(await fetch("menu.json")).json()}
+// MENU: lista plana de categorias visíveis; GROUPS: [nome, nome EN, primeira categoria, fim, ícone]
+const MENU=[],GROUPS=[];
+data.groups.forEach(g=>{const cats=g.categories.map(c=>({...c,items:c.items.filter(x=>!x.hidden)})).filter(c=>c.items.length);
+  if(cats.length){GROUPS.push([esc(g.name),esc(g.nameEn),MENU.length,MENU.length+cats.length,g.icon]);MENU.push(...cats)}});
 const list=document.getElementById("list"),pill=document.getElementById("pill"),subs=document.getElementById("subs");
-const catName=c=>T(esc(c),CEN[c]);
-MENU.forEach(([cat,items],i)=>{
-  list.insertAdjacentHTML("beforeend",`<section class="row" id="c${i}" data-i="${i}"><div class="label"><b>${catName(cat)}</b></div><div class="items">`+
-  items.map(([nm,d,p],k)=>{const ds=DESC[cat==="Caipirinhas"?"cai"+nm:nm];
-    return `<div class="item" id="i${i}-${k}"><div class="info"><h3>${T(esc(nm),esc(EN[nm]||nm))}</h3>${ds?`<p>${T(ds[0],ds[1])}</p>`:""}</div><div class="meta">${d?`<small>${T(esc(d),esc(d.replace("para ","for ").replace(",",".")))}</small>`:""}<div class="price">${fmt(p)}<i>MT</i></div></div></div>`}).join("")+`</div></section>`);
+const catName=c=>T(esc(c.name),esc(c.nameEn));
+MENU.forEach((c,i)=>{
+  list.insertAdjacentHTML("beforeend",`<section class="row" id="c${i}" data-i="${i}"><div class="label"><b>${catName(c)}</b></div><div class="items">`+
+  c.items.map((x,k)=>`<div class="item" id="i${i}-${k}"><div class="info"><h3>${T(esc(x.name),esc(x.nameEn))}</h3>${x.desc||x.descEn?`<p>${T(esc(x.desc||x.descEn),esc(x.descEn||x.desc))}</p>`:""}</div><div class="meta">${x.size?`<small>${T(esc(x.size),esc(x.sizeEn))}</small>`:""}<div class="price">${fmt(x.price)}<i>MT</i></div></div></div>`).join("")+`</div></section>`);
 });
 pill.innerHTML=GROUPS.map((g,k)=>`<button data-g="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[g[4]]}</svg>${T(g[0],g[1])}</button>`).join("");
 let lock=false,tm;
@@ -259,7 +197,7 @@ function setActive(i){if(i===curI)return;curI=i;
   const g=GROUPS.findIndex(x=>i>=x[2]&&i<x[3]);
   document.getElementById("dock").classList.toggle("off",i<0);
   [...pill.children].forEach((b,k)=>b.classList.toggle("on",k===g));
-  if(g!==curG){curG=g;subs.hidden=g<0;subs.innerHTML=g<0?"":MENU.slice(GROUPS[g][2],GROUPS[g][3]).map((m,k)=>`<button data-i="${GROUPS[g][2]+k}">${catName(m[0])}</button>`).join("")}
+  if(g!==curG){curG=g;subs.hidden=g<0;subs.innerHTML=g<0?"":MENU.slice(GROUPS[g][2],GROUPS[g][3]).map((m,k)=>`<button data-i="${GROUPS[g][2]+k}">${catName(m)}</button>`).join("")}
   subs.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));
   const on=subs.querySelector(".on");if(on)subs.scrollTo({left:on.offsetLeft-30,behavior:lock?"auto":"smooth"});
 }
@@ -273,8 +211,8 @@ addEventListener("resize",update);addEventListener("pageshow",update);update();
 const q=document.getElementById("q"),res=document.getElementById("res");
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const IDX=[];
-MENU.forEach(([cat,items],i)=>items.forEach(([nm,d,p],k)=>{const ds=DESC[cat==="Caipirinhas"?"cai"+nm:nm]||["",""],en=EN[nm]||nm,cen=CEN[cat]||cat;
-  IDX.push({i,k,nm,en,cat,cen,p,nk:norm(nm+" "+en),key:norm([nm,en,cat,cen,ds[0],ds[1]].join(" "))})}));
+MENU.forEach((c,i)=>c.items.forEach((x,k)=>{const nm=x.name,en=x.nameEn||nm,cat=c.name,cen=c.nameEn||cat;
+  IDX.push({i,k,nm,en,cat,cen,p:x.price,nk:norm(nm+" "+en),key:norm([nm,en,cat,cen,x.desc,x.descEn].join(" "))})}));
 function renderRes(){
   const t=norm(q.value).trim().split(/\s+/).filter(Boolean);
   if(!t.length){res.hidden=true;res.innerHTML="";return}
@@ -306,6 +244,7 @@ function setLang(l){document.documentElement.dataset.l=l;dlBtn.href=l==="en"?"me
 langBtns.forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 let sv=null;try{sv=localStorage.getItem("lang")}catch(e){}
 setLang(sv==="en"?"en":"pt");
+})();
 </script>
 </body>
 </html>

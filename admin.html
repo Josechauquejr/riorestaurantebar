@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin do menu | Rio Restaurante & Bar</title>
+<meta name="theme-color" content="#002F18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f7a2c'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23f5dcbc' font-family='Arial,sans-serif'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#075126;--g2:#003D1E;--g3:#002F18;--cream:#FFF0D6;--line:rgba(255,240,214,.14);--soft:rgba(255,240,214,.06);--muted:rgba(255,240,214,.62);--red:#ff8a7a;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--g3);color:var(--cream);font:15px/1.45 Montserrat,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:8px 12px;font-weight:600;touch-action:manipulation}
+button:hover{background:rgba(255,240,214,.12)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+button.primary{background:var(--cream);color:var(--g3);border-color:var(--cream)}
+button.primary:disabled{opacity:.45;cursor:default}
+button.ghost{background:none;border-color:transparent}
+button.danger{color:var(--red)}
+button.icon{padding:6px 9px;min-width:36px}
+input,select{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:16px}
+input::placeholder{color:rgba(255,240,214,.35)}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+label>input,label>select{margin-top:4px}
+[hidden]{display:none!important}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+
+/* Entrada */
+#login{min-height:100dvh;display:grid;place-items:center;padding:24px}
+#login form{width:min(360px,100%);display:grid;gap:14px;text-align:center}
+#login img{width:150px;margin:0 auto 6px}
+#login p{margin:0;color:var(--muted)}
+.err{color:var(--red);font-size:14px;min-height:1.4em}
+
+/* Barra de topo */
+header.top{position:sticky;top:0;z-index:5;background:rgba(0,47,24,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+header.top .wrap{display:flex;align-items:center;gap:8px;padding-block:10px}
+header.top h1{font-size:16px;margin:0 auto 0 0;white-space:nowrap}
+header.top a,header.top button{white-space:nowrap}
+header.top a{color:var(--cream);font-weight:600;font-size:14px;text-decoration:none;padding:8px 10px;border-radius:10px}
+header.top a:hover{background:var(--soft)}
+.tools{display:flex;gap:8px;padding-block:14px 6px}
+.tools input{flex:1}
+
+/* Grupos e categorias */
+.group{margin:22px 0 8px}
+.ghead{display:flex;align-items:end;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.ghead h2{margin:0 auto 0 0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+details.cat{border:1px solid var(--line);border-radius:14px;margin:10px 0;background:rgba(0,61,30,.55)}
+details.cat>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;font-weight:700}
+details.cat>summary::-webkit-details-marker{display:none}
+details.cat>summary::before{content:"";width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:rotate(-45deg);transition:transform .2s;flex:none}
+details.cat[open]>summary::before{transform:rotate(45deg)}
+summary .n{margin-left:auto;font-weight:500;font-size:13px;color:var(--muted)}
+.cbody{padding:0 14px 14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cmeta{display:grid;gap:10px;padding:12px;border-radius:12px;background:var(--soft);margin-bottom:12px}
+
+/* Itens */
+.item{border-top:1px solid var(--line);padding:10px 0}
+.item.off .row1 .nm,.item.off .row1 .pr{opacity:.45;text-decoration:line-through}
+.row1{display:grid;grid-template-columns:1fr 104px auto auto;gap:8px;align-items:center}
+.pr{text-align:right}
+.more{display:grid;gap:10px;padding:12px;margin-top:10px;border-radius:12px;background:var(--soft)}
+.switch{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+.switch input{appearance:none;width:38px;height:22px;border-radius:99px;background:rgba(255,240,214,.18);position:relative;padding:0;margin:0;border:0;cursor:pointer;transition:background .2s}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--cream);transition:transform .2s}
+.switch input:checked{background:#2f9e4d}
+.switch input:checked::after{transform:translateX(16px)}
+.add{width:100%;margin-top:10px;border-style:dashed;background:none}
+
+/* Barra de gravar */
+.savebar{position:sticky;bottom:0;z-index:5;background:rgba(0,47,24,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0);margin-top:30px}
+.savebar .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+#status{margin-right:auto;font-size:14px;color:var(--muted)}
+#status.dirty{color:var(--cream);font-weight:600}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--cream);color:var(--g3);font-weight:600;padding:10px 16px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.4);z-index:10;max-width:90vw}
+#toast.bad{background:var(--red)}
+
+/* Histórico */
+dialog{background:var(--g2);color:var(--cream);border:1px solid var(--line);border-radius:16px;padding:18px;width:min(460px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h3{margin:0 0 4px}
+dialog p{margin:0 0 12px;color:var(--muted);font-size:14px}
+#versions{display:grid;gap:6px;max-height:55vh;overflow:auto;margin-bottom:12px}
+#versions button{display:flex;justify-content:space-between;text-align:left;font-weight:500}
+.empty{color:var(--muted);text-align:center;padding:30px 0}
+@media (max-width:560px){
+  .row1{grid-template-columns:1fr 92px;row-gap:8px}
+  .row1 .switch{justify-self:start}
+  .row1 .toggle{justify-self:end}
+  .grid2{grid-template-columns:1fr}
+  header.top a span,header.top h1 span{display:none}
+  header.top .wrap{gap:2px}
+  header.top h1{font-size:15px}
+  header.top a,header.top button{padding:8px 7px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form id="loginForm">
+    <img src="rio-logo.png" alt="Rio Restaurante &amp; Bar">
+    <p>Admin do menu</p>
+    <label>Palavra-passe<input id="pw" type="password" autocomplete="current-password" required autofocus></label>
+    <button class="primary" type="submit">Entrar</button>
+    <div class="err" id="loginErr" role="alert"></div>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top"><div class="wrap">
+    <h1>Admin<span> do menu</span></h1>
+    <a href="/" target="_blank" rel="noopener">Ver site<span> ↗</span></a>
+    <button class="ghost" id="histBtn" type="button">Histórico</button>
+    <button class="ghost" id="logout" type="button">Sair</button>
+  </div></header>
+  <main class="wrap">
+    <div class="tools"><input id="filter" type="search" placeholder="Procurar um item…" aria-label="Procurar um item"></div>
+    <div id="editor"></div>
+    <button class="add" id="addGroup" type="button">+ Novo grupo</button>
+  </main>
+  <div class="savebar"><div class="wrap">
+    <span id="status">Sem alterações</span>
+    <button class="ghost" id="discard" type="button" hidden>Desfazer</button>
+    <button class="primary" id="save" type="button" disabled>Gravar alterações</button>
+  </div></div>
+</div>
+
+<dialog id="hist">
+  <h3>Versões anteriores</h3>
+  <p>Escolha uma versão para a abrir no editor. Só substitui o menu do site quando carregar em “Gravar alterações”.</p>
+  <div id="versions"></div>
+  <div class="actions" style="justify-content:flex-end"><button type="button" id="histClose">Fechar</button></div>
+</dialog>
+
+<div id="toast" role="status" hidden></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const ICONS={food:"Comida",drinks:"Bebidas",wine:"Vinhos",cock:"Cocktails",spirit:"Destilados"};
+let pw=sessionStorage.getItem("rio-admin")||"";
+let data=null,saved="",openCats=new Set(),openItems=new Set();
+
+// ---------- API ----------
+async function api(path,opts={}){
+  const r=await fetch(path,{...opts,headers:{"Content-Type":"application/json","x-admin-password":pw,...(opts.headers||{})}});
+  const body=await r.json().catch(()=>({}));
+  if(r.status===401&&path!=="/api/login"){logout("A sessão expirou. Entre de novo.");throw new Error("401")}
+  if(!r.ok)throw new Error(body.error||`Erro ${r.status}`);
+  return body;
+}
+async function loadMenu(){
+  try{const r=await fetch("/api/menu?t="+Date.now(),{cache:"no-store"});if(r.ok)return r.json()}catch(e){}
+  return (await fetch("menu.json",{cache:"no-store"})).json();
+}
+
+// ---------- Entrada ----------
+$("#loginForm").onsubmit=async e=>{
+  e.preventDefault();const btn=e.submitter;btn.disabled=true;$("#loginErr").textContent="";
+  pw=$("#pw").value;
+  try{await api("/api/login",{method:"POST"});sessionStorage.setItem("rio-admin",pw);await start()}
+  catch(err){$("#loginErr").textContent=err.message==="Failed to fetch"?"Sem ligação ao servidor.":err.message;pw=""}
+  finally{btn.disabled=false}
+};
+function logout(msg){
+  sessionStorage.removeItem("rio-admin");pw="";data=null;
+  $("#app").hidden=true;$("#login").hidden=false;$("#pw").value="";$("#loginErr").textContent=msg||"";$("#pw").focus();
+}
+$("#logout").onclick=()=>{if(!isDirty()||confirm("Há alterações por gravar. Sair mesmo assim?"))logout()};
+
+async function start(){
+  data=await loadMenu();saved=JSON.stringify(data);
+  $("#login").hidden=true;$("#app").hidden=false;render();
+}
+
+// ---------- Estado ----------
+const isDirty=()=>data&&JSON.stringify(data)!==saved;
+function touch(){
+  const d=isDirty();$("#save").disabled=!d;$("#discard").hidden=!d;
+  const s=$("#status");s.textContent=d?"Alterações por gravar":"Sem alterações";s.classList.toggle("dirty",d);
+}
+addEventListener("beforeunload",e=>{if(isDirty()){e.preventDefault();e.returnValue=""}});
+const at=p=>{const [g,c,i]=p.split(".").map(Number);const G=data.groups[g],C=G&&c>=0?G.categories[c]:null;return {g,c,i,G,C,I:C&&i>=0?C.items[i]:null}};
+const move=(arr,i,d)=>{const j=i+d;if(j<0||j>=arr.length)return false;[arr[i],arr[j]]=[arr[j],arr[i]];return true};
+const newItem=()=>({name:"",nameEn:"",desc:"",descEn:"",size:"",sizeEn:"",price:0,hidden:false});
+
+// ---------- Desenhar ----------
+function itemHTML(it,p){
+  const open=openItems.has(p);
+  return `<div class="item${it.hidden?" off":""}" data-p="${p}">
+  <div class="row1">
+    <input class="nm" data-f="name" value="${esc(it.name)}" placeholder="Nome do item" aria-label="Nome">
+    <input class="pr" data-f="price" type="number" inputmode="numeric" min="0" step="10" value="${esc(it.price)}" aria-label="Preço em MT">
+    <label class="switch" title="Mostrar no menu"><input type="checkbox" data-f="visible" ${it.hidden?"":"checked"}>Visível</label>
+    <button class="icon ghost toggle" type="button" data-a="more" aria-expanded="${open}">${open?"Fechar":"Mais"}</button>
+  </div>
+  <div class="more"${open?"":" hidden"}>
+    <div class="grid2">
+      <label>Nome em inglês<input data-f="nameEn" value="${esc(it.nameEn)}" placeholder="${esc(it.name)}"></label>
+      <div class="grid2"><label>Porção<input data-f="size" value="${esc(it.size)}" placeholder="ex.: 300 g"></label><label>Porção (EN)<input data-f="sizeEn" value="${esc(it.sizeEn)}" placeholder="${esc(it.size)}"></label></div>
+      <label>Descrição<input data-f="desc" value="${esc(it.desc)}"></label>
+      <label>Descrição em inglês<input data-f="descEn" value="${esc(it.descEn)}"></label>
+    </div>
+    <div class="actions">
+      <button class="icon" type="button" data-a="up" aria-label="Subir">↑</button>
+      <button class="icon" type="button" data-a="down" aria-label="Descer">↓</button>
+      <button class="danger" type="button" data-a="del" style="margin-left:auto">Apagar item</button>
+    </div>
+  </div></div>`;
+}
+function render(){
+  const q=norm($("#filter").value.trim());
+  const html=data.groups.map((G,g)=>{
+    const cats=G.categories.map((C,c)=>{
+      const key=`${g}.${c}`;
+      const items=C.items.map((it,i)=>({it,i})).filter(({it})=>!q||norm([it.name,it.nameEn,it.desc,C.name].join(" ")).includes(q));
+      if(q&&!items.length)return "";
+      const hid=C.items.filter(x=>x.hidden).length;
+      return `<details class="cat" data-key="${key}"${q||openCats.has(key)?" open":""}>
+        <summary>${esc(C.name||"Categoria sem nome")}<span class="n">${C.items.length} ${C.items.length===1?"item":"itens"}${hid?` · ${hid} oculto${hid>1?"s":""}`:""}</span></summary>
+        <div class="cbody">
+          <div class="cmeta" data-p="${g}.${c}.-1">
+            <div class="grid2"><label>Nome da categoria<input data-f="cname" value="${esc(C.name)}"></label><label>Em inglês<input data-f="cnameEn" value="${esc(C.nameEn)}" placeholder="${esc(C.name)}"></label></div>
+            <div class="actions"><button class="icon" type="button" data-a="cup" aria-label="Subir categoria">↑</button><button class="icon" type="button" data-a="cdown" aria-label="Descer categoria">↓</button><button class="danger" type="button" data-a="cdel" style="margin-left:auto">Apagar categoria</button></div>
+          </div>
+          ${items.map(({it,i})=>itemHTML(it,`${g}.${c}.${i}`)).join("")}
+          ${q?"":`<button class="add" type="button" data-p="${g}.${c}.-1" data-a="additem">+ Novo item em ${esc(C.name)}</button>`}
+        </div></details>`}).join("");
+    if(q&&!cats)return "";
+    return `<section class="group" data-p="${g}.-1.-1">
+      <div class="ghead"><h2>${esc(G.name)}</h2>
+        ${q?"":`<div class="actions"><button class="icon" type="button" data-a="gup" aria-label="Subir grupo">↑</button><button class="icon" type="button" data-a="gdown" aria-label="Descer grupo">↓</button><button type="button" data-a="gedit">Editar grupo</button></div>`}
+      </div>
+      <div class="cmeta" data-p="${g}.-1.-1" hidden data-gedit>
+        <div class="grid2"><label>Nome do grupo<input data-f="gname" value="${esc(G.name)}"></label><label>Em inglês<input data-f="gnameEn" value="${esc(G.nameEn)}"></label></div>
+        <div class="grid2"><label>Ícone<select data-f="gicon">${Object.entries(ICONS).map(([k,v])=>`<option value="${k}"${G.icon===k?" selected":""}>${v}</option>`).join("")}</select></label>
+        <div class="actions" style="align-self:end;justify-content:flex-end"><button class="danger" type="button" data-a="gdel">Apagar grupo</button></div></div>
+      </div>
+      ${cats}
+      ${q?"":`<button class="add" type="button" data-a="addcat">+ Nova categoria em ${esc(G.name)}</button>`}
+    </section>`}).join("");
+  $("#editor").innerHTML=html||`<p class="empty">Nada encontrado.</p>`;
+  $("#addGroup").hidden=!!q;
+  touch();
+}
+const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+
+// ---------- Editar campos ----------
+$("#editor").addEventListener("input",e=>{
+  const f=e.target.dataset.f;if(!f)return;
+  const {G,C,I}=at(e.target.closest("[data-p]").dataset.p),v=e.target.value;
+  if(f==="price")I.price=v===""?0:Number(v);
+  else if(f==="visible"){I.hidden=!e.target.checked;e.target.closest(".item").classList.toggle("off",I.hidden)}
+  else if(f==="cname"){C.name=v;e.target.closest("details").querySelector("summary").firstChild.textContent=v||"Categoria sem nome"}
+  else if(f==="cnameEn")C.nameEn=v;
+  else if(f==="gname"){G.name=v;e.target.closest(".group").querySelector("h2").textContent=v}
+  else if(f==="gnameEn")G.nameEn=v;
+  else if(f==="gicon")G.icon=v;
+  else I[f]=v;
+  touch();
+});
+$("#editor").addEventListener("change",e=>{if(e.target.dataset.f==="visible"||e.target.dataset.f==="gicon")e.target.dispatchEvent(new Event("input",{bubbles:true}))});
+$("#editor").addEventListener("toggle",e=>{const k=e.target.dataset.key;if(k&&!$("#filter").value)e.target.open?openCats.add(k):openCats.delete(k)},true);
+
+// ---------- Botões ----------
+$("#editor").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-a]");if(!b)return;
+  const p=b.closest("[data-p]").dataset.p,{g,c,i,G,C,I}=at(p),a=b.dataset.a;
+  const remap=()=>{openItems.clear();openCats.clear()};
+  switch(a){
+    case "more":openItems.has(p)?openItems.delete(p):openItems.add(p);
+      {const box=b.closest(".item").querySelector(".more");box.hidden=!box.hidden;b.textContent=box.hidden?"Mais":"Fechar";b.setAttribute("aria-expanded",!box.hidden)}return;
+    case "up":case "down":if(move(C.items,i,a==="up"?-1:1)){openItems.clear();openItems.add(`${g}.${c}.${i+(a==="up"?-1:1)}`)}break;
+    case "del":if(!confirm(`Apagar “${I.name||"item sem nome"}”?\n\nSe só estiver esgotado, pode antes desligar “Visível”.`))return;C.items.splice(i,1);openItems.clear();break;
+    case "additem":C.items.push(newItem());openItems.clear();openItems.add(`${g}.${c}.${C.items.length-1}`);render();
+      {const el=document.querySelector(`.item[data-p="${g}.${c}.${C.items.length-1}"] .nm`);el.scrollIntoView({block:"center"});el.focus()}return;
+    case "cup":case "cdown":if(move(G.categories,c,a==="cup"?-1:1)){remap();openCats.add(`${g}.${c+(a==="cup"?-1:1)}`)}break;
+    case "cdel":if(!confirm(`Apagar a categoria “${C.name}” e os ${C.items.length} itens dela?`))return;G.categories.splice(c,1);remap();break;
+    case "addcat":{const n=prompt("Nome da nova categoria:");if(!n||!n.trim())return;G.categories.push({name:n.trim(),nameEn:"",items:[newItem()]});remap();openCats.add(`${g}.${G.categories.length-1}`);openItems.add(`${g}.${G.categories.length-1}.0`);break}
+    case "gup":case "gdown":if(move(data.groups,g,a==="gup"?-1:1))remap();break;
+    case "gedit":{const m=b.closest(".group").querySelector("[data-gedit]");m.hidden=!m.hidden;return}
+    case "gdel":if(G.categories.length&&!confirm(`Apagar o grupo “${G.name}” com ${G.categories.length} categorias?`))return;data.groups.splice(g,1);remap();break;
+  }
+  render();
+});
+$("#addGroup").onclick=()=>{const n=prompt("Nome do novo grupo (aparece na barra de baixo do site):");if(!n||!n.trim())return;
+  data.groups.push({name:n.trim(),nameEn:"",icon:"food",categories:[]});render();$("#addGroup").scrollIntoView({block:"end"})};
+$("#filter").oninput=render;
+
+// ---------- Gravar ----------
+$("#save").onclick=async()=>{
+  const btn=$("#save");btn.disabled=true;btn.textContent="A gravar…";
+  try{
+    const r=await api("/api/menu",{method:"PUT",body:JSON.stringify(data)});
+    data=r.menu;saved=JSON.stringify(data);render();toast("Gravado. O site atualiza em poucos segundos.");
+  }catch(err){if(err.message!=="401")toast(err.message,true);touch()}
+  finally{btn.textContent="Gravar alterações"}
+};
+$("#discard").onclick=()=>{if(confirm("Desfazer todas as alterações por gravar?")){data=JSON.parse(saved);render()}};
+let tt;function toast(msg,bad){const t=$("#toast");t.textContent=msg;t.classList.toggle("bad",!!bad);t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,bad?6000:3500)}
+
+// ---------- Histórico ----------
+$("#histBtn").onclick=async()=>{
+  const box=$("#versions");box.innerHTML=`<p class="empty">A carregar…</p>`;$("#hist").showModal();
+  try{
+    const list=await api("/api/history");
+    const f=new Intl.DateTimeFormat("pt-PT",{dateStyle:"medium",timeStyle:"short"});
+    box.innerHTML=list.length?list.map((v,k)=>`<button type="button" data-id="${esc(v.id)}"><span>${f.format(new Date(v.at))}</span><span>${k?"":"atual"}</span></button>`).join(""):`<p class="empty">Ainda não há versões gravadas.</p>`;
+  }catch(err){if(err.message!=="401")box.innerHTML=`<p class="empty">${esc(err.message)}</p>`}
+};
+$("#versions").onclick=async e=>{
+  const b=e.target.closest("button[data-id]");if(!b)return;
+  if(isDirty()&&!confirm("Perde as alterações por gravar. Continuar?"))return;
+  try{data=await api("/api/history?id="+encodeURIComponent(b.dataset.id));openCats.clear();openItems.clear();$("#hist").close();render();toast("Versão aberta. Grave para a pôr no site.")}
+  catch(err){if(err.message!=="401")toast(err.message,true)}
+};
+$("#histClose").onclick=()=>$("#hist").close();
+
+if(pw)api("/api/login",{method:"POST"}).then(start).catch(()=>logout());
+</script>
+</body>
+</html>

@@ -1,0 +1,1555 @@
+{
+ "groups": [
+  {
+   "name": "Comida",
+   "nameEn": "Food",
+   "icon": "food",
+   "categories": [
+    {
+     "name": "Entradas",
+     "nameEn": "Starters",
+     "items": [
+      {
+       "name": "Chamussas",
+       "nameEn": "Samosas",
+       "desc": "Triângulos de massa fina, fritos e estaladiços",
+       "descEn": "Thin, crispy fried pastry triangles",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Rissóis de camarão",
+       "nameEn": "Shrimp rissoles",
+       "desc": "Massa crocante recheada com camarão",
+       "descEn": "Crispy pastry filled with shrimp",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Chouricinho",
+       "nameEn": "Chorizo",
+       "desc": "Chouriço fatiado e grelhado",
+       "descEn": "Sliced, grilled chorizo",
+       "size": "",
+       "sizeEn": "",
+       "price": 250,
+       "hidden": false
+      },
+      {
+       "name": "Pão de alho",
+       "nameEn": "Garlic bread",
+       "desc": "Pão tostado com manteiga de alho",
+       "descEn": "Toasted bread with garlic butter",
+       "size": "",
+       "sizeEn": "",
+       "price": 280,
+       "hidden": false
+      },
+      {
+       "name": "Sopa do dia",
+       "nameEn": "Soup of the day",
+       "desc": "Pergunte ao empregado qual é a de hoje",
+       "descEn": "Ask your waiter what today's soup is",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Moelas",
+       "nameEn": "Gizzards",
+       "desc": "Moelas guisadas",
+       "descEn": "Stewed gizzards",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Carnes grelhadas",
+     "nameEn": "Grilled meats",
+     "items": [
+      {
+       "name": "Picanha",
+       "nameEn": "Picanha",
+       "desc": "Corte nobre de vaca, grelhado",
+       "descEn": "Prime beef cut, grilled",
+       "size": "350 g",
+       "sizeEn": "350 g",
+       "price": 1500,
+       "hidden": false
+      },
+      {
+       "name": "Picanha",
+       "nameEn": "Picanha",
+       "desc": "Corte nobre de vaca, grelhado",
+       "descEn": "Prime beef cut, grilled",
+       "size": "900 g",
+       "sizeEn": "900 g",
+       "price": 3500,
+       "hidden": false
+      },
+      {
+       "name": "Alcatra",
+       "nameEn": "Rump steak",
+       "desc": "Bife de alcatra grelhado",
+       "descEn": "Grilled rump steak",
+       "size": "300 g",
+       "sizeEn": "300 g",
+       "price": 1100,
+       "hidden": false
+      },
+      {
+       "name": "T-Bone",
+       "nameEn": "T-Bone",
+       "desc": "Bife com osso, grelhado",
+       "descEn": "Bone-in steak, grilled",
+       "size": "400 g",
+       "sizeEn": "400 g",
+       "price": 1200,
+       "hidden": false
+      },
+      {
+       "name": "Costeletas de porco",
+       "nameEn": "Pork chops",
+       "desc": "Costeletas de porco grelhadas",
+       "descEn": "Grilled pork chops",
+       "size": "300 g",
+       "sizeEn": "300 g",
+       "price": 750,
+       "hidden": false
+      },
+      {
+       "name": "Entremeada",
+       "nameEn": "Pork belly",
+       "desc": "Entremeada de porco grelhada",
+       "descEn": "Grilled pork belly",
+       "size": "300 g",
+       "sizeEn": "300 g",
+       "price": 850,
+       "hidden": false
+      },
+      {
+       "name": "Frango",
+       "nameEn": "Chicken",
+       "desc": "Meio frango grelhado",
+       "descEn": "Grilled half chicken",
+       "size": "½",
+       "sizeEn": "½",
+       "price": 550,
+       "hidden": false
+      },
+      {
+       "name": "Frango inteiro",
+       "nameEn": "Whole chicken",
+       "desc": "Frango inteiro grelhado",
+       "descEn": "Grilled whole chicken",
+       "size": "",
+       "sizeEn": "",
+       "price": 1000,
+       "hidden": false
+      },
+      {
+       "name": "Peito de frango",
+       "nameEn": "Chicken breast",
+       "desc": "Peito de frango grelhado",
+       "descEn": "Grilled chicken breast",
+       "size": "",
+       "sizeEn": "",
+       "price": 650,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Mariscos grelhados",
+     "nameEn": "Grilled seafood",
+     "items": [
+      {
+       "name": "Camarão K",
+       "nameEn": "Prawns K",
+       "desc": "Camarão grelhado",
+       "descEn": "Grilled prawns",
+       "size": "",
+       "sizeEn": "",
+       "price": 1800,
+       "hidden": false
+      },
+      {
+       "name": "Camarão S",
+       "nameEn": "Prawns S",
+       "desc": "Camarão grelhado",
+       "descEn": "Grilled prawns",
+       "size": "",
+       "sizeEn": "",
+       "price": 1200,
+       "hidden": false
+      },
+      {
+       "name": "Lulas",
+       "nameEn": "Squid",
+       "desc": "Lulas grelhadas",
+       "descEn": "Grilled squid",
+       "size": "",
+       "sizeEn": "",
+       "price": 1150,
+       "hidden": false
+      },
+      {
+       "name": "Peixe vermelho",
+       "nameEn": "Red fish",
+       "desc": "Peixe grelhado",
+       "descEn": "Grilled fish",
+       "size": "450 g",
+       "sizeEn": "450 g",
+       "price": 900,
+       "hidden": false
+      },
+      {
+       "name": "Peixe vermelho",
+       "nameEn": "Red fish",
+       "desc": "Peixe grelhado",
+       "descEn": "Grilled fish",
+       "size": "650 g",
+       "sizeEn": "650 g",
+       "price": 1150,
+       "hidden": false
+      },
+      {
+       "name": "Peixe vermelho",
+       "nameEn": "Red fish",
+       "desc": "Peixe grelhado",
+       "descEn": "Grilled fish",
+       "size": "para 2",
+       "sizeEn": "for 2",
+       "price": 2000,
+       "hidden": false
+      },
+      {
+       "name": "Peixe garoupa",
+       "nameEn": "Grouper",
+       "desc": "Garoupa grelhada",
+       "descEn": "Grilled grouper",
+       "size": "450 g",
+       "sizeEn": "450 g",
+       "price": 1050,
+       "hidden": false
+      },
+      {
+       "name": "Peixe garoupa",
+       "nameEn": "Grouper",
+       "desc": "Garoupa grelhada",
+       "descEn": "Grilled grouper",
+       "size": "para 2",
+       "sizeEn": "for 2",
+       "price": 2200,
+       "hidden": false
+      },
+      {
+       "name": "Lagosta média",
+       "nameEn": "Medium lobster",
+       "desc": "Lagosta grelhada",
+       "descEn": "Grilled lobster",
+       "size": "para 2",
+       "sizeEn": "for 2",
+       "price": 1500,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Outros pratos",
+     "nameEn": "Other dishes",
+     "items": [
+      {
+       "name": "Prego no prato",
+       "nameEn": "Prego steak plate",
+       "desc": "Bife em molho, servido no prato",
+       "descEn": "Steak in sauce, served on a plate",
+       "size": "",
+       "sizeEn": "",
+       "price": 500,
+       "hidden": false
+      },
+      {
+       "name": "Hambúrguer",
+       "nameEn": "Hamburger",
+       "desc": "Hambúrguer de carne grelhado",
+       "descEn": "Grilled beef burger",
+       "size": "",
+       "sizeEn": "",
+       "price": 500,
+       "hidden": false
+      },
+      {
+       "name": "Chouriço grelhado com batata frita",
+       "nameEn": "Grilled chorizo with fries",
+       "desc": "Chouriço grelhado acompanhado de batata frita",
+       "descEn": "Grilled chorizo served with fries",
+       "size": "",
+       "sizeEn": "",
+       "price": 600,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Petiscos",
+     "nameEn": "Snacks",
+     "items": [
+      {
+       "name": "Babalaza",
+       "nameEn": "Babalaza",
+       "desc": "",
+       "descEn": "",
+       "size": "200 g",
+       "sizeEn": "200 g",
+       "price": 250,
+       "hidden": false
+      },
+      {
+       "name": "Pescadinha frita",
+       "nameEn": "Fried whiting",
+       "desc": "Pescadinhas fritas e crocantes",
+       "descEn": "Crispy fried whiting",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Acompanhantes",
+     "nameEn": "Sides",
+     "items": [
+      {
+       "name": "Couve salteada",
+       "nameEn": "Sautéed greens",
+       "desc": "Couve salteada",
+       "descEn": "Sautéed greens",
+       "size": "",
+       "sizeEn": "",
+       "price": 100,
+       "hidden": false
+      },
+      {
+       "name": "Feijão preto",
+       "nameEn": "Black beans",
+       "desc": "Feijão preto cozinhado",
+       "descEn": "Cooked black beans",
+       "size": "",
+       "sizeEn": "",
+       "price": 100,
+       "hidden": false
+      },
+      {
+       "name": "Quiabo",
+       "nameEn": "Okra",
+       "desc": "Quiabo cozinhado",
+       "descEn": "Cooked okra",
+       "size": "",
+       "sizeEn": "",
+       "price": 100,
+       "hidden": false
+      },
+      {
+       "name": "Tseke",
+       "nameEn": "Tseke",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 100,
+       "hidden": false
+      },
+      {
+       "name": "Xima",
+       "nameEn": "Xima",
+       "desc": "Papa de milho tradicional",
+       "descEn": "Traditional maize porridge",
+       "size": "",
+       "sizeEn": "",
+       "price": 100,
+       "hidden": false
+      },
+      {
+       "name": "Batata frita",
+       "nameEn": "French fries",
+       "desc": "Batata frita crocante",
+       "descEn": "Crispy french fries",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "Molho de tomate",
+       "nameEn": "Tomato sauce",
+       "desc": "Molho de tomate para acompanhar o prato",
+       "descEn": "Tomato sauce to go with your dish",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "Salada de alface",
+       "nameEn": "Lettuce salad",
+       "desc": "Alface fresca, para acompanhar o prato",
+       "descEn": "Fresh lettuce, to go with your dish",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "Arroz primavera",
+       "nameEn": "Spring rice",
+       "desc": "Arroz com legumes",
+       "descEn": "Rice with vegetables",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Puré de batata-doce",
+       "nameEn": "Sweet potato purée",
+       "desc": "Puré cremoso de batata-doce",
+       "descEn": "Creamy sweet potato purée",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Vegetais salteados",
+       "nameEn": "Sautéed vegetables",
+       "desc": "Legumes salteados",
+       "descEn": "Sautéed vegetables",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bebidas",
+   "nameEn": "Drinks",
+   "icon": "drinks",
+   "categories": [
+    {
+     "name": "Refrigerantes",
+     "nameEn": "Soft drinks",
+     "items": [
+      {
+       "name": "Refrigerante",
+       "nameEn": "Soft drink",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 100,
+       "hidden": false
+      },
+      {
+       "name": "Soda water",
+       "nameEn": "Soda water",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 120,
+       "hidden": false
+      },
+      {
+       "name": "Água tónica",
+       "nameEn": "Tonic water",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 110,
+       "hidden": false
+      },
+      {
+       "name": "Dry lemon",
+       "nameEn": "Dry lemon",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 110,
+       "hidden": false
+      },
+      {
+       "name": "Compal",
+       "nameEn": "Compal",
+       "desc": "",
+       "descEn": "",
+       "size": "1 L",
+       "sizeEn": "1 L",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Água Vumba",
+       "nameEn": "Vumba water",
+       "desc": "",
+       "descEn": "",
+       "size": "500 ml",
+       "sizeEn": "500 ml",
+       "price": 100,
+       "hidden": false
+      },
+      {
+       "name": "Água Vumba",
+       "nameEn": "Vumba water",
+       "desc": "",
+       "descEn": "",
+       "size": "1,5 L",
+       "sizeEn": "1.5 L",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "Água das Pedras",
+       "nameEn": "Água das Pedras",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Sumo natural",
+       "nameEn": "Fresh juice",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 400,
+       "hidden": false
+      },
+      {
+       "name": "Sumol",
+       "nameEn": "Sumol",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 120,
+       "hidden": false
+      },
+      {
+       "name": "Tutti Frutti",
+       "nameEn": "Tutti Frutti",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "Red Bull",
+       "nameEn": "Red Bull",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Cafés e chás",
+     "nameEn": "Coffee & tea",
+     "items": [
+      {
+       "name": "Café expresso normal",
+       "nameEn": "Espresso coffee",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 120,
+       "hidden": false
+      },
+      {
+       "name": "Café descafeinado",
+       "nameEn": "Decaffeinated coffee",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 120,
+       "hidden": false
+      },
+      {
+       "name": "Chá",
+       "nameEn": "Tea",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 120,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Sidras",
+     "nameEn": "Ciders",
+     "items": [
+      {
+       "name": "Savana Dry",
+       "nameEn": "Savana Dry",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 180,
+       "hidden": false
+      },
+      {
+       "name": "Savana Lemon",
+       "nameEn": "Savana Lemon",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 180,
+       "hidden": false
+      },
+      {
+       "name": "Bernini garrafa",
+       "nameEn": "Bernini bottle",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 180,
+       "hidden": false
+      },
+      {
+       "name": "Brutal garrafa",
+       "nameEn": "Brutal bottle",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "Brutal lata",
+       "nameEn": "Brutal can",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Hunters Gold",
+       "nameEn": "Hunters Gold",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 160,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Cervejas",
+     "nameEn": "Beers",
+     "items": [
+      {
+       "name": "Heineken mini",
+       "nameEn": "Heineken mini",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 160,
+       "hidden": false
+      },
+      {
+       "name": "Heineken lata",
+       "nameEn": "Heineken can",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "Txilar lata",
+       "nameEn": "Txilar can",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 130,
+       "hidden": false
+      },
+      {
+       "name": "Corona",
+       "nameEn": "Corona",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 180,
+       "hidden": false
+      },
+      {
+       "name": "Super Bock",
+       "nameEn": "Super Bock",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "Castle Lite",
+       "nameEn": "Castle Lite",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "Stella",
+       "nameEn": "Stella",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 180,
+       "hidden": false
+      },
+      {
+       "name": "2M lata",
+       "nameEn": "2M can",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "2M mini",
+       "nameEn": "2M mini",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 120,
+       "hidden": false
+      },
+      {
+       "name": "Impalinha",
+       "nameEn": "Impalinha",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 110,
+       "hidden": false
+      },
+      {
+       "name": "Laurentina preta",
+       "nameEn": "Laurentina Preta",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 120,
+       "hidden": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Vinhos",
+   "nameEn": "Wines",
+   "icon": "wine",
+   "categories": [
+    {
+     "name": "Vinhos tintos",
+     "nameEn": "Red wines",
+     "items": [
+      {
+       "name": "Silk & Spice",
+       "nameEn": "Silk & Spice",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1900,
+       "hidden": false
+      },
+      {
+       "name": "Portada",
+       "nameEn": "Portada",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1400,
+       "hidden": false
+      },
+      {
+       "name": "Pé Tinto",
+       "nameEn": "Pé Tinto",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 900,
+       "hidden": false
+      },
+      {
+       "name": "Borba",
+       "nameEn": "Borba",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1000,
+       "hidden": false
+      },
+      {
+       "name": "Cabriz",
+       "nameEn": "Cabriz",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1500,
+       "hidden": false
+      },
+      {
+       "name": "Fat Bastard",
+       "nameEn": "Fat Bastard",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 800,
+       "hidden": false
+      },
+      {
+       "name": "Musch Mais",
+       "nameEn": "Musch Mais",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 2200,
+       "hidden": false
+      },
+      {
+       "name": "Segredos de São Miguel",
+       "nameEn": "Segredos de São Miguel",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1500,
+       "hidden": false
+      },
+      {
+       "name": "Segredos de São Miguel Reserva",
+       "nameEn": "Segredos de São Miguel Reserve",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1900,
+       "hidden": false
+      },
+      {
+       "name": "Reserva da Família",
+       "nameEn": "Family Reserve",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1400,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Vinhos brancos",
+     "nameEn": "White wines",
+     "items": [
+      {
+       "name": "Silk & Spice",
+       "nameEn": "Silk & Spice",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1900,
+       "hidden": false
+      },
+      {
+       "name": "Planalto",
+       "nameEn": "Planalto",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1800,
+       "hidden": false
+      },
+      {
+       "name": "Portada",
+       "nameEn": "Portada",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1400,
+       "hidden": false
+      },
+      {
+       "name": "Cabriz",
+       "nameEn": "Cabriz",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1500,
+       "hidden": false
+      },
+      {
+       "name": "Borba",
+       "nameEn": "Borba",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1000,
+       "hidden": false
+      },
+      {
+       "name": "Pé Branco",
+       "nameEn": "Pé Branco",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 900,
+       "hidden": false
+      },
+      {
+       "name": "Boehendal",
+       "nameEn": "Boehendal",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1700,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Vinhos verdes",
+     "nameEn": "Vinho verde",
+     "items": [
+      {
+       "name": "Aveleda Alvarinho",
+       "nameEn": "Aveleda Alvarinho",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1200,
+       "hidden": false
+      },
+      {
+       "name": "Gazela",
+       "nameEn": "Gazela",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 950,
+       "hidden": false
+      },
+      {
+       "name": "Gatão",
+       "nameEn": "Gatão",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 900,
+       "hidden": false
+      },
+      {
+       "name": "Casal Garcia",
+       "nameEn": "Casal Garcia",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1000,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Espumantes",
+     "nameEn": "Sparkling wines",
+     "items": [
+      {
+       "name": "J.C. Le Domaine",
+       "nameEn": "J.C. Le Domaine",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1400,
+       "hidden": false
+      },
+      {
+       "name": "Anabelle",
+       "nameEn": "Anabelle",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1000,
+       "hidden": false
+      },
+      {
+       "name": "Tosti",
+       "nameEn": "Tosti",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1900,
+       "hidden": false
+      },
+      {
+       "name": "Chandon",
+       "nameEn": "Chandon",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 700,
+       "hidden": false
+      },
+      {
+       "name": "Moët & Chandon",
+       "nameEn": "Moët & Chandon",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 10000,
+       "hidden": false
+      },
+      {
+       "name": "Veuve Clicquot",
+       "nameEn": "Veuve Clicquot",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 9000,
+       "hidden": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cocktails",
+   "nameEn": "Cocktails",
+   "icon": "cock",
+   "categories": [
+    {
+     "name": "Cocktails",
+     "nameEn": "Cocktails",
+     "items": [
+      {
+       "name": "Margarita",
+       "nameEn": "Margarita",
+       "desc": "Tequila, triple sec e sumo de lima",
+       "descEn": "Tequila, triple sec and lime juice",
+       "size": "",
+       "sizeEn": "",
+       "price": 350,
+       "hidden": false
+      },
+      {
+       "name": "Piña Colada",
+       "nameEn": "Piña Colada",
+       "desc": "Rum, leite de coco e ananás",
+       "descEn": "Rum, coconut milk and pineapple",
+       "size": "",
+       "sizeEn": "",
+       "price": 350,
+       "hidden": false
+      },
+      {
+       "name": "Sex on the Beach",
+       "nameEn": "Sex on the Beach",
+       "desc": "Vodka, licor de pêssego, laranja e cranberry",
+       "descEn": "Vodka, peach liqueur, orange and cranberry",
+       "size": "",
+       "sizeEn": "",
+       "price": 400,
+       "hidden": false
+      },
+      {
+       "name": "Long Island Ice Tea",
+       "nameEn": "Long Island Ice Tea",
+       "desc": "Vodka, gin, rum, tequila, triple sec e cola",
+       "descEn": "Vodka, gin, rum, tequila, triple sec and cola",
+       "size": "",
+       "sizeEn": "",
+       "price": 450,
+       "hidden": false
+      },
+      {
+       "name": "Mojito",
+       "nameEn": "Mojito",
+       "desc": "Rum, hortelã, lima e açúcar",
+       "descEn": "Rum, mint, lime and sugar",
+       "size": "",
+       "sizeEn": "",
+       "price": 400,
+       "hidden": false
+      },
+      {
+       "name": "Blue Lagoon",
+       "nameEn": "Blue Lagoon",
+       "desc": "Vodka, curaçau azul e limonada",
+       "descEn": "Vodka, blue curaçao and lemonade",
+       "size": "",
+       "sizeEn": "",
+       "price": 350,
+       "hidden": false
+      },
+      {
+       "name": "Strawberry Daiquiri",
+       "nameEn": "Strawberry Daiquiri",
+       "desc": "Rum, morango e lima",
+       "descEn": "Rum, strawberry and lime",
+       "size": "",
+       "sizeEn": "",
+       "price": 400,
+       "hidden": false
+      },
+      {
+       "name": "Frozen de manga",
+       "nameEn": "Frozen mango",
+       "desc": "Manga batida com gelo",
+       "descEn": "Mango blended with ice",
+       "size": "",
+       "sizeEn": "",
+       "price": 400,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Caipirinhas",
+     "nameEn": "Caipirinhas",
+     "items": [
+      {
+       "name": "Maracujá",
+       "nameEn": "Passion fruit",
+       "desc": "Cachaça, maracujá, açúcar e gelo",
+       "descEn": "Cachaça, passion fruit, sugar and ice",
+       "size": "",
+       "sizeEn": "",
+       "price": 450,
+       "hidden": false
+      },
+      {
+       "name": "Limão",
+       "nameEn": "Lime",
+       "desc": "Cachaça, limão, açúcar e gelo",
+       "descEn": "Cachaça, lime, sugar and ice",
+       "size": "",
+       "sizeEn": "",
+       "price": 350,
+       "hidden": false
+      },
+      {
+       "name": "Morango",
+       "nameEn": "Strawberry",
+       "desc": "Cachaça, morango, açúcar e gelo",
+       "descEn": "Cachaça, strawberry, sugar and ice",
+       "size": "",
+       "sizeEn": "",
+       "price": 450,
+       "hidden": false
+      },
+      {
+       "name": "Ananás",
+       "nameEn": "Pineapple",
+       "desc": "Cachaça, ananás, açúcar e gelo",
+       "descEn": "Cachaça, pineapple, sugar and ice",
+       "size": "",
+       "sizeEn": "",
+       "price": 350,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Sangrias",
+     "nameEn": "Sangrias",
+     "items": [
+      {
+       "name": "Dark Love",
+       "nameEn": "Dark Love",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1500,
+       "hidden": false
+      },
+      {
+       "name": "Dark White",
+       "nameEn": "Dark White",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1500,
+       "hidden": false
+      },
+      {
+       "name": "Viva la Vida",
+       "nameEn": "Viva la Vida",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 1800,
+       "hidden": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Destilados",
+   "nameEn": "Spirits",
+   "icon": "spirit",
+   "categories": [
+    {
+     "name": "Whisky",
+     "nameEn": "Whisky",
+     "items": [
+      {
+       "name": "John Walker Red",
+       "nameEn": "John Walker Red",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "John Walker Black",
+       "nameEn": "John Walker Black",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 250,
+       "hidden": false
+      },
+      {
+       "name": "John Walker Gold",
+       "nameEn": "John Walker Gold",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 500,
+       "hidden": false
+      },
+      {
+       "name": "Jameson Original",
+       "nameEn": "Jameson Original",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "Jameson Black Barrel",
+       "nameEn": "Jameson Black Barrel",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 300,
+       "hidden": false
+      },
+      {
+       "name": "Jack Daniel's",
+       "nameEn": "Jack Daniel's",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Macallan",
+       "nameEn": "Macallan",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "Chivas Regal",
+       "nameEn": "Chivas Regal",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Hennessy V.S. conhaque",
+       "nameEn": "Hennessy V.S. cognac",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 300,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Gin",
+     "nameEn": "Gin",
+     "items": [
+      {
+       "name": "Gordon's",
+       "nameEn": "Gordon's",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "Gordon's Pink",
+       "nameEn": "Gordon's Pink",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Tanqueray",
+       "nameEn": "Tanqueray",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Bombay",
+       "nameEn": "Bombay",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Hendrick's",
+       "nameEn": "Hendrick's",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 250,
+       "hidden": false
+      },
+      {
+       "name": "Beefeater Pink",
+       "nameEn": "Beefeater Pink",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 250,
+       "hidden": false
+      },
+      {
+       "name": "Beefeater Dry",
+       "nameEn": "Beefeater Dry",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Aperitivos",
+     "nameEn": "Aperitifs",
+     "items": [
+      {
+       "name": "1920",
+       "nameEn": "1920",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "São Domingos",
+       "nameEn": "São Domingos",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "Amarula",
+       "nameEn": "Amarula",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "Martini",
+       "nameEn": "Martini",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "Jägermeister",
+       "nameEn": "Jägermeister",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 220,
+       "hidden": false
+      },
+      {
+       "name": "Tequila Silver",
+       "nameEn": "Tequila Silver",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Tequila Reposado",
+       "nameEn": "Tequila Reposado",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Tequila Chocolate",
+       "nameEn": "Tequila Chocolate",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 250,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Vodka",
+     "nameEn": "Vodka",
+     "items": [
+      {
+       "name": "Absolut",
+       "nameEn": "Absolut",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
