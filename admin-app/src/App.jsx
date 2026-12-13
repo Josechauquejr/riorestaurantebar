@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { LayoutGrid, EyeOff, Eye, History, Ellipsis, Plus, Pencil, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Trash2, FolderPlus, RefreshCw, LogIn, RotateCcw, FileDown } from "lucide-react";
 import { auth, device, offlineLogin, login, loadMenu, loadMenuJson, saveMenu, getVersion } from "./api.js";
 import { State } from "./ui/Illustration.jsx";
+import { plural } from "./icons.jsx";
 import Toast from "./ui/Toast.jsx";
 import Confirm from "./ui/Confirm.jsx";
 import { ItemSheet, CategorySheet, GroupSheet, AddSheet, OptionsSheet } from "./forms.jsx";
@@ -215,9 +216,18 @@ export default function App() {
     async importJson() {
       let m;
       try { m = await loadMenuJson(); } catch (e) { return showToast(e.message, null, true); }
+      // Mantém o esgotado/disponível de hoje em cada item que já existe (pelo nome): o menu.json traz
+      // os pratos e preços, o admin sabe o que acabou agora.
+      const key = s => String(s).trim().toLowerCase();
+      const now = new Map();
+      menuRef.current.groups.forEach(G => G.categories.forEach(C => C.items.forEach(it => now.set(key(it.name), !!it.hidden))));
+      let added = 0;
+      m.groups.forEach(G => G.categories.forEach(C => C.items.forEach(it => { if (now.has(key(it.name))) it.hidden = now.get(key(it.name)); else added++; })));
+      const names = new Set(); m.groups.forEach(G => G.categories.forEach(C => C.items.forEach(it => names.add(key(it.name)))));
+      const gone = [...now.keys()].filter(k => !names.has(k)).length;
       const cats = m.groups.reduce((s, G) => s + G.categories.length, 0);
       const items = m.groups.reduce((s, G) => s + G.categories.reduce((t, C) => t + C.items.length, 0), 0);
-      if (!await confirm({ title: "Importar o menu.json?", text: `O menu do site passa a ser o do menu.json: ${m.groups.length} grupos, ${cats} categorias e ${items} itens. O que foi mudado só aqui no admin perde-se. Pode desfazer logo a seguir ou voltar atrás no Histórico.`, ok: "Importar", Icon: FileDown, tone: "danger", illus: "history" })) return;
+      if (!await confirm({ title: "Importar o menu.json?", text: `O site passa a ter ${m.groups.length} grupos, ${cats} categorias e ${items} itens: ${plural(added, "item novo", "itens novos")}${gone ? ` e ${plural(gone, "item sai", "itens saem")}` : ""}. Os esgotados de agora mantêm-se. Pode desfazer logo a seguir.`, ok: "Importar", Icon: FileDown, illus: "history" })) return;
       commit(m, "menu.json importado"); setCurG(0); go("#/");
     },
   };
