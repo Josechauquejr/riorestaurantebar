@@ -47,7 +47,7 @@ export function ItemSheet({ mode, menu, at, item, again, onSubmit, onClose, onDe
         <Field label="Preço"><span className="money"><input className="input big" value={v.price} onChange={e => setV(s => ({ ...s, price: e.target.value.replace(/\D/g, "") }))} inputMode="numeric" placeholder="0" enterKeyHint="done" aria-label="Preço em meticais" /><i>MT</i></span></Field>
 
         {chooseCategory && (
-          <Field label="Categoria">
+          <Field label="Subcategoria">
             <select className="select" value={where} onChange={e => setWhere(e.target.value)}>
               {menu.groups.map((G, gi) => <optgroup key={gi} label={G.name}>{G.categories.map((C, ci) => <option key={ci} value={`${gi}.${ci}`}>{C.name}</option>)}</optgroup>)}
             </select>
@@ -87,7 +87,7 @@ export function ItemSheet({ mode, menu, at, item, again, onSubmit, onClose, onDe
   );
 }
 
-// ---------- Categoria: criar e mudar nome ----------
+// ---------- Subcategoria: criar e mudar nome ----------
 export function CategorySheet({ mode, menu, g: g0, cat, onSubmit, onClose }) {
   const [name, setName] = useState(cat?.name || "");
   const [nameEn, setNameEn] = useState(cat?.nameEn && cat.nameEn !== cat.name ? cat.nameEn : "");
@@ -96,23 +96,23 @@ export function CategorySheet({ mode, menu, g: g0, cat, onSubmit, onClose }) {
   const adding = mode === "add";
   function submit(e) {
     e.preventDefault();
-    if (!name.trim()) return setErr("Escreva o nome da categoria.");
+    if (!name.trim()) return setErr("Escreva o nome da subcategoria.");
     onSubmit({ name: name.trim(), nameEn: nameEn.trim() }, g, e.nativeEvent.submitter?.value === "items");
   }
   return (
-    <Sheet title={adding ? "Nova categoria" : "Mudar nome"} subtitle={adding ? "Depois pode logo adicionar os itens." : cat.name} onClose={onClose}
+    <Sheet title={adding ? "Nova subcategoria" : "Mudar nome"} subtitle={adding ? "Depois pode logo adicionar os itens." : cat.name} onClose={onClose}
       footer={<>
         {err && <div className="err-msg" role="alert"><CircleAlert size={16} />{err}</div>}
         {adding ? <>
           <button form="catForm" className="btn primary block" type="submit" value="items"><ListPlus size={19} />Criar e adicionar itens</button>
-          <button form="catForm" className="btn ghost block" type="submit" value="only">Só criar a categoria</button>
+          <button form="catForm" className="btn ghost block" type="submit" value="only">Só criar a subcategoria</button>
         </> : <button form="catForm" className="btn primary block" type="submit"><Check size={19} />Guardar</button>}
       </>}>
       <form id="catForm" className="form" onSubmit={submit} noValidate>
         <Field label="Nome"><input className="input" value={name} onChange={e => setName(e.target.value)} placeholder="ex.: Sobremesas" data-autofocus maxLength={60} /></Field>
         <Field label="Nome em inglês" hint="opcional"><input className="input" value={nameEn} onChange={e => setNameEn(e.target.value)} placeholder="ex.: Desserts" maxLength={60} /></Field>
         {adding && menu.groups.length > 1 && (
-          <Field label="Grupo">
+          <Field label="Categoria">
             <div className="grouppick" role="radiogroup">
               {menu.groups.map((G, gi) => { const Icon = GROUP_ICONS[G.icon] || Layers; return (
                 <button type="button" key={gi} className="chip" role="radio" aria-pressed={gi === g} aria-checked={gi === g} onClick={() => setG(gi)}><Icon size={17} />{G.name}</button>); })}
@@ -124,7 +124,7 @@ export function CategorySheet({ mode, menu, g: g0, cat, onSubmit, onClose }) {
   );
 }
 
-// ---------- Grupo: criar e editar ----------
+// ---------- Categoria: criar e editar ----------
 export function GroupSheet({ mode, group, onSubmit, onClose }) {
   const [name, setName] = useState(group?.name || "");
   const [nameEn, setNameEn] = useState(group?.nameEn || "");
@@ -132,14 +132,14 @@ export function GroupSheet({ mode, group, onSubmit, onClose }) {
   const [err, setErr] = useState("");
   function submit(e) {
     e.preventDefault();
-    if (!name.trim()) return setErr("Escreva o nome do grupo.");
+    if (!name.trim()) return setErr("Escreva o nome da categoria.");
     onSubmit({ name: name.trim(), nameEn: nameEn.trim(), icon });
   }
   return (
-    <Sheet title={mode === "add" ? "Novo grupo" : "Editar grupo"} subtitle="Os grupos aparecem na barra de baixo do site." onClose={onClose}
+    <Sheet title={mode === "add" ? "Nova categoria" : "Editar categoria"} subtitle="As categorias aparecem na barra de baixo do site." onClose={onClose}
       footer={<>
         {err && <div className="err-msg" role="alert"><CircleAlert size={16} />{err}</div>}
-        <button form="groupForm" className="btn primary block" type="submit">{mode === "add" ? <Plus size={19} /> : <Check size={19} />}{mode === "add" ? "Criar grupo" : "Guardar"}</button>
+        <button form="groupForm" className="btn primary block" type="submit">{mode === "add" ? <Plus size={19} /> : <Check size={19} />}{mode === "add" ? "Criar categoria" : "Guardar"}</button>
       </>}>
       <form id="groupForm" className="form" onSubmit={submit} noValidate>
         <Field label="Nome"><input className="input" value={name} onChange={e => setName(e.target.value)} placeholder="ex.: Sobremesas" data-autofocus maxLength={40} /></Field>
@@ -164,9 +164,9 @@ export function AddSheet({ onPick, onClose, hasCats }) {
   return (
     <Sheet title="Adicionar" onClose={onClose}>
       <div className="opts" style={{ paddingBottom: 12 }}>
-        <Opt Icon={Plus} k="item" title="Novo item" text="Um prato ou bebida numa categoria" off={!hasCats} />
-        <Opt Icon={FolderPlus} k="cat" title="Nova categoria" text="ex.: Sobremesas, com os seus itens" />
-        <Opt Icon={Layers} k="group" title="Novo grupo" text="ex.: Comida, Bebidas" />
+        <Opt Icon={Plus} k="item" title="Novo item" text="Um prato ou bebida numa subcategoria" off={!hasCats} />
+        <Opt Icon={FolderPlus} k="cat" title="Nova subcategoria" text="ex.: Sobremesas, com os seus itens" />
+        <Opt Icon={Layers} k="group" title="Nova categoria" text="ex.: Comida, Bebidas" />
       </div>
     </Sheet>
   );

@@ -19,7 +19,7 @@ const Bars = ({ x = 58, y = 56, color = C.faint }) => (
 
 export default function Illustration({ kind }) {
   switch (kind) {
-    case "empty": // categoria sem itens: prato vazio com garfo e faca
+    case "empty": // subcategoria sem itens: prato vazio com garfo e faca
       return <Base><circle cx="84" cy="56" r="26" stroke={C.cream} strokeWidth="4" /><circle cx="84" cy="56" r="15" stroke={C.faint} strokeWidth="3" />
         <path d="M48 38v12a5 5 0 0 0 5 5v19M53 38v10M120 38c-6 4-7 12-7 18h7v18" stroke={C.line} strokeWidth="4" />
         <path d="M128 24l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill={C.amber} /></Base>;

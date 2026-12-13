@@ -518,17 +518,25 @@
         width: min(92vw, 460px);
         padding: 7px 8px;
         border-radius: 999px;
+        /* Muitas categorias: a barra desliza para o lado em vez de apertar os nomes */
+        overflow-x: auto;
+        scrollbar-width: none;
+        overscroll-behavior-x: contain;
+      }
+      #pill::-webkit-scrollbar {
+        display: none;
       }
       #pill button {
-        flex: 1;
-        min-width: 0;
+        flex: 1 0 auto;
+        min-width: 54px;
+        white-space: nowrap;
         border: 0;
         background: none;
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 3px;
-        padding: 8px 2px;
+        padding: 8px 6px;
         border-radius: 999px;
         font-size: 10.5px;
         font-weight: 600;
@@ -954,6 +962,10 @@
           [...pill.children].forEach((b, k) =>
             b.classList.toggle("on", k === g),
           );
+          // Mantém a categoria ativa à vista na barra (quando ela desliza)
+          const activeTab = pill.children[g];
+          if (activeTab && pill.scrollWidth > pill.clientWidth)
+            pill.scrollTo({ left: activeTab.offsetLeft - (pill.clientWidth - activeTab.offsetWidth) / 2, behavior: "smooth" });
           if (g !== curG) {
             curG = g;
             subs.hidden = g < 0;

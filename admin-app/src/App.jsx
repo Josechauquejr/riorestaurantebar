@@ -184,29 +184,29 @@ export default function App() {
         { Icon: Pencil, label: "Mudar nome", run: () => setSheet({ kind: "cat", mode: "edit", g, c, cat: C, key: Date.now() }) },
         { Icon: ArrowUp, label: "Subir na lista", off: c === 0, run: () => act.moveCategory(g, c, -1) },
         { Icon: ArrowDown, label: "Descer na lista", off: c === G.categories.length - 1, run: () => act.moveCategory(g, c, 1) },
-        { Icon: Trash2, label: "Apagar categoria", danger: true, run: () => act.deleteCategory(g, c) },
+        { Icon: Trash2, label: "Apagar subcategoria", danger: true, run: () => act.deleteCategory(g, c) },
       ] });
     },
     moveCategory(g, c, d) { if (update(m => swap(m.groups[g].categories, c, c + d), "Ordem alterada") && here) go(`#/c/${g}/${c + d}`); },
     async deleteCategory(g, c) {
       const C = menuRef.current.groups[g].categories[c];
-      if (!await confirm({ title: `Apagar “${C.name}”?`, text: `A categoria e ${C.items.length === 1 ? "o seu item saem" : `os ${C.items.length} itens dela saem`} do menu.`, ok: "Apagar", Icon: Trash2, tone: "danger", illus: "trash" })) return;
+      if (!await confirm({ title: `Apagar “${C.name}”?`, text: `A subcategoria e ${C.items.length === 1 ? "o seu item saem" : `os ${C.items.length} itens dela saem`} do menu.`, ok: "Apagar", Icon: Trash2, tone: "danger", illus: "trash" })) return;
       go("#/"); update(m => { m.groups[g].categories.splice(c, 1); }, `“${C.name}” apagada`);
     },
     groupOptions(g) {
       const G = menuRef.current.groups[g], n = menuRef.current.groups.length;
-      setSheet({ kind: "opts", title: G.name, subtitle: "Grupo do menu", key: Date.now(), options: [
-        { Icon: FolderPlus, label: "Nova categoria aqui", run: () => act.addCategory(g) },
+      setSheet({ kind: "opts", title: G.name, subtitle: "Categoria do menu", key: Date.now(), options: [
+        { Icon: FolderPlus, label: "Nova subcategoria aqui", run: () => act.addCategory(g) },
         { Icon: Pencil, label: "Editar nome e ícone", run: () => setSheet({ kind: "group", mode: "edit", g, group: G, key: Date.now() }) },
         { Icon: ArrowLeft, label: "Mover para a esquerda", off: g === 0, run: () => { if (update(m => swap(m.groups, g, g - 1), "Ordem alterada")) setCurG(g - 1); } },
         { Icon: ArrowRight, label: "Mover para a direita", off: g === n - 1, run: () => { if (update(m => swap(m.groups, g, g + 1), "Ordem alterada")) setCurG(g + 1); } },
-        { Icon: Trash2, label: "Apagar grupo", danger: true, run: () => act.deleteGroup(g) },
+        { Icon: Trash2, label: "Apagar categoria", danger: true, run: () => act.deleteGroup(g) },
       ] });
     },
     addGroup() { setSheet({ kind: "group", mode: "add", key: Date.now() }); },
     async deleteGroup(g) {
       const G = menuRef.current.groups[g], items = G.categories.reduce((s, c) => s + c.items.length, 0);
-      if (!await confirm({ title: `Apagar o grupo “${G.name}”?`, text: `Saem do menu ${G.categories.length} categorias e ${items} itens.`, ok: "Apagar", Icon: Trash2, tone: "danger", illus: "trash" })) return;
+      if (!await confirm({ title: `Apagar a categoria “${G.name}”?`, text: `Saem do menu ${G.categories.length} subcategorias e ${items} itens.`, ok: "Apagar", Icon: Trash2, tone: "danger", illus: "trash" })) return;
       update(m => { m.groups.splice(g, 1); }, `“${G.name}” apagado`); setCurG(0); go("#/");
     },
     async restore(v) {
@@ -228,7 +228,7 @@ export default function App() {
       const gone = [...now.keys()].filter(k => !names.has(k)).length;
       const cats = m.groups.reduce((s, G) => s + G.categories.length, 0);
       const items = m.groups.reduce((s, G) => s + G.categories.reduce((t, C) => t + C.items.length, 0), 0);
-      if (!await confirm({ title: "Importar o menu.json?", text: `O site passa a ter ${m.groups.length} grupos, ${cats} categorias e ${items} itens: ${plural(added, "item novo", "itens novos")}${gone ? ` e ${plural(gone, "item sai", "itens saem")}` : ""}. Os esgotados de agora mantêm-se. Pode desfazer logo a seguir.`, ok: "Importar", Icon: FileDown, illus: "history" })) return;
+      if (!await confirm({ title: "Importar o menu.json?", text: `O site passa a ter ${m.groups.length} categorias, ${cats} subcategorias e ${items} itens: ${plural(added, "item novo", "itens novos")}${gone ? ` e ${plural(gone, "item sai", "itens saem")}` : ""}. Os esgotados de agora mantêm-se. Pode desfazer logo a seguir.`, ok: "Importar", Icon: FileDown, illus: "history" })) return;
       commit(m, "menu.json importado"); setCurG(0); go("#/");
     },
   };
@@ -259,8 +259,8 @@ export default function App() {
   async function submitCategory(v, g, withItems) {
     const s = sheet;
     if (s.mode === "add") {
-      if (!await confirm({ title: `Criar a categoria “${v.name}”?`, text: `Fica em ${menuRef.current.groups[g].name}.${withItems ? " A seguir adiciona os itens." : " Só aparece no site quando tiver itens."}`, ok: "Criar", Icon: FolderPlus, illus: "add" })) return;
-      const c = update(m => m.groups[g].categories.push({ ...v, items: [] }) - 1, `Categoria “${v.name}” criada`);
+      if (!await confirm({ title: `Criar a subcategoria “${v.name}”?`, text: `Fica em ${menuRef.current.groups[g].name}.${withItems ? " A seguir adiciona os itens." : " Só aparece no site quando tiver itens."}`, ok: "Criar", Icon: FolderPlus, illus: "add" })) return;
+      const c = update(m => m.groups[g].categories.push({ ...v, items: [] }) - 1, `Subcategoria “${v.name}” criada`);
       setCurG(g); go(`#/c/${g}/${c}`);
       setSheet(withItems ? { kind: "item", mode: "add", at: { g, c }, key: Date.now() } : null);
     } else {
@@ -270,8 +270,8 @@ export default function App() {
   async function submitGroup(v) {
     const s = sheet;
     if (s.mode === "add") {
-      if (!await confirm({ title: `Criar o grupo “${v.name}”?`, text: "Aparece como um novo separador no menu. Depois crie as categorias dele.", ok: "Criar", Icon: FolderPlus, illus: "add" })) return; const g = update(m => m.groups.push({ ...v, categories: [] }) - 1, `Grupo “${v.name}” criado`); setCurG(g); go("#/"); }
-    else update(m => { Object.assign(m.groups[s.g], v); }, "Grupo atualizado");
+      if (!await confirm({ title: `Criar a categoria “${v.name}”?`, text: "Aparece como um novo separador no menu. Depois crie as subcategorias dela.", ok: "Criar", Icon: FolderPlus, illus: "add" })) return; const g = update(m => m.groups.push({ ...v, categories: [] }) - 1, `Categoria “${v.name}” criada`); setCurG(g); go("#/"); }
+    else update(m => { Object.assign(m.groups[s.g], v); }, "Categoria atualizada");
     setSheet(null);
   }
 

@@ -6,8 +6,8 @@ import { plural } from "../icons.jsx";
 export default function CategoryScreen({ menu, g, c, sync, onRetry, go, act, flash, admin }) {
   const G = menu.groups[g], C = G?.categories[c];
   if (!C) return (
-    <div className="screen"><TopBar title="Categoria" back onBack={() => go("#/")} />
-      <State kind="error" title="Esta categoria já não existe" text="Pode ter sido apagada ou mudada de sítio.">
+    <div className="screen"><TopBar title="Subcategoria" back onBack={() => go("#/")} />
+      <State kind="error" title="Esta subcategoria já não existe" text="Pode ter sido apagada ou mudada de sítio.">
         <button type="button" className="btn primary" onClick={() => go("#/")}>Voltar ao menu</button>
       </State></div>
   );
@@ -24,7 +24,7 @@ export default function CategoryScreen({ menu, g, c, sync, onRetry, go, act, fla
           ))}
         </div>
       ) : (
-        <State kind="empty" title="Ainda não há itens aqui" text={admin ? `Adicione o primeiro item de ${C.name}: basta o nome e o preço.` : "Esta categoria ainda não tem itens."} />
+        <State kind="empty" title="Ainda não há itens aqui" text={admin ? `Adicione o primeiro item de ${C.name}: basta o nome e o preço.` : "Esta subcategoria ainda não tem itens."} />
       )}
       {admin && <><div className="dock"><div>
         <button type="button" className="btn primary block" onClick={() => act.addItem(g, c)}><Plus size={20} />Novo item em {C.name}</button>

@@ -13,13 +13,13 @@ export function Shot({ size = 24, strokeWidth = 2, className, ...rest }) {
   );
 }
 
-// Ícones dos grupos (os mesmos 6 que o site público conhece)
+// Ícones das categorias (os mesmos 6 que o site público conhece)
 export const GROUP_ICONS = { food: UtensilsCrossed, drinks: CupSoda, wine: Wine, cock: Martini, spirit: GlassWater, shot: Shot };
 export const GROUP_LABEL = { food: "Comida", drinks: "Bebidas", wine: "Vinhos", cock: "Cocktails", spirit: "Destilados", shot: "Shots" };
 
 export const norm = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-// Ícone da categoria escolhido pelo nome: encontra-se a categoria sem ler (atenção pré-atenta)
+// Ícone da subcategoria escolhido pelo nome: encontra-se a subcategoria sem ler (atenção pré-atenta)
 const BY_NAME = [
   [/marisc|peixe|camar|lula/, Fish],
   [/frango|aves/, Drumstick],

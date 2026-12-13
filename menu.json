@@ -539,15 +539,21 @@
        "hidden": false
       },
       {
-       "name": "Compal",
-       "nameEn": "Compal",
+       "name": "Red Bull",
+       "nameEn": "Red Bull",
        "desc": "",
        "descEn": "",
-       "size": "1 L",
-       "sizeEn": "1 L",
+       "size": "",
+       "sizeEn": "",
        "price": 200,
        "hidden": false
-      },
+      }
+     ]
+    },
+    {
+     "name": "Águas",
+     "nameEn": "Water",
+     "items": [
       {
        "name": "Água Vumba",
        "nameEn": "Vumba water",
@@ -576,174 +582,6 @@
        "size": "",
        "sizeEn": "",
        "price": 200,
-       "hidden": false
-      },
-      {
-       "name": "Sumol",
-       "nameEn": "Sumol",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 120,
-       "hidden": false
-      },
-      {
-       "name": "Tutti Frutti",
-       "nameEn": "Tutti Frutti",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 150,
-       "hidden": false
-      },
-      {
-       "name": "Red Bull",
-       "nameEn": "Red Bull",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 200,
-       "hidden": false
-      }
-     ]
-    },
-    {
-     "name": "Sumos naturais",
-     "nameEn": "Fresh juices",
-     "items": [
-      {
-       "name": "Sumo do dia",
-       "nameEn": "Juice of the day",
-       "desc": "Fruta da época",
-       "descEn": "Seasonal fruit",
-       "size": "",
-       "sizeEn": "",
-       "price": 400,
-       "hidden": false
-      },
-      {
-       "name": "Get Started",
-       "nameEn": "Get Started",
-       "desc": "Laranja e cenoura",
-       "descEn": "Orange and carrot",
-       "size": "",
-       "sizeEn": "",
-       "price": 350,
-       "hidden": false
-      },
-      {
-       "name": "A Must",
-       "nameEn": "A Must",
-       "desc": "Maçã e ananás",
-       "descEn": "Apple and pineapple",
-       "size": "",
-       "sizeEn": "",
-       "price": 400,
-       "hidden": false
-      }
-     ]
-    },
-    {
-     "name": "Cafés e chás",
-     "nameEn": "Coffee & tea",
-     "items": [
-      {
-       "name": "Café expresso normal",
-       "nameEn": "Espresso coffee",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 120,
-       "hidden": false
-      },
-      {
-       "name": "Café descafeinado",
-       "nameEn": "Decaffeinated coffee",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 120,
-       "hidden": false
-      },
-      {
-       "name": "Chá",
-       "nameEn": "Tea",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 120,
-       "hidden": false
-      }
-     ]
-    },
-    {
-     "name": "Sidras",
-     "nameEn": "Ciders",
-     "items": [
-      {
-       "name": "Savana Dry",
-       "nameEn": "Savana Dry",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 180,
-       "hidden": false
-      },
-      {
-       "name": "Savana Lemon",
-       "nameEn": "Savana Lemon",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 180,
-       "hidden": false
-      },
-      {
-       "name": "Bernini garrafa",
-       "nameEn": "Bernini bottle",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 180,
-       "hidden": false
-      },
-      {
-       "name": "Brutal garrafa",
-       "nameEn": "Brutal bottle",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 150,
-       "hidden": false
-      },
-      {
-       "name": "Brutal lata",
-       "nameEn": "Brutal can",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 200,
-       "hidden": false
-      },
-      {
-       "name": "Hunters Gold",
-       "nameEn": "Hunters Gold",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 160,
        "hidden": false
       }
      ]
@@ -860,6 +698,187 @@
        "size": "",
        "sizeEn": "",
        "price": 120,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Sidras",
+     "nameEn": "Ciders",
+     "items": [
+      {
+       "name": "Savana Dry",
+       "nameEn": "Savana Dry",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 180,
+       "hidden": false
+      },
+      {
+       "name": "Savana Lemon",
+       "nameEn": "Savana Lemon",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 180,
+       "hidden": false
+      },
+      {
+       "name": "Bernini garrafa",
+       "nameEn": "Bernini bottle",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 180,
+       "hidden": false
+      },
+      {
+       "name": "Brutal garrafa",
+       "nameEn": "Brutal bottle",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "Brutal lata",
+       "nameEn": "Brutal can",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Hunters Gold",
+       "nameEn": "Hunters Gold",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 160,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Cafés e chás",
+     "nameEn": "Coffee & tea",
+     "items": [
+      {
+       "name": "Café expresso normal",
+       "nameEn": "Espresso coffee",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 120,
+       "hidden": false
+      },
+      {
+       "name": "Café descafeinado",
+       "nameEn": "Decaffeinated coffee",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 120,
+       "hidden": false
+      },
+      {
+       "name": "Chá",
+       "nameEn": "Tea",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 120,
+       "hidden": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sumos",
+   "nameEn": "Juices",
+   "icon": "drinks",
+   "categories": [
+    {
+     "name": "Sumos naturais",
+     "nameEn": "Fresh juices",
+     "items": [
+      {
+       "name": "Sumo do dia",
+       "nameEn": "Juice of the day",
+       "desc": "Fruta da época",
+       "descEn": "Seasonal fruit",
+       "size": "",
+       "sizeEn": "",
+       "price": 400,
+       "hidden": false
+      },
+      {
+       "name": "Get Started",
+       "nameEn": "Get Started",
+       "desc": "Laranja e cenoura",
+       "descEn": "Orange and carrot",
+       "size": "",
+       "sizeEn": "",
+       "price": 350,
+       "hidden": false
+      },
+      {
+       "name": "A Must",
+       "nameEn": "A Must",
+       "desc": "Maçã e ananás",
+       "descEn": "Apple and pineapple",
+       "size": "",
+       "sizeEn": "",
+       "price": 400,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Sumos",
+     "nameEn": "Juices",
+     "items": [
+      {
+       "name": "Compal",
+       "nameEn": "Compal",
+       "desc": "",
+       "descEn": "",
+       "size": "1 L",
+       "sizeEn": "1 L",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Sumol",
+       "nameEn": "Sumol",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 120,
+       "hidden": false
+      },
+      {
+       "name": "Tutti Frutti",
+       "nameEn": "Tutti Frutti",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
        "hidden": false
       }
      ]
@@ -1279,42 +1298,6 @@
      ]
     },
     {
-     "name": "Gin tónico",
-     "nameEn": "Gin & tonic",
-     "items": [
-      {
-       "name": "Maracujá Tonic",
-       "nameEn": "Passion Fruit Tonic",
-       "desc": "Tanqueray, polpa de maracujá, gomos de laranja e tónica",
-       "descEn": "Tanqueray, passion fruit pulp, orange segments and tonic",
-       "size": "",
-       "sizeEn": "",
-       "price": 450,
-       "hidden": false
-      },
-      {
-       "name": "Tia Tonic",
-       "nameEn": "Tia Tonic",
-       "desc": "Beefeater Pink, frutos vermelhos, chá vermelho, framboesas e tónica",
-       "descEn": "Beefeater Pink, red berries, rooibos tea, raspberries and tonic",
-       "size": "",
-       "sizeEn": "",
-       "price": 500,
-       "hidden": false
-      },
-      {
-       "name": "Kiwi Tonic",
-       "nameEn": "Kiwi Tonic",
-       "desc": "Gin Bombay, polpa de kiwi e tónica",
-       "descEn": "Bombay gin, kiwi pulp and tonic",
-       "size": "",
-       "sizeEn": "",
-       "price": 600,
-       "hidden": false
-      }
-     ]
-    },
-    {
      "name": "Caipirinhas",
      "nameEn": "Caipirinhas",
      "items": [
@@ -1392,6 +1375,125 @@
        "size": "",
        "sizeEn": "",
        "price": 1800,
+       "hidden": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gin",
+   "nameEn": "Gin",
+   "icon": "cock",
+   "categories": [
+    {
+     "name": "Gin",
+     "nameEn": "Gin",
+     "items": [
+      {
+       "name": "Gordon's",
+       "nameEn": "Gordon's",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 150,
+       "hidden": false
+      },
+      {
+       "name": "Gordon's Pink",
+       "nameEn": "Gordon's Pink",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Tanqueray",
+       "nameEn": "Tanqueray",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Bombay",
+       "nameEn": "Bombay",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "Hendrick's",
+       "nameEn": "Hendrick's",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 250,
+       "hidden": true
+      },
+      {
+       "name": "Beefeater Pink",
+       "nameEn": "Beefeater Pink",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 250,
+       "hidden": false
+      },
+      {
+       "name": "Beefeater Dry",
+       "nameEn": "Beefeater Dry",
+       "desc": "",
+       "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      }
+     ]
+    },
+    {
+     "name": "Gin tónico",
+     "nameEn": "Gin & tonic",
+     "items": [
+      {
+       "name": "Maracujá Tonic",
+       "nameEn": "Passion Fruit Tonic",
+       "desc": "Tanqueray, polpa de maracujá, gomos de laranja e tónica",
+       "descEn": "Tanqueray, passion fruit pulp, orange segments and tonic",
+       "size": "",
+       "sizeEn": "",
+       "price": 450,
+       "hidden": false
+      },
+      {
+       "name": "Tia Tonic",
+       "nameEn": "Tia Tonic",
+       "desc": "Beefeater Pink, frutos vermelhos, chá vermelho, framboesas e tónica",
+       "descEn": "Beefeater Pink, red berries, rooibos tea, raspberries and tonic",
+       "size": "",
+       "sizeEn": "",
+       "price": 500,
+       "hidden": false
+      },
+      {
+       "name": "Kiwi Tonic",
+       "nameEn": "Kiwi Tonic",
+       "desc": "Gin Bombay, polpa de kiwi e tónica",
+       "descEn": "Bombay gin, kiwi pulp and tonic",
+       "size": "",
+       "sizeEn": "",
+       "price": 600,
        "hidden": false
       }
      ]
@@ -1500,22 +1602,38 @@
      ]
     },
     {
-     "name": "Gin",
-     "nameEn": "Gin",
+     "name": "Vodka",
+     "nameEn": "Vodka",
      "items": [
       {
-       "name": "Gordon's",
-       "nameEn": "Gordon's",
+       "name": "Absolut",
+       "nameEn": "Absolut",
        "desc": "",
        "descEn": "",
+       "size": "",
+       "sizeEn": "",
+       "price": 200,
+       "hidden": false
+      },
+      {
+       "name": "1818",
+       "nameEn": "1818",
+       "desc": "Smirnoff 1818",
+       "descEn": "Smirnoff 1818",
        "size": "",
        "sizeEn": "",
        "price": 150,
        "hidden": false
-      },
+      }
+     ]
+    },
+    {
+     "name": "Tequila",
+     "nameEn": "Tequila",
+     "items": [
       {
-       "name": "Gordon's Pink",
-       "nameEn": "Gordon's Pink",
+       "name": "Tequila Reposado",
+       "nameEn": "Tequila Reposado",
        "desc": "",
        "descEn": "",
        "size": "",
@@ -1524,8 +1642,8 @@
        "hidden": false
       },
       {
-       "name": "Tanqueray",
-       "nameEn": "Tanqueray",
+       "name": "Tequila Silver",
+       "nameEn": "Tequila Silver",
        "desc": "",
        "descEn": "",
        "size": "",
@@ -1534,43 +1652,13 @@
        "hidden": false
       },
       {
-       "name": "Bombay",
-       "nameEn": "Bombay",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 200,
-       "hidden": false
-      },
-      {
-       "name": "Hendrick's",
-       "nameEn": "Hendrick's",
+       "name": "Tequila Chocolate",
+       "nameEn": "Tequila Chocolate",
        "desc": "",
        "descEn": "",
        "size": "",
        "sizeEn": "",
        "price": 250,
-       "hidden": true
-      },
-      {
-       "name": "Beefeater Pink",
-       "nameEn": "Beefeater Pink",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 250,
-       "hidden": false
-      },
-      {
-       "name": "Beefeater Dry",
-       "nameEn": "Beefeater Dry",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 200,
        "hidden": false
       }
      ]
@@ -1630,16 +1718,6 @@
        "hidden": false
       },
       {
-       "name": "Tequila Reposado",
-       "nameEn": "Tequila Reposado",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 200,
-       "hidden": false
-      },
-      {
        "name": "Bacardi Branco",
        "nameEn": "Bacardi Branco",
        "desc": "",
@@ -1657,52 +1735,6 @@
        "size": "",
        "sizeEn": "",
        "price": 200,
-       "hidden": false
-      },
-      {
-       "name": "Tequila Silver",
-       "nameEn": "Tequila Silver",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 200,
-       "hidden": false
-      },
-      {
-       "name": "Tequila Chocolate",
-       "nameEn": "Tequila Chocolate",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 250,
-       "hidden": false
-      }
-     ]
-    },
-    {
-     "name": "Vodka",
-     "nameEn": "Vodka",
-     "items": [
-      {
-       "name": "Absolut",
-       "nameEn": "Absolut",
-       "desc": "",
-       "descEn": "",
-       "size": "",
-       "sizeEn": "",
-       "price": 200,
-       "hidden": false
-      },
-      {
-       "name": "1818",
-       "nameEn": "1818",
-       "desc": "Smirnoff 1818",
-       "descEn": "Smirnoff 1818",
-       "size": "",
-       "sizeEn": "",
-       "price": 150,
        "hidden": false
       }
      ]

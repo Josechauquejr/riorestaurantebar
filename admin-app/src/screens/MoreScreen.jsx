@@ -24,15 +24,15 @@ export default function MoreScreen({ menu, sync, onRetry, act, onLogout, admin }
         </a>
       </div>
 
-      <div className="section-t"><span>Grupos</span></div>
+      <div className="section-t"><span>Categorias</span></div>
       <div className="opts">
         {menu.groups.map((G, g) => { const Icon = GROUP_ICONS[G.icon] || Layers; const n = G.categories.reduce((s, c) => s + c.items.length, 0); return (
           <button key={g} type="button" className="opt" onClick={() => act.groupOptions(g)}>
             <span className="tile sm"><Icon size={19} /></span>
-            <span className="ct"><b>{G.name}</b><small>{plural(G.categories.length, "categoria", "categorias")} · {plural(n, "item", "itens")}</small></span>
+            <span className="ct"><b>{G.name}</b><small>{plural(G.categories.length, "subcategoria", "subcategorias")} · {plural(n, "item", "itens")}</small></span>
             <ChevronRight className="chev" size={19} />
           </button>); })}
-        <button type="button" className="addcard" onClick={act.addGroup}><Plus size={19} />Novo grupo</button>
+        <button type="button" className="addcard" onClick={act.addGroup}><Plus size={19} />Nova categoria</button>
       </div>
 
       <div className="section-t"><span>Importar</span></div>

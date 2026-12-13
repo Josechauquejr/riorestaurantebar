@@ -43,11 +43,11 @@ export default function MenuScreen({ menu, curG, setCurG, sync, onRetry, go, act
           <button type="button" className="btn" onClick={() => setQ("")}><X size={18} />Limpar pesquisa</button>
         </State>
       ) : !menu.groups.length ? (
-        <State kind="default" title="O menu está vazio" text="Comece por criar um grupo, por exemplo “Comida”.">
-          {admin && <button type="button" className="btn primary" onClick={act.addGroup}><Plus size={18} />Novo grupo</button>}
+        <State kind="default" title="O menu está vazio" text="Comece por criar uma categoria, por exemplo “Comida”.">
+          {admin && <button type="button" className="btn primary" onClick={act.addGroup}><Plus size={18} />Nova categoria</button>}
         </State>
       ) : <>
-        <div className="chips" role="tablist" aria-label="Grupos">
+        <div className="chips" role="tablist" aria-label="Categorias">
           {menu.groups.map((gr, g) => { const Icon = GROUP_ICONS[gr.icon]; const n = gr.categories.reduce((s, c) => s + c.items.length, 0); return (
             <button key={g} type="button" role="tab" className="chip" aria-pressed={g === curG} aria-selected={g === curG} onClick={() => setCurG(g)}>
               {Icon && <Icon size={18} />}{gr.name}<b>{n}</b>
@@ -55,8 +55,8 @@ export default function MenuScreen({ menu, curG, setCurG, sync, onRetry, go, act
         </div>
 
         <div className="section-t">
-          <span>{G.name} · {plural(G.categories.length, "categoria", "categorias")}</span>
-          {admin && <MoreButton label={`Opções do grupo ${G.name}`} onClick={() => act.groupOptions(curG)} />}
+          <span>{G.name} · {plural(G.categories.length, "subcategoria", "subcategorias")}</span>
+          {admin && <MoreButton label={`Opções da categoria ${G.name}`} onClick={() => act.groupOptions(curG)} />}
         </div>
 
         {G.categories.length ? (
@@ -72,11 +72,11 @@ export default function MenuScreen({ menu, curG, setCurG, sync, onRetry, go, act
                   <ChevronRight className="chev" size={22} />
                 </button>);
             })}
-            {admin && <button type="button" className="addcard" onClick={() => act.addCategory(curG)}><FolderPlus size={20} />Nova categoria em {G.name}</button>}
+            {admin && <button type="button" className="addcard" onClick={() => act.addCategory(curG)}><FolderPlus size={20} />Nova subcategoria em {G.name}</button>}
           </div>
         ) : (
-          <State kind="empty" title={`${G.name} ainda não tem categorias`} text="Crie a primeira e adicione logo os itens.">
-            {admin && <button type="button" className="btn primary" onClick={() => act.addCategory(curG)}><FolderPlus size={18} />Nova categoria</button>}
+          <State kind="empty" title={`${G.name} ainda não tem subcategorias`} text="Crie a primeira e adicione logo os itens.">
+            {admin && <button type="button" className="btn primary" onClick={() => act.addCategory(curG)}><FolderPlus size={18} />Nova subcategoria</button>}
           </State>
         )}
       </>}
