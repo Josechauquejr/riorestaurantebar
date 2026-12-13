@@ -38,7 +38,7 @@ export default function MoreScreen({ menu, sync, onRetry, act, onLogout, admin }
       <div className="section-t"><span>Importar</span></div>
       <div className="opts">
         <button type="button" className="opt" onClick={act.importJson}>
-          <span className="tile sm"><FileDown size={19} /></span><span className="ct"><b>Importar menu.json</b><small>Publica no site o menu que está no código, em vez do atual</small></span><ChevronRight className="chev" size={19} />
+          <span className="tile sm"><FileDown size={19} /></span><span className="ct"><b>Importar menu.json</b><small>Normalmente não é preciso: o site junta sozinho as mudanças do menu.json</small></span><ChevronRight className="chev" size={19} />
         </button>
       </div>
       </>}

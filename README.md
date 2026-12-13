@@ -17,6 +17,15 @@ Menu digital (PT/EN) com um admin, pensado para o telemóvel, para editar itens,
 
 Cada publicação guarda uma versão. As últimas 60 ficam no **Histórico** do admin, para se poder voltar atrás.
 
+## Menu.json e admin juntos
+
+O menu pode ser mudado em dois sítios: no ficheiro `menu.json` (pelo código) e no admin. Não é preciso importar nada:
+
+- quando um deploy traz um `menu.json` diferente, o servidor junta as mudanças do ficheiro ao menu do admin (merge a três vias, `lib/merge.js` e `lib/sync.js`);
+- o que o ficheiro mudou entra; o que foi feito só no admin fica; se os dois mudaram o mesmo campo do mesmo item, vence o ficheiro;
+- os esgotados vêm sempre do admin;
+- se duas pessoas gravarem ao mesmo tempo (por exemplo, um garçom e o administrador), as duas mudanças são juntadas.
+
 ## App no telemóvel
 
 O admin é uma app instalável (PWA):

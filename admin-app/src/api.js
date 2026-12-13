@@ -17,7 +17,7 @@ export class ApiError extends Error {
 async function call(path, opts = {}, pw = auth.get()) {
   let r;
   try {
-    r = await fetch(path, { ...opts, headers: { "Content-Type": "application/json", "x-admin-password": pw } });
+    r = await fetch(path, { ...opts, headers: { "Content-Type": "application/json", "x-admin-password": pw, ...opts.headers } });
   } catch {
     throw new ApiError(0, "Sem ligação à internet.");
   }
@@ -28,14 +28,22 @@ async function call(path, opts = {}, pw = auth.get()) {
 }
 
 export const login = pw => call("/api/login", { method: "POST" }, pw);
-export const saveMenu = menu => call("/api/menu", { method: "PUT", body: JSON.stringify(menu) });
+// Versão do servidor sobre a qual este aparelho está a trabalhar. Vai com cada gravação: se entretanto
+// alguém gravou outra (ou o site juntou um menu.json novo), o servidor junta as duas em vez de apagar.
+const VER = "rio-version";
+const version = { get: () => localStorage.getItem(VER) || "", set: v => { if (v) localStorage.setItem(VER, v); } };
+export async function saveMenu(menu) {
+  const r = await call("/api/menu", { method: "PUT", body: JSON.stringify(menu), headers: { "x-menu-base": version.get() } });
+  version.set(r.version);
+  return r;
+}
 export const listVersions = () => call("/api/history");
 export const getVersion = id => call("/api/history?id=" + encodeURIComponent(id));
 
 export async function loadMenu() {
   try {
     const r = await fetch("/api/menu?t=" + Date.now(), { cache: "no-store" });
-    if (r.ok) return r.json();
+    if (r.ok) { version.set(r.headers.get("x-menu-version")); return r.json(); }
   } catch { /* usa o menu.json */ }
   let r;
   try { r = await fetch("/menu.json", { cache: "no-store" }); } catch { throw new ApiError(0, "Sem ligação à internet."); }

@@ -97,7 +97,8 @@ export default function App() {
           const r = await saveMenu(m);
           const saved = r?.menu || m;
           device.saveMenu(saved);
-          if (auth.role() !== "admin" && !pending.current) { menuRef.current = saved; setMenu(saved); }
+          // O servidor juntou esta gravação com outra mais recente (ou é garçom): mostra o resultado
+          if ((auth.role() !== "admin" || r?.merged) && !pending.current) { menuRef.current = saved; setMenu(saved); }
         }
         catch (e) {
           if (!pending.current) pending.current = m;

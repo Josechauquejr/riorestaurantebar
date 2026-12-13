@@ -1,31 +1,47 @@
 // GET  /api/menu  → menu atual (público). 404 se ainda não foi gravado nenhum: o site usa então /menu.json.
 // PUT  /api/menu  → grava um menu novo (admin), ou só o esgotado/disponível (garçom).
+// Antes de ler ou gravar, junta-se ao menu as mudanças de um menu.json novo (lib/sync.js).
+// Cada resposta diz a versão (cabeçalho x-menu-version). Quem grava diz sobre que versão trabalhou
+// (x-menu-base); se entretanto houve outra gravação, as duas são juntadas em vez de uma apagar a outra.
 import { send, fail, readJson, HttpError } from "../lib/http.js";
 import { requireUser } from "../lib/auth.js";
-import { currentMenu, applyAvailability } from "../lib/waiter.js";
 import { cleanMenu } from "../lib/validate.js";
-import { loadMenu, saveMenu } from "../lib/store.js";
+import { listVersions, readVersion, loadLatest, saveMenu } from "../lib/store.js";
+import { currentMenu, applyAvailability } from "../lib/waiter.js";
+import { syncMenuFile } from "../lib/sync.js";
+import { mergeMenu } from "../lib/merge.js";
 
 export default async function handler(req, res) {
   try {
     if (req.method === "GET") {
-      const menu = await loadMenu();
-      if (!menu) return send(res, 404, { error: "Ainda não há menu gravado." }, { "Cache-Control": "no-store" });
+      await syncMenuFile();
+      const latest = await loadLatest();
+      if (!latest) return send(res, 404, { error: "Ainda não há menu gravado." }, { "Cache-Control": "no-store" });
       // A CDN da Vercel guarda a resposta 10 s: as alterações aparecem no site em segundos.
-      return send(res, 200, menu, { "Cache-Control": "public, max-age=0, s-maxage=10, stale-while-revalidate=60" });
+      return send(res, 200, latest.menu, { "Cache-Control": "public, max-age=0, s-maxage=10, stale-while-revalidate=60", "x-menu-version": latest.id });
     }
     if (req.method === "PUT") {
       const role = await requireUser(req);
       const sent = cleanMenu(await readJson(req));
-      let menu = sent;
+      await syncMenuFile();
+      let menu = sent, merged = false;
       if (role === "waiter") {
         // Garçom: só o interruptor esgotado/disponível passa; o resto vem do menu gravado
         const r = applyAvailability(await currentMenu(), sent);
         menu = r.menu;
         if (!r.changed) return send(res, 200, { ok: true, version: null, menu }, { "Cache-Control": "no-store" });
+      } else {
+        // Gravação feita sobre uma versão que já não é a última: junta as duas
+        const baseId = String(req.headers["x-menu-base"] || "");
+        const latest = await loadLatest();
+        if (baseId && latest && latest.id !== baseId) {
+          const v = (await listVersions()).find(x => x.id === baseId);
+          const base = v ? await readVersion(v) : null;
+          if (base) { menu = cleanMenu(mergeMenu(base, latest.menu, sent)); merged = true; }
+        }
       }
       const id = await saveMenu(menu);
-      return send(res, 200, { ok: true, version: id, menu }, { "Cache-Control": "no-store" });
+      return send(res, 200, { ok: true, version: id, menu, merged }, { "Cache-Control": "no-store" });
     }
     res.setHeader("Allow", "GET, PUT");
     throw new HttpError(405, "Método não permitido.");
