@@ -12,23 +12,23 @@
   @page { size: A4; margin: 0 }
   * { box-sizing: border-box; margin: 0 }
   body { font-family: Montserrat, system-ui, sans-serif; background: #2a2f2c; color: #f2eee6; display: grid; place-items: center; min-height: 100vh; padding: 24px }
-  .sheet { width: 210mm; min-height: 297mm; background: #050706; padding: 18mm 18mm 14mm; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 9mm; box-shadow: 0 20px 60px rgba(0,0,0,.45) }
+  .sheet { width: 210mm; min-height: 297mm; background: #0a0402; padding: 18mm 18mm 14mm; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 9mm; box-shadow: 0 20px 60px rgba(0,0,0,.45) }
   .logo { width: 46mm }
   h1 { font-size: 30pt; font-weight: 800; line-height: 1.1; letter-spacing: -.01em }
-  h1 span { color: #2fd47a }
+  h1 span { color: #FFF0D6 }
   .lead { font-size: 13pt; color: #b9c2bc; max-width: 150mm; line-height: 1.45 }
   .qr { background: #fff; border-radius: 10mm; padding: 7mm; width: 100mm; height: 100mm }
   .qr img { width: 100%; height: 100%; display: block }
   ol { list-style: none; padding: 0; display: grid; gap: 4mm; width: 100%; max-width: 160mm; text-align: left; counter-reset: s }
-  li { counter-increment: s; display: flex; gap: 5mm; align-items: center; background: #111814; border-radius: 6mm; padding: 4.5mm 6mm; font-size: 13pt; line-height: 1.35 }
-  li::before { content: counter(s); flex: none; width: 10mm; height: 10mm; border-radius: 50%; background: #2fd47a; color: #03140a; font-weight: 800; display: grid; place-items: center; font-size: 13pt }
+  li { counter-increment: s; display: flex; gap: 5mm; align-items: center; background: #150b05; border-radius: 6mm; padding: 4.5mm 6mm; font-size: 13pt; line-height: 1.35 }
+  li::before { content: counter(s); flex: none; width: 10mm; height: 10mm; border-radius: 50%; background: #FFF0D6; color: #04141c; font-weight: 800; display: grid; place-items: center; font-size: 13pt }
   li b { color: #FFF0D6 }
   .foot { margin-top: auto; font-size: 10pt; color: #7d8a83 }
   .foot code { color: #b9c2bc; font-family: inherit; font-weight: 600 }
   .bar { position: fixed; top: 16px; right: 16px; display: flex; gap: 8px }
-  .bar button { font: 700 14px Montserrat, sans-serif; border: 0; border-radius: 999px; padding: 12px 20px; background: #FFF0D6; color: #050706; cursor: pointer }
+  .bar button { font: 700 14px Montserrat, sans-serif; border: 0; border-radius: 999px; padding: 12px 20px; background: #FFF0D6; color: #0a0402; cursor: pointer }
   @media print {
-    body { background: #050706; padding: 0; display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+    body { background: #0a0402; padding: 0; display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact }
     .sheet { box-shadow: none }
     .bar { display: none }
   }

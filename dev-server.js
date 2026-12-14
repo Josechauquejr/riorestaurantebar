@@ -17,7 +17,7 @@ process.env.ADMIN_PASSWORD ||= "teste";
 process.env.WAITER_PASSWORD ||= "garcom";
 const ROOT = process.cwd();
 const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".pdf": "application/pdf", ".svg": "image/svg+xml", ".js": "text/javascript", ".css": "text/css", ".webmanifest": "application/manifest+json" };
-const API = { menu: "./api/menu.js", login: "./api/login.js", history: "./api/history.js" };
+const API = { menu: "./api/menu.js", login: "./api/login.js", history: "./api/history.js", ai: "./api/ai.js" };
 const PRIVATE = /[\\/](\.data|\.git|node_modules|lib|api|admin-app|scripts|dist)([\\/]|$)/;
 
 const server = http.createServer(async (req, res) => {

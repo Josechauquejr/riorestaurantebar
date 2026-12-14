@@ -18,18 +18,19 @@ export default function CategoryScreen({ menu, g, c, sync, onRetry, go, act, fla
         right={admin ? <MoreButton label={`Opções de ${C.name}`} onClick={() => act.categoryOptions(g, c)} /> : null} />
       <div className="section-t"><span>{G.name} · {plural(C.items.length, "item", "itens")}{off ? ` · ${plural(off, "esgotado", "esgotados")}` : ""}</span></div>
       {C.items.length ? (
+        <>
         <div className="items">
           {C.items.map((it, i) => (
             <ItemRow key={i} it={it} flash={flash === `${g}.${c}.${i}`} onEdit={admin ? () => act.editItem(g, c, i) : undefined} onToggle={on => act.toggle(g, c, i, on)} />
           ))}
         </div>
+        {admin && <button type="button" className="addcard" style={{ marginTop: 12 }} onClick={() => act.addItem(g, c)}><Plus size={20} />Novo item em {C.name}</button>}
+        </>
       ) : (
-        <State kind="empty" title="Ainda não há itens aqui" text={admin ? `Adicione o primeiro item de ${C.name}: basta o nome e o preço.` : "Esta subcategoria ainda não tem itens."} />
+        <State kind="empty" title="Ainda não há itens aqui" text={admin ? `Adicione o primeiro item de ${C.name}: basta o nome e o preço.` : "Esta subcategoria ainda não tem itens."}>
+          {admin && <button type="button" className="btn primary" onClick={() => act.addItem(g, c)}><Plus size={18} />Novo item</button>}
+        </State>
       )}
-      {admin && <><div className="dock"><div>
-        <button type="button" className="btn primary block" onClick={() => act.addItem(g, c)}><Plus size={20} />Novo item em {C.name}</button>
-      </div></div>
-      <div style={{ height: 76 }} /></>}
     </div>
   );
 }

@@ -44,8 +44,8 @@ export function ItemRow({ it, sub, onEdit, onToggle, flash }) {
         <b><span className="nm">{it.name}</span>{it.hidden && <span className="tag">Esgotado</span>}</b>
         {line && <small>{line}</small>}
       </div>}
-      <span className="price">{fmt(it.price)}<i>MT</i></span>
-      <Toggle on={!it.hidden} onChange={onToggle} label={`${it.name}: disponível`} />
+      {it.price > 0 ? <span className="price">{fmt(it.price)}<i>MT</i></span> : <span className="price none">Sem preço</span>}
+      <Toggle on={!it.hidden} onChange={onToggle} label={`${it.name}: disponível`} caption={false} />
     </div>
   );
 }

@@ -7,7 +7,6 @@ import { GROUP_ICONS, catIcon, norm, plural } from "../icons.jsx";
 
 export default function MenuScreen({ menu, curG, setCurG, sync, onRetry, go, act, admin }) {
   const [q, setQ] = useState("");
-  const [searching, setSearching] = useState(false);
   const G = menu.groups[curG];
   const t = norm(q.trim());
 
@@ -18,15 +17,14 @@ export default function MenuScreen({ menu, curG, setCurG, sync, onRetry, go, act
 
   return (
     <div className="screen">
-      <TopBar title="Menu" sync={sync} onRetry={onRetry}
-        right={<button type="button" className="ib filled" aria-label="Procurar" onClick={() => { setSearching(s => !s); setQ(""); }}>{searching ? <X size={20} /> : <Search size={20} />}</button>} />
+      <TopBar title="Menu" sync={sync} onRetry={onRetry} />
 
-      {!searching && <InstallCard />}
+      {!t && <InstallCard />}
 
-      {searching && (
+      {(
         <div className="search">
           <Search size={19} />
-          <input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Procurar um prato ou bebida…" aria-label="Procurar no menu" enterKeyHint="search" />
+          <input value={q} onChange={e => setQ(e.target.value)} placeholder="Procurar um prato ou bebida…" aria-label="Procurar no menu" enterKeyHint="search" />
           {q && <button type="button" className="ib" onClick={() => setQ("")} aria-label="Limpar"><X size={18} /></button>}
         </div>
       )}
@@ -50,7 +48,7 @@ export default function MenuScreen({ menu, curG, setCurG, sync, onRetry, go, act
         <div className="chips" role="tablist" aria-label="Categorias">
           {menu.groups.map((gr, g) => { const Icon = GROUP_ICONS[gr.icon]; const n = gr.categories.reduce((s, c) => s + c.items.length, 0); return (
             <button key={g} type="button" role="tab" className="chip" aria-pressed={g === curG} aria-selected={g === curG} onClick={() => setCurG(g)}>
-              {Icon && <Icon size={18} />}{gr.name}<b>{n}</b>
+              {Icon && <Icon size={22} />}<span className="cn">{gr.name}</span><b>{n}</b>
             </button>); })}
         </div>
 

@@ -4,7 +4,17 @@ import { TopBar } from "./common.jsx";
 import { State } from "../ui/Illustration.jsx";
 import { listVersions } from "../api.js";
 
-const when = new Intl.DateTimeFormat("pt-PT", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+const when = new Intl.DateTimeFormat("pt-PT", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+// "há 5 min", "há 3 h", "há 2 dias": mais fácil de perceber do que só a data
+function ago(iso) {
+  const m = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
+  if (m < 1) return "agora mesmo";
+  if (m < 60) return `há ${m} min`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `há ${h} h`;
+  const d = Math.round(h / 24);
+  return d === 1 ? "ontem" : `há ${d} dias`;
+}
 
 export default function HistoryScreen({ sync, onRetry, act }) {
   const [state, setState] = useState({ loading: true });
@@ -29,7 +39,7 @@ export default function HistoryScreen({ sync, onRetry, act }) {
             {state.list.map((v, k) => (
               <button key={v.id} type="button" className="opt" disabled={k === 0} onClick={() => act.restore(v)}>
                 <span className="tile sm"><History size={19} /></span>
-                <span className="ct"><b>{when.format(new Date(v.at))}</b><small>{k === 0 ? "Versão no site agora" : "Toque para restaurar"}</small></span>
+                <span className="ct"><b>{when.format(new Date(v.at))}</b><small>{k === 0 ? `No site agora · ${ago(v.at)}` : `${ago(v.at)} · toque para restaurar`}</small></span>
                 {k > 0 && <RotateCcw className="chev" size={19} />}
               </button>
             ))}

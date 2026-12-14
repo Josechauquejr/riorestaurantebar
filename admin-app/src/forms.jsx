@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Plus, Check, ChevronDown, ChevronRight, ArrowUp, ArrowDown, Trash2, CircleAlert, ListPlus, FolderPlus, Layers } from "lucide-react";
+import { Sparkles, LoaderCircle, Plus, Check, ChevronDown, ChevronRight, ArrowUp, ArrowDown, Trash2, CircleAlert, ListPlus, FolderPlus, Layers } from "lucide-react";
 import Sheet from "./ui/Sheet.jsx";
 import Toggle from "./ui/Toggle.jsx";
 import { GROUP_ICONS, GROUP_LABEL } from "./icons.jsx";
+import { suggestItem } from "./api.js";
 
 const blankItem = { name: "", nameEn: "", desc: "", descEn: "", size: "", sizeEn: "", price: "", hidden: false };
 
@@ -18,9 +19,27 @@ export function ItemSheet({ mode, menu, at, item, again, onSubmit, onClose, onDe
   const [en, setEn] = useState(!!(item && (item.descEn || (item.nameEn && item.nameEn !== item.name))));
   const [more, setMore] = useState(!!(item && (item.size || item.desc)));
   const [err, setErr] = useState("");
+  const [ai, setAi] = useState({ busy: false, done: false });
   const set = k => e => setV(s => ({ ...s, [k]: e.target.value }));
   const [g, c] = where.split(".").map(Number);
   const cat = menu.groups[g]?.categories[c];
+
+  // IA: preenche só o que está vazio (o que a equipa escreveu fica como está). Nada é guardado até carregar em Guardar.
+  async function askAI() {
+    setErr(""); setAi({ busy: true, done: false });
+    try {
+      const r = await suggestItem({ name: v.name, group: menu.groups[g]?.name, category: cat?.name, size: v.size, desc: v.desc });
+      setV(s => {
+        const o = { ...s };
+        for (const k of ["desc", "nameEn", "descEn", "sizeEn"]) if (!String(o[k] || "").trim() && r[k]) o[k] = r[k];
+        return o;
+      });
+      if (r.desc) setMore(true);
+      setEn(true); setAi({ busy: false, done: true });
+    } catch (e) {
+      setAi({ busy: false, done: false }); setErr(e.message || "A IA não respondeu.");
+    }
+  }
 
   function submit(e) {
     e.preventDefault();
@@ -45,6 +64,13 @@ export function ItemSheet({ mode, menu, at, item, again, onSubmit, onClose, onDe
       <form id="itemForm" className="form" onSubmit={submit} noValidate>
         <Field label="Nome"><input className="input" value={v.name} onChange={set("name")} placeholder="ex.: Bolinhos de bacalhau" data-autofocus={adding || undefined} maxLength={80} enterKeyHint="next" /></Field>
         <Field label="Preço"><span className="money"><input className="input big" value={v.price} onChange={e => setV(s => ({ ...s, price: e.target.value.replace(/\D/g, "") }))} inputMode="numeric" placeholder="0" enterKeyHint="done" aria-label="Preço em meticais" /><i>MT</i></span></Field>
+
+        <div className="aibox">
+          <button type="button" className="btn block" onClick={askAI} disabled={ai.busy || !v.name.trim()}>
+            {ai.busy ? <LoaderCircle size={19} className="spin" /> : <Sparkles size={19} />}{ai.busy ? "A pensar…" : "Sugerir descrição e inglês com IA"}
+          </button>
+          <small>{ai.done ? "Sugestão posta nos campos vazios. Reveja antes de guardar." : !v.name.trim() ? "Escreva o nome para a IA ajudar." : "A IA escreve a descrição e as traduções. Pode corrigir tudo."}</small>
+        </div>
 
         {chooseCategory && (
           <Field label="Subcategoria">

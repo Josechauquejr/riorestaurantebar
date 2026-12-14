@@ -76,6 +76,9 @@
   "functions": {
     "api/menu.js": {
       "includeFiles": "menu.json"
+    },
+    "api/ai.js": {
+      "maxDuration": 30
     }
   }
 }

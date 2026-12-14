@@ -58,6 +58,18 @@ Para instalar nos telemóveis dos garçons: no admin, **Mais → Cartaz com QR c
 
 Localmente, a palavra-passe de garçom é `garcom`.
 
+## IA para descrições e traduções (Gemini)
+
+No formulário de um item, o botão **Sugerir descrição e inglês com IA** preenche, nos campos que estiverem vazios, a descrição em português, o nome e a descrição em inglês e a porção em inglês. Nada é guardado até carregar em Guardar. Só o administrador pode usar.
+
+Para ligar:
+
+1. Criar uma chave em https://aistudio.google.com/apikey.
+2. Na Vercel, em **Settings → Environment Variables**, criar `GEMINI_API_KEY` com a chave e fazer **Redeploy**.
+3. Opcional: `GEMINI_MODEL` (por omissão `gemini-2.5-flash`).
+
+A chave fica só no servidor (`api/ai.js`, `lib/gemini.js`) e nunca vai para o telemóvel. Localmente: `$env:GEMINI_API_KEY="..."; npm run dev`.
+
 ## Testar no computador
 
 ```

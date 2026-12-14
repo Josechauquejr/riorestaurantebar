@@ -27,6 +27,8 @@ async function call(path, opts = {}, pw = auth.get()) {
   return body;
 }
 
+// IA (Gemini): sugere descrição e traduções de um item
+export const suggestItem = body => call("/api/ai", { method: "POST", body: JSON.stringify(body) });
 export const login = pw => call("/api/login", { method: "POST" }, pw);
 // Versão do servidor sobre a qual este aparelho está a trabalhar. Vai com cada gravação: se entretanto
 // alguém gravou outra (ou o site juntou um menu.json novo), o servidor junta as duas em vez de apagar.

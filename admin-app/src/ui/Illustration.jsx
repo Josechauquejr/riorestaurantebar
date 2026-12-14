@@ -1,6 +1,6 @@
 // Ilustrações próprias: um quadrado arredondado (do logótipo do Pulso) com "barras de pulso"
 // e o rio do Rio por baixo. Cada situação acrescenta o seu objecto.
-const C = { bg: "#111814", bg2: "#17201b", line: "#2fd47a", cream: "#FFF0D6", amber: "#f3bd5c", red: "#ff7a6a", faint: "#3a4741" };
+const C = { bg: "var(--s2)", bg2: "var(--s3)", line: "var(--green)", cream: "var(--cream)", amber: "var(--amber)", red: "var(--red)", faint: "var(--faint)" };
 
 function Base({ children, accent = C.line }) {
   return (
@@ -27,7 +27,7 @@ export default function Illustration({ kind }) {
       return <Base><Bars x={52} y={58} /><circle cx="96" cy="50" r="20" stroke={C.cream} strokeWidth="5" fill={C.bg2} /><path d="M110 64l14 14" stroke={C.cream} strokeWidth="6" />
         <path d="M90 50h12" stroke={C.faint} strokeWidth="4" /></Base>;
     case "allgood": // nada esgotado
-      return <Base><Bars x={56} y={80} color={C.line} /><circle cx="84" cy="44" r="22" fill={C.line} /><path d="M73 44l8 8 15-16" stroke="#03140a" strokeWidth="5" /></Base>;
+      return <Base><Bars x={56} y={80} color={C.line} /><circle cx="84" cy="44" r="22" fill={C.line} /><path d="M73 44l8 8 15-16" stroke="var(--on-green)" strokeWidth="5" /></Base>;
     case "offline": // sem ligação
       return <Base accent={C.red}><path d="M62 70h44a14 14 0 0 0 0-28 20 20 0 0 0-38-4 16 16 0 0 0-6 32z" stroke={C.cream} strokeWidth="4" fill={C.bg2} />
         <path d="M56 32l62 52" stroke={C.red} strokeWidth="5" /></Base>;
@@ -41,7 +41,7 @@ export default function Illustration({ kind }) {
     case "history": // versões
       return <Base><circle cx="84" cy="54" r="24" stroke={C.cream} strokeWidth="4" fill={C.bg2} /><path d="M84 42v12l8 6" stroke={C.line} strokeWidth="4" /><path d="M56 40l4 8 8-3" stroke={C.cream} strokeWidth="4" /></Base>;
     case "add": // confirmar criar: barras de pulso + um sinal de mais a brilhar
-      return <Base><Bars x={52} y={78} color={C.faint} /><circle cx="84" cy="46" r="22" fill={C.cream} /><path d="M84 35v22M73 46h22" stroke="#050706" strokeWidth="5" />
+      return <Base><Bars x={52} y={78} color={C.faint} /><circle cx="84" cy="46" r="22" fill={C.cream} /><path d="M84 35v22M73 46h22" stroke="var(--on-cream)" strokeWidth="5" />
         <path d="M118 26l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill={C.line} /></Base>;
     case "pause": // confirmar desativar: prato com o olho fechado
       return <Base accent={C.amber}><circle cx="84" cy="56" r="26" stroke={C.cream} strokeWidth="4" fill={C.bg2} />

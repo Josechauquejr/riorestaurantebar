@@ -1,10 +1,14 @@
-import { ExternalLink, LogOut, Layers, Plus, ChevronRight, Download, CircleCheck, QrCode, UserRound, FileDown } from "lucide-react";
+import { useState } from "react";
+import { ExternalLink, LogOut, Layers, Plus, ChevronRight, Download, CircleCheck, QrCode, UserRound, FileDown, Sun, Moon, Monitor } from "lucide-react";
+import { getPref, setPref } from "../theme.js";
 import { useInstall } from "../ui/Install.jsx";
 import { TopBar } from "./common.jsx";
 import { GROUP_ICONS, plural } from "../icons.jsx";
 
 export default function MoreScreen({ menu, sync, onRetry, act, onLogout, admin }) {
   const { pwa, available, install, sheet } = useInstall();
+  const [theme, setTheme] = useState(getPref());
+  const pick = p => { setPref(p); setTheme(p); };
   return (
     <div className="screen">
       <TopBar title="Mais" sync={sync} onRetry={onRetry} />
@@ -14,6 +18,13 @@ export default function MoreScreen({ menu, sync, onRetry, act, onLogout, admin }
         </a>
         {available && <button type="button" className="opt" onClick={install}><span className="tile sm"><Download size={19} /></span><span className="ct"><b>Instalar a app</b><small>Ícone no telemóvel, abre num toque e funciona sem rede</small></span><ChevronRight className="chev" size={19} /></button>}
         {pwa.installed && <div className="opt"><span className="tile sm"><CircleCheck size={19} /></span><span className="ct"><b>App instalada</b><small>Atualiza-se sozinha quando houver versão nova</small></span></div>}
+      </div>
+
+      <div className="section-t"><span>Aspeto</span></div>
+      <div className="seg" role="group" aria-label="Tema">
+        {[["light", "Claro", Sun], ["dark", "Escuro", Moon], ["auto", "Automático", Monitor]].map(([k, label, Icon]) => (
+          <button key={k} type="button" aria-pressed={theme === k} onClick={() => pick(k)}><Icon size={18} />{label}</button>
+        ))}
       </div>
 
       {admin && <>

@@ -24,8 +24,8 @@ export default defineConfig({
         scope: "/admin/",
         display: "standalone",
         orientation: "portrait",
-        background_color: "#040605",
-        theme_color: "#050706",
+        background_color: "#000000",
+        theme_color: "#000000",
         categories: ["business", "food"],
         icons: [
           { src: "icons/icon-192.png", sizes: "192x192", type: "image/png" },
