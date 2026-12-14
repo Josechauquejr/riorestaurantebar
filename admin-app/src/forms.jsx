@@ -27,13 +27,17 @@ export function ItemSheet({ mode, menu, at, item, again, onSubmit, onClose, onDe
   async function askAI() {
     setErr(""); setAi({ busy: true, done: false });
     try {
-      const r = await suggestItem({ name: v.name, group: menu.groups[g]?.name, category: cat?.name, size: v.size, desc: v.desc });
+      const r = await suggestItem({ name: v.name, group: menu.groups[g]?.name, category: cat?.name, size: v.size, desc: v.desc,
+        categories: menu.groups.flatMap((G, gi) => G.categories.map((C, ci) => ({ id: `${gi}.${ci}`, label: `${G.name} · ${C.name}` }))) });
       setV(s => {
         const o = { ...s };
         for (const k of ["desc", "nameEn", "descEn", "sizeEn"]) if (!String(o[k] || "").trim() && r[k]) o[k] = r[k];
         return o;
       });
-      setEn(true); setAi({ busy: false, done: true });
+      // Só muda a subcategoria num item novo: ao editar, mover o item seria uma surpresa
+      let moved = "";
+      if (adding && r.categoryId && r.categoryId !== where) { setWhere(r.categoryId); const [a, b] = r.categoryId.split(".").map(Number); moved = menu.groups[a]?.categories[b]?.name || ""; }
+      setEn(true); setAi({ busy: false, done: true, moved });
     } catch (e) {
       setAi({ busy: false, done: false }); setErr(e.message || "A IA não respondeu.");
     }
@@ -64,7 +68,7 @@ export function ItemSheet({ mode, menu, at, item, again, onSubmit, onClose, onDe
           onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); e.currentTarget.form.elements.price.focus(); } }} /></Field>
 
         <div className="row2">
-          <Field label="Preço"><span className="money"><input name="price" className="input big" value={v.price} onChange={e => setV(s => ({ ...s, price: e.target.value.replace(/D/g, "") }))} onFocus={e => e.target.select()} inputMode="numeric" placeholder="0" enterKeyHint="done" aria-label="Preço em meticais" /><i>MT</i></span></Field>
+          <Field label="Preço"><span className="money"><input name="price" className="input big" value={v.price} onChange={e => setV(s => ({ ...s, price: e.target.value.replace(/\D/g, "") }))} onFocus={e => e.target.select()} inputMode="numeric" placeholder="0" enterKeyHint="done" aria-label="Preço em meticais" /><i>MT</i></span></Field>
           <Field label="Porção" hint="opcional"><input className="input big sm" value={v.size} onChange={set("size")} maxLength={30} placeholder="300 g" enterKeyHint="next" /></Field>
         </div>
 
@@ -78,7 +82,7 @@ export function ItemSheet({ mode, menu, at, item, again, onSubmit, onClose, onDe
         </Field>
 
         {chooseCategory && (
-          <Field label="Subcategoria">
+          <Field label="Subcategoria" hint={ai.moved ? `a IA escolheu “${ai.moved}”` : ""}>
             <select className="select" value={where} onChange={e => setWhere(e.target.value)}>
               {menu.groups.map((G, gi) => <optgroup key={gi} label={G.name}>{G.categories.map((C, ci) => <option key={ci} value={`${gi}.${ci}`}>{C.name}</option>)}</optgroup>)}
             </select>
