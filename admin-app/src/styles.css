@@ -42,8 +42,8 @@ svg.lucide{flex:none}
 .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;min-height:64px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px 18px;margin:0 -18px 0;background:linear-gradient(var(--bg) 70%,transparent)}
 .topbar h1{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .topbar.sub h1{font-size:19px}
-.brandmark{width:40px;height:40px;border-radius:13px;background:var(--s2);display:grid;place-items:center;flex:none}
-.brandmark img{width:28px}
+.brandmark{width:44px;height:44px;border-radius:13px;background:#581f01;overflow:hidden;display:grid;place-items:center;flex:none}
+.brandmark img{width:100%;height:100%;display:block}
 
 /* Estado de publicação (sempre visível) */
 .sync{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;background:var(--s1);color:var(--muted);border:0;white-space:nowrap}
@@ -205,8 +205,8 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.72)}
 /* ---------- Entrada ---------- */
 .login{min-height:100dvh;display:grid;place-items:center;padding:24px}
 .login form{width:min(380px,100%);display:grid;gap:14px}
-.login .logo{width:84px;height:84px;border-radius:28px;background:var(--s1);display:grid;place-items:center;margin:0 auto 4px}
-.login .logo img{width:56px}
+.login .logo{width:112px;height:112px;border-radius:30px;background:#581f01;overflow:hidden;display:grid;place-items:center;margin:0 auto 4px}
+.login .logo img{width:100%;height:100%;display:block}
 .login h1{text-align:center;margin:0;font-size:24px;font-weight:800}
 .login p{text-align:center;margin:0 0 8px;color:var(--muted)}
 .login label.keep{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);cursor:pointer}

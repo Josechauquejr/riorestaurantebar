@@ -1,4 +1,4 @@
-const LOGO = import.meta.env.BASE_URL + "rio-logo.png";
+const LOGO = import.meta.env.BASE_URL + "icons/icon-192.png";
 import { ChevronLeft, MoreHorizontal } from "lucide-react";
 import Toggle from "../ui/Toggle.jsx";
 import { UpdateBanner } from "../ui/Install.jsx";

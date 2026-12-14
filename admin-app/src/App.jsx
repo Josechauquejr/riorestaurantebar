@@ -1,4 +1,4 @@
-const LOGO = import.meta.env.BASE_URL + "rio-logo.png";
+const LOGO = import.meta.env.BASE_URL + "icons/icon-192.png";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LayoutGrid, EyeOff, Eye, History, Ellipsis, Plus, Pencil, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Trash2, FolderPlus, RefreshCw, LogIn, RotateCcw, FileDown } from "lucide-react";
 import { auth, device, offlineLogin, login, loadMenu, loadMenuJson, saveMenu, getVersion } from "./api.js";
