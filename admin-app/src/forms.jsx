@@ -37,7 +37,10 @@ export function ItemSheet({ mode, menu, at, item, again, onSubmit, onClose, onDe
       // Só muda a subcategoria num item novo: ao editar, mover o item seria uma surpresa
       let moved = "";
       if (adding && r.categoryId && r.categoryId !== where) { setWhere(r.categoryId); const [a, b] = r.categoryId.split(".").map(Number); moved = menu.groups[a]?.categories[b]?.name || ""; }
-      setEn(true); setAi({ busy: false, done: true, moved });
+      setEn(true);
+      // o que a IA preencheu = o que estava vazio e ela devolveu
+      const parts = [...(String(v.desc || "").trim() ? [] : r.desc ? ["descrição"] : []), ...((!String(v.nameEn || "").trim() && r.nameEn) || (!String(v.descEn || "").trim() && r.descEn) ? ["inglês"] : []), ...(moved ? ["subcategoria"] : [])];
+      setAi({ busy: false, done: true, moved, parts });
     } catch (e) {
       setAi({ busy: false, done: false }); setErr(e.message || "A IA não respondeu.");
     }
@@ -72,14 +75,15 @@ export function ItemSheet({ mode, menu, at, item, again, onSubmit, onClose, onDe
           <Field label="Porção" hint="opcional"><input className="input big sm" value={v.size} onChange={set("size")} maxLength={30} placeholder="300 g" enterKeyHint="next" /></Field>
         </div>
 
-        <Field label="Descrição" hint={ai.done ? "Sugestão da IA. Reveja antes de guardar." : "opcional · a IA escreve-a por si"}>
-          <span className="fieldai">
-            <input className="input" value={v.desc} onChange={set("desc")} placeholder="O que leva, como é feito" maxLength={200} enterKeyHint="done" />
-            <button type="button" className={"ai-btn" + (ai.busy ? " busy" : "")} onClick={askAI} disabled={ai.busy || !v.name.trim()} aria-label="Sugerir descrição e inglês com IA" title={v.name.trim() ? "Sugerir com IA" : "Escreva o nome primeiro"}>
-              {ai.busy ? <LoaderCircle size={19} className="spin" /> : <Sparkles size={19} />}
-            </button>
-          </span>
-        </Field>
+        <div className="aibox">
+          <button type="button" className="aibtn" onClick={askAI} disabled={ai.busy || !v.name.trim()}>
+            <span className="ico">{ai.busy ? <LoaderCircle size={20} className="spin" /> : <Sparkles size={20} />}</span>
+            <span className="tx"><b>{ai.busy ? "A pensar…" : ai.done ? "Sugerir de novo" : "Preencher com IA"}</b>
+              <small>{!v.name.trim() ? "Escreva primeiro o nome" : ai.done ? (ai.parts?.length ? `Preencheu: ${ai.parts.join(", ")}. Reveja antes de guardar.` : "Nada por preencher: já tem tudo escrito.") : "Descrição, inglês e subcategoria"}</small></span>
+          </button>
+        </div>
+
+        <Field label="Descrição" hint="opcional"><input className="input" value={v.desc} onChange={set("desc")} placeholder="O que leva, como é feito" maxLength={200} enterKeyHint="done" /></Field>
 
         {chooseCategory && (
           <Field label="Subcategoria" hint={ai.moved ? `a IA escolheu “${ai.moved}”` : ""}>
