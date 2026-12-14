@@ -17,7 +17,6 @@ export function ItemSheet({ mode, menu, at, item, again, onSubmit, onClose, onDe
   const [v, setV] = useState(() => ({ ...blankItem, ...item, price: item?.price ?? "" }));
   const [where, setWhere] = useState(`${at.g}.${at.c}`);
   const [en, setEn] = useState(!!(item && (item.descEn || (item.nameEn && item.nameEn !== item.name))));
-  const [more, setMore] = useState(!!(item && (item.size || item.desc)));
   const [err, setErr] = useState("");
   const [ai, setAi] = useState({ busy: false, done: false });
   const set = k => e => setV(s => ({ ...s, [k]: e.target.value }));
@@ -34,7 +33,6 @@ export function ItemSheet({ mode, menu, at, item, again, onSubmit, onClose, onDe
         for (const k of ["desc", "nameEn", "descEn", "sizeEn"]) if (!String(o[k] || "").trim() && r[k]) o[k] = r[k];
         return o;
       });
-      if (r.desc) setMore(true);
       setEn(true); setAi({ busy: false, done: true });
     } catch (e) {
       setAi({ busy: false, done: false }); setErr(e.message || "A IA não respondeu.");
@@ -62,15 +60,22 @@ export function ItemSheet({ mode, menu, at, item, again, onSubmit, onClose, onDe
         </> : <button form="itemForm" className="btn primary block" type="submit"><Check size={19} />Guardar</button>}
       </>}>
       <form id="itemForm" className="form" onSubmit={submit} noValidate>
-        <Field label="Nome"><input className="input" value={v.name} onChange={set("name")} placeholder="ex.: Bolinhos de bacalhau" data-autofocus={adding || undefined} maxLength={80} enterKeyHint="next" /></Field>
-        <Field label="Preço"><span className="money"><input className="input big" value={v.price} onChange={e => setV(s => ({ ...s, price: e.target.value.replace(/\D/g, "") }))} inputMode="numeric" placeholder="0" enterKeyHint="done" aria-label="Preço em meticais" /><i>MT</i></span></Field>
+        <Field label="Nome"><input className="input" value={v.name} onChange={set("name")} placeholder="ex.: Bolinhos de bacalhau" data-autofocus={adding || undefined} maxLength={80} enterKeyHint="next" autoCapitalize="sentences"
+          onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); e.currentTarget.form.elements.price.focus(); } }} /></Field>
 
-        <div className="aibox">
-          <button type="button" className="btn block" onClick={askAI} disabled={ai.busy || !v.name.trim()}>
-            {ai.busy ? <LoaderCircle size={19} className="spin" /> : <Sparkles size={19} />}{ai.busy ? "A pensar…" : "Sugerir descrição e inglês com IA"}
-          </button>
-          <small>{ai.done ? "Sugestão posta nos campos vazios. Reveja antes de guardar." : !v.name.trim() ? "Escreva o nome para a IA ajudar." : "A IA escreve a descrição e as traduções. Pode corrigir tudo."}</small>
+        <div className="row2">
+          <Field label="Preço"><span className="money"><input name="price" className="input big" value={v.price} onChange={e => setV(s => ({ ...s, price: e.target.value.replace(/D/g, "") }))} onFocus={e => e.target.select()} inputMode="numeric" placeholder="0" enterKeyHint="done" aria-label="Preço em meticais" /><i>MT</i></span></Field>
+          <Field label="Porção" hint="opcional"><input className="input big sm" value={v.size} onChange={set("size")} maxLength={30} placeholder="300 g" enterKeyHint="next" /></Field>
         </div>
+
+        <Field label="Descrição" hint={ai.done ? "Sugestão da IA. Reveja antes de guardar." : "opcional · a IA escreve-a por si"}>
+          <span className="fieldai">
+            <input className="input" value={v.desc} onChange={set("desc")} placeholder="O que leva, como é feito" maxLength={200} enterKeyHint="done" />
+            <button type="button" className={"ai-btn" + (ai.busy ? " busy" : "")} onClick={askAI} disabled={ai.busy || !v.name.trim()} aria-label="Sugerir descrição e inglês com IA" title={v.name.trim() ? "Sugerir com IA" : "Escreva o nome primeiro"}>
+              {ai.busy ? <LoaderCircle size={19} className="spin" /> : <Sparkles size={19} />}
+            </button>
+          </span>
+        </Field>
 
         {chooseCategory && (
           <Field label="Subcategoria">
@@ -80,24 +85,18 @@ export function ItemSheet({ mode, menu, at, item, again, onSubmit, onClose, onDe
           </Field>
         )}
 
-        <label className="switchrow">
-          <div><b>{v.hidden ? "Esgotado" : "Disponível"}</b><small>{v.hidden ? "Fica guardado, mas não aparece no site." : "Aparece no menu do site."}</small></div>
-          <Toggle on={!v.hidden} onChange={on => setV(s => ({ ...s, hidden: !on }))} label="Disponível" />
-        </label>
+        {!adding && (
+          <label className="switchrow">
+            <div><b>{v.hidden ? "Esgotado" : "Disponível"}</b><small>{v.hidden ? "Fica guardado, mas não aparece no site." : "Aparece no menu do site."}</small></div>
+            <Toggle on={!v.hidden} onChange={on => setV(s => ({ ...s, hidden: !on }))} label="Disponível" />
+          </label>
+        )}
 
-        <button type="button" className="more-t" onClick={() => setMore(m => !m)} aria-expanded={more}>{more ? <ChevronDown size={18} /> : <ChevronRight size={18} />}Porção e descrição <span style={{ color: "var(--faint)", fontWeight: 600 }}>(opcional)</span></button>
-        {more && <>
-          <Field label="Porção" hint="ex.: 300 g, ½, para 2"><input className="input" value={v.size} onChange={set("size")} maxLength={30} /></Field>
-          <Field label="Descrição"><input className="input" value={v.desc} onChange={set("desc")} placeholder="O que leva, como é feito" maxLength={200} /></Field>
-        </>}
-
-        <button type="button" className="more-t" onClick={() => setEn(m => !m)} aria-expanded={en}>{en ? <ChevronDown size={18} /> : <ChevronRight size={18} />}Em inglês <span style={{ color: "var(--faint)", fontWeight: 600 }}>(opcional)</span></button>
+        <button type="button" className="more-t" onClick={() => setEn(m => !m)} aria-expanded={en}>{en ? <ChevronDown size={18} /> : <ChevronRight size={18} />}Em inglês <span style={{ color: "var(--faint)", fontWeight: 600 }}>(opcional{ai.done ? " · IA" : ""})</span></button>
         {en && <>
           <Field label="Nome em inglês" hint="vazio = igual ao português"><input className="input" value={v.nameEn} onChange={set("nameEn")} placeholder={v.name} maxLength={80} /></Field>
-          <div className="row2">
-            <Field label="Porção (EN)"><input className="input" value={v.sizeEn} onChange={set("sizeEn")} placeholder={v.size} maxLength={30} /></Field>
-            <Field label="Descrição (EN)"><input className="input" value={v.descEn} onChange={set("descEn")} maxLength={200} /></Field>
-          </div>
+          <Field label="Descrição em inglês"><input className="input" value={v.descEn} onChange={set("descEn")} maxLength={200} /></Field>
+          <Field label="Porção em inglês" hint="vazio = igual ao português"><input className="input" value={v.sizeEn} onChange={set("sizeEn")} placeholder={v.size} maxLength={30} /></Field>
         </>}
 
         {!adding && (
@@ -135,7 +134,7 @@ export function CategorySheet({ mode, menu, g: g0, cat, onSubmit, onClose }) {
         </> : <button form="catForm" className="btn primary block" type="submit"><Check size={19} />Guardar</button>}
       </>}>
       <form id="catForm" className="form" onSubmit={submit} noValidate>
-        <Field label="Nome"><input className="input" value={name} onChange={e => setName(e.target.value)} placeholder="ex.: Sobremesas" data-autofocus maxLength={60} /></Field>
+        <Field label="Nome"><input className="input" value={name} onChange={e => setName(e.target.value)} placeholder="ex.: Sobremesas" data-autofocus maxLength={60} enterKeyHint="next" /></Field>
         <Field label="Nome em inglês" hint="opcional"><input className="input" value={nameEn} onChange={e => setNameEn(e.target.value)} placeholder="ex.: Desserts" maxLength={60} /></Field>
         {adding && menu.groups.length > 1 && (
           <Field label="Categoria">

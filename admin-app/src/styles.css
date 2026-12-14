@@ -433,3 +433,12 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8
 .fab{transition:transform .25s var(--ease)}.fab:active{transform:scale(.92) rotate(90deg)}
 .search input{transition:border-color .2s,box-shadow .25s var(--ease)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Formulário de item: preço e porção lado a lado, IA dentro do campo da descrição */
+.row2 .input.big.sm{font-size:18px;font-weight:700}
+.fieldai{position:relative;display:block}
+.fieldai .input{padding-right:62px}
+.ai-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:12px;border:0;background:var(--cream);color:var(--on-cream);display:grid;place-items:center;transition:transform .2s var(--ease),opacity .2s}
+.ai-btn:active{transform:translateY(-50%) scale(.92)}
+.ai-btn:disabled{opacity:.35}
+.ai-btn.busy{opacity:.8}
