@@ -430,7 +430,8 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8
 .card:active{transform:scale(.98)}
 .tab svg{transition:transform .3s var(--ease),color .2s}
 .tab[aria-current="page"] svg{transform:translateY(-2px) scale(1.12)}
-.fab{transition:transform .25s var(--ease)}.fab:active{transform:scale(.92) rotate(90deg)}
+.fab{transition:transform .25s var(--ease)}.fab:active{transform:translateY(-14px) scale(.92)}
+@media (min-width:1100px){.fab:active{transform:scale(.97)}}
 .search input{transition:border-color .2s,box-shadow .25s var(--ease)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
