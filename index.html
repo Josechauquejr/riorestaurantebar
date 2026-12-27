@@ -820,7 +820,7 @@
         <h1 class="brand">
           <img
             class="logo"
-            src="rio-logo.png"
+            src="/rio-logo.png"
             alt="Rio Restaurante &amp; Bar"
           />
         </h1>
@@ -862,7 +862,7 @@
     <footer>
       <img
         class="logo"
-        src="rio-logo.png"
+        src="/rio-logo.png"
         alt="Rio Restaurante &amp; Bar"
       /><span>Restaurante &amp; Bar</span>
       <svg
@@ -887,7 +887,7 @@
             <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg
           ><span class="pt">Seguir no Instagram</span
           ><span class="en">Follow on Instagram</span></a
-        ><a class="dl" id="dl" href="menu-rio-pt.pdf" download="Menu-Rio-PT.pdf"
+        ><a class="dl" id="dl" href="/menu-rio-pt.pdf" download="Menu-Rio-PT.pdf"
           ><svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3v12m0 0-4-4m4 4 4-4M4 20h16" /></svg
           ><span class="pt">Baixar menu (PDF)</span
@@ -929,8 +929,9 @@
           if (!r.ok) throw 0;
           data = await r.json();
         } catch (e) {
-          data = await (await fetch("menu.json")).json();
+          data = await (await fetch("/menu.json")).json();
         }
+        window.rioMenu = data; // o /tablet/ compara com este para saber se o menu mudou
         // MENU: lista plana de categorias visíveis; GROUPS: [nome, nome EN, primeira categoria, fim, ícone]
         const MENU = [],
           GROUPS = [];
@@ -1194,7 +1195,7 @@
         const langBtns = [...document.querySelectorAll("#lang button")];
         function setLang(l) {
           document.documentElement.dataset.l = l;
-          dlBtn.href = l === "en" ? "menu-rio-en.pdf" : "menu-rio-pt.pdf";
+          dlBtn.href = l === "en" ? "/menu-rio-en.pdf" : "/menu-rio-pt.pdf";
           dlBtn.setAttribute(
             "download",
             l === "en" ? "Menu-Rio-EN.pdf" : "Menu-Rio-PT.pdf",

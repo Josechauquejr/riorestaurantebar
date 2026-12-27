@@ -58,6 +58,15 @@ Para instalar nos telemóveis dos garçons: no admin, **Mais → Cartaz com QR c
 
 Localmente, a palavra-passe de garçom é `garcom`.
 
+## Menu do cliente no tablet
+
+`/tablet` é o menu normal dos clientes como app instalável, para os garçons mostrarem à mesa. Não pede palavra-passe e não permite alterar nada.
+
+- Abrir `https://<o-seu-site>/tablet` no tablet e tocar em **Instalar app** (no iPad: Safari → Partilhar → Adicionar ao ecrã principal).
+- As mudanças feitas no admin aparecem sozinhas em cerca de um minuto, quando ninguém está a mexer no tablet.
+- Sem rede, mostra o último menu guardado.
+- A página é gerada a partir do `index.html` (`scripts/tablet.mjs`): o que se muda no site muda também no tablet. O resto está em `tablet/`.
+
 ## IA para descrições e traduções (Gemini)
 
 No formulário de um item, o botão **Sugerir descrição e inglês com IA** preenche, nos campos que estiverem vazios, a descrição em português, o nome e a descrição em inglês e a porção em inglês. Nada é guardado até carregar em Guardar. Só o administrador pode usar.

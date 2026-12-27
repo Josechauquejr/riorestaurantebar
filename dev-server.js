@@ -1,6 +1,7 @@
 // Servidor só para testar no computador: `npm run dev` e abrir http://localhost:3000
 // - /api/*  → as mesmas funções que correm na Vercel
 // - /admin  → o admin em React (Vite, com recarregamento automático)
+// - /tablet → o menu do cliente como app instalável (gerado a partir do index.html)
 // - resto   → o site público (index.html, menu.json, imagens)
 // Sem BLOB_READ_WRITE_TOKEN, o menu gravado fica em .data/ (não vai para a Vercel).
 // Palavra-passe local: "teste", ou outra com: $env:ADMIN_PASSWORD="..."; npm run dev
@@ -8,6 +9,7 @@ import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { createServer as createVite } from "vite";
+import { tabletHtml } from "./scripts/tablet.mjs";
 
 // npm run preview → serve o admin já compilado (dist/admin), com service worker e cache como na Vercel
 const DIST = process.argv.includes("--dist");
@@ -25,6 +27,11 @@ const server = http.createServer(async (req, res) => {
   const m = url.pathname.match(/^\/api\/(\w+)$/);
   if (m && API[m[1]]) return (await import(API[m[1]])).default(req, res);
   if (url.pathname === "/admin" || url.pathname === "/admin.html") { res.writeHead(302, { Location: "/admin/" }); return res.end(); }
+  if (url.pathname === "/tablet") { res.writeHead(302, { Location: "/tablet/" }); return res.end(); }
+  if (url.pathname === "/tablet/") {
+    res.setHeader("Content-Type", TYPES[".html"]);
+    return res.end(tabletHtml(await readFile(join(ROOT, "index.html"), "utf8")));
+  }
   if (DIST && url.pathname.startsWith("/admin/")) {
     let rel = decodeURIComponent(url.pathname.slice("/admin/".length)) || "index.html";
     if (rel === "qr") rel = "qr.html"; // como na Vercel (cleanUrls)

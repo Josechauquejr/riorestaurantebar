@@ -1,0 +1,40 @@
+/* Só para /tablet/: o botão de instalar e a janela com os passos. O resto é o menu normal (index.html). */
+.cover .actions { flex-wrap: wrap; }
+#install {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  flex: 1 0 100%;   /* linha própria, por baixo dos outros botões */
+  justify-content: center;
+  margin: 0;
+  min-height: 48px;
+  border: 1.5px solid var(--cream);
+  background: none;
+  color: var(--cream);
+}
+#install[hidden] { display: none; }
+#steps {
+  width: min(92vw, 420px);
+  margin: auto;
+  padding: 24px;
+  border: 1px solid rgba(245, 220, 188, 0.5);
+  border-radius: 20px;
+  background: #351802;
+  color: var(--cream);
+}
+#steps::backdrop { background: rgba(0, 0, 0, 0.6); }
+#steps h2 { margin: 0 0 12px; font-size: 20px; }
+#steps ol { margin: 0 0 20px; padding-left: 20px; line-height: 1.6; }
+#steps li { margin: 0 0 8px; }
+#steps button {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--g3);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}

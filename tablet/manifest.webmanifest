@@ -1,0 +1,19 @@
+{
+  "id": "/tablet/",
+  "name": "Rio · Menu do cliente",
+  "short_name": "Menu Cliente",
+  "description": "O menu do Rio Restaurante & Bar para mostrar aos clientes no tablet.",
+  "lang": "pt-PT",
+  "start_url": "/tablet/",
+  "scope": "/tablet/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#351802",
+  "theme_color": "#351802",
+  "categories": ["food"],
+  "icons": [
+    { "src": "/admin/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/admin/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/admin/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
