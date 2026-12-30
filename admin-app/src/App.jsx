@@ -1,7 +1,8 @@
 const LOGO = import.meta.env.BASE_URL + "icons/icon-192.png";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LayoutGrid, EyeOff, Eye, History, Ellipsis, Plus, Pencil, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Trash2, FolderPlus, RefreshCw, LogIn, RotateCcw, FileDown } from "lucide-react";
-import { auth, device, offlineLogin, login, loadMenu, loadMenuJson, saveMenu, getVersion } from "./api.js";
+import { auth, device, offlineLogin, login, loadMenu, loadMenuJson, saveMenu, getVersion, baixarAlteracoes, MENUS } from "./api.js";
+import { MenuSwitch } from "./screens/common.jsx";
 import { State } from "./ui/Illustration.jsx";
 import { plural } from "./icons.jsx";
 import Toast from "./ui/Toast.jsx";
@@ -53,7 +54,14 @@ function Login({ onIn, notice }) {
   );
 }
 
+// Cada menu (normal ou da festa) é uma app à parte: ao trocar, começa de novo com os dados do outro.
 export default function App() {
+  const [qual, setQual] = useState(() => { const q = localStorage.getItem("rio-qual"); return MENUS.some(m => m.id === q) ? q : "menu"; });
+  const trocar = id => { localStorage.setItem("rio-qual", id); if (location.hash.startsWith("#/c/")) go("#/"); setQual(id); };
+  return <MenuSwitch.Provider value={{ qual, trocar }}><Gestao key={qual} qual={qual} /></MenuSwitch.Provider>;
+}
+
+function Gestao({ qual }) {
   const [authed, setAuthed] = useState(!!auth.get());
   const [role, setRole] = useState(auth.role());
   const admin = role === "admin";
@@ -70,11 +78,11 @@ export default function App() {
   const [sheet, setSheet] = useState(null);
   const [ask, setAsk] = useState(null);
   const [flash, setFlash] = useState("");
-  const [curG, setCurGState] = useState(() => +(localStorage.getItem("rio-group") || 0));
+  const [curG, setCurGState] = useState(() => +(localStorage.getItem(`rio-group-${qual}`) || 0));
   const menuRef = useRef(null), pending = useRef(null), busy = useRef(false);
   const hash = useHash();
 
-  const setCurG = g => { setCurGState(g); localStorage.setItem("rio-group", g); };
+  const setCurG = g => { setCurGState(g); localStorage.setItem(`rio-group-${qual}`, g); };
   const showToast = (msg, action, bad) => setToast({ msg, action, bad, id: Date.now() });
   const hideToast = useCallback(() => setToast(null), []);
   const confirm = opts => new Promise(res => setAsk({ ...opts, res }));
@@ -94,9 +102,9 @@ export default function App() {
         const m = pending.current; pending.current = null;
         setSync("saving");
         try {
-          const r = await saveMenu(m);
+          const r = await saveMenu(m, qual);
           const saved = r?.menu || m;
-          device.saveMenu(saved);
+          device.saveMenu(saved, qual);
           // O servidor juntou esta gravação com outra mais recente (ou é garçom): mostra o resultado
           if ((auth.role() !== "admin" || r?.merged) && !pending.current) { menuRef.current = saved; setMenu(saved); }
         }
@@ -107,11 +115,11 @@ export default function App() {
           return;
         }
       }
-      device.clearPending();
+      device.clearPending(qual);
       setToast(t => (t?.bad ? null : t));   // o aviso de erro sai quando volta a publicar
       setSync("ok");
     } finally { busy.current = false; }
-  }, []);
+  }, [qual]);
 
   // ---------- Carregar ----------
   // Se ficaram alterações por publicar neste aparelho (app fechada sem rede), essas ganham e são enviadas.
@@ -119,18 +127,18 @@ export default function App() {
   const load = useCallback(() => {
     setLoadErr(null); setMenu(null);
     const show = m => { menuRef.current = m; setMenu(m); setCurGState(g => (g < m.groups.length ? g : 0)); };
-    const waiting = device.pending();
+    const waiting = device.pending(qual);
     if (waiting) {
       show(waiting); pending.current = waiting; flush();
       showToast("Havia alterações por publicar neste aparelho. A enviar…");
       return;
     }
-    loadMenu().then(m => { device.saveMenu(m); show(m); }, err => {
-      const saved = device.menu();
+    loadMenu(qual).then(m => { device.saveMenu(m, qual); show(m); }, err => {
+      const saved = device.menu(qual);
       if (!saved) return setLoadErr(err);
       show(saved); showToast("Sem ligação: está a ver a última cópia guardada neste aparelho.", null, true);
     });
-  }, [flush]);
+  }, [flush, qual]);
   useEffect(() => { if (authed) load(); }, [authed, load]);
   useEffect(() => { const on = () => { if (pending.current) flush(); }; addEventListener("online", on); return () => removeEventListener("online", on); }, [flush]);
   const retry = () => { if (!pending.current) pending.current = menuRef.current; flush(); };
@@ -138,7 +146,7 @@ export default function App() {
   function commit(next, msg, { undo = true } = {}) {
     const prev = menuRef.current;
     menuRef.current = next; setMenu(next);
-    device.setPending(next);   // guardado no aparelho até estar publicado: não se perde se a app fechar
+    device.setPending(next, qual);   // guardado no aparelho até estar publicado: não se perde se a app fechar
     pending.current = next; flush();
     if (msg) showToast(msg, undo ? { label: "Desfazer", run: () => commit(prev, "Desfeito", { undo: false }) } : null);
   }
@@ -211,12 +219,17 @@ export default function App() {
     },
     async restore(v) {
       if (!await confirm({ title: "Voltar a esta versão?", text: "O menu do site passa a ser o desta versão. Pode desfazer logo a seguir.", ok: "Restaurar", Icon: RotateCcw, illus: "history" })) return;
-      try { const m = await getVersion(v.id); commit(m, "Versão restaurada"); go("#/"); }
+      try { const m = await getVersion(v.id, qual); commit(m, "Versão restaurada"); go("#/"); }
       catch (e) { if (e.status !== 401) showToast(e.message, null, true); }
+    },
+    async alteracoes() {
+      if (pending.current) return showToast("Ainda há alterações por publicar. Tire o PDF depois de aparecer “Publicado”.", null, true);
+      try { await baixarAlteracoes(); showToast("PDF das alterações pronto"); }
+      catch (e) { showToast(e.message, null, true); }
     },
     async importJson() {
       let m;
-      try { m = await loadMenuJson(); } catch (e) { return showToast(e.message, null, true); }
+      try { m = await loadMenuJson(qual); } catch (e) { return showToast(e.message, null, true); }
       // Mantém o esgotado/disponível de hoje em cada item que já existe (pelo nome): o menu.json traz
       // os pratos e preços, o admin sabe o que acabou agora.
       const key = it => String(it.name).trim().toLowerCase() + "|" + String(it.size || "").trim().toLowerCase();
@@ -284,7 +297,7 @@ export default function App() {
   if (!menu) return <main className="app"><div className="screen" style={{ paddingTop: 80 }}>{[0, 1, 2, 3, 4].map(k => <div key={k} className="skel" />)}</div></main>;
 
   const hiddenCount = menu.groups.reduce((n, G) => n + G.categories.reduce((s, C) => s + C.items.filter(x => x.hidden).length, 0), 0);
-  const common = { menu, sync, onRetry: retry, go, act, admin };
+  const common = { qual, menu, sync, onRetry: retry, go, act, admin };
   const tab = route[0] === "esgotados" ? "hidden" : route[0] === "historico" ? "history" : route[0] === "mais" ? "more" : "menu";
   const sheetItemCount = sheet?.kind === "item" && sheet.mode === "edit" ? menu.groups[sheet.at.g]?.categories[sheet.at.c]?.items.length ?? 0 : 0;
 

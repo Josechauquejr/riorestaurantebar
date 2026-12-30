@@ -27,36 +27,57 @@ async function call(path, opts = {}, pw = auth.get()) {
   return body;
 }
 
+// O site tem dois menus: o normal ("menu") e o da festa ("final-do-ano"). Tudo o que lê ou grava recebe qual é.
+export const MENUS = [
+  { id: "menu", nome: "Menu normal", site: "/", ficheiro: "/menu.json" },
+  { id: "final-do-ano", nome: "Final do ano", site: "/final-do-ano", ficheiro: "/final-do-ano/menu.json" },
+];
+const comMenu = (path, m) => path + (m === "menu" ? "" : (path.includes("?") ? "&" : "?") + "m=" + m);
+const chave = (k, m) => (m === "menu" ? k : `${k}-${m}`);
+const ficheiro = m => MENUS.find(x => x.id === m).ficheiro;
+
 // IA (Gemini): sugere descrição e traduções de um item
 export const suggestItem = body => call("/api/ai", { method: "POST", body: JSON.stringify(body) });
 export const login = pw => call("/api/login", { method: "POST" }, pw);
 // Versão do servidor sobre a qual este aparelho está a trabalhar. Vai com cada gravação: se entretanto
 // alguém gravou outra (ou o site juntou um menu.json novo), o servidor junta as duas em vez de apagar.
 const VER = "rio-version";
-const version = { get: () => localStorage.getItem(VER) || "", set: v => { if (v) localStorage.setItem(VER, v); } };
-export async function saveMenu(menu) {
-  const r = await call("/api/menu", { method: "PUT", body: JSON.stringify(menu), headers: { "x-menu-base": version.get() } });
-  version.set(r.version);
+const version = { get: m => localStorage.getItem(chave(VER, m)) || "", set: (m, v) => { if (v) localStorage.setItem(chave(VER, m), v); } };
+export async function saveMenu(menu, m) {
+  const r = await call(comMenu("/api/menu", m), { method: "PUT", body: JSON.stringify(menu), headers: { "x-menu-base": version.get(m) } });
+  version.set(m, r.version);
   return r;
 }
-export const listVersions = () => call("/api/history");
-export const getVersion = id => call("/api/history?id=" + encodeURIComponent(id));
+export const listVersions = m => call(comMenu("/api/history", m));
+export const getVersion = (id, m) => call(comMenu("/api/history?id=" + encodeURIComponent(id), m));
 
-export async function loadMenu() {
+// PDF com o que muda do menu normal para o da festa (precisa da palavra-passe, por isso não é um link)
+export async function baixarAlteracoes() {
+  let r;
+  try { r = await fetch("/api/final-do-ano?doc=alteracoes", { headers: { "x-admin-password": auth.get() } }); }
+  catch { throw new ApiError(0, "O PDF precisa de internet. Tente de novo quando a rede voltar."); }
+  if (!r.ok) throw new ApiError(r.status, (await r.json().catch(() => ({}))).error || "Não foi possível fazer o PDF.");
+  const url = URL.createObjectURL(await r.blob());
+  const a = Object.assign(document.createElement("a"), { href: url, download: "Alteracoes-Final-do-Ano.pdf" });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+export async function loadMenu(m) {
   try {
-    const r = await fetch("/api/menu?t=" + Date.now(), { cache: "no-store" });
-    if (r.ok) { version.set(r.headers.get("x-menu-version")); return r.json(); }
+    const r = await fetch(comMenu("/api/menu?t=" + Date.now(), m), { cache: "no-store" });
+    if (r.ok) { version.set(m, r.headers.get("x-menu-version")); return r.json(); }
   } catch { /* usa o menu.json */ }
   let r;
-  try { r = await fetch("/menu.json", { cache: "no-store" }); } catch { throw new ApiError(0, "Sem ligação à internet."); }
+  try { r = await fetch(ficheiro(m), { cache: "no-store" }); } catch { throw new ApiError(0, "Sem ligação à internet."); }
   if (!r.ok) throw new ApiError(r.status, "Não foi possível carregar o menu.");
   return r.json();
 }
 
 // O menu.json do repositório (o que se edita no código), para o importar para o site
-export async function loadMenuJson() {
+export async function loadMenuJson(qual) {
   let r;
-  try { r = await fetch("/menu.json?t=" + Date.now(), { cache: "no-store" }); } catch { throw new ApiError(0, "Sem ligação à internet."); }
+  try { r = await fetch(ficheiro(qual) + "?t=" + Date.now(), { cache: "no-store" }); } catch { throw new ApiError(0, "Sem ligação à internet."); }
   if (!r.ok) throw new ApiError(r.status, "Não foi possível ler o menu.json.");
   const m = await r.json().catch(() => null);
   if (!Array.isArray(m?.groups)) throw new ApiError(0, "O menu.json não é um menu válido.");
@@ -69,11 +90,11 @@ export async function loadMenuJson() {
 const read = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* memória cheia: segue sem cópia */ } };
 export const device = {
-  menu: () => read("rio-menu"),
-  saveMenu: m => write("rio-menu", m),
-  pending: () => read("rio-pending"),
-  setPending: m => write("rio-pending", m),
-  clearPending: () => localStorage.removeItem("rio-pending"),
+  menu: m => read(chave("rio-menu", m)),
+  saveMenu: (menu, m) => write(chave("rio-menu", m), menu),
+  pending: m => read(chave("rio-pending", m)),
+  setPending: (menu, m) => write(chave("rio-pending", m), menu),
+  clearPending: m => localStorage.removeItem(chave("rio-pending", m)),
 };
 
 // Entrar sem rede: depois de uma entrada com rede guarda-se só uma impressão (SHA-256) da palavra-passe.

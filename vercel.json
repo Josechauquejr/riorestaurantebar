@@ -111,14 +111,54 @@
       "source": "/tablet",
       "destination": "/tablet/",
       "permanent": false
+    },
+    {
+      "source": "/final-do-ano/",
+      "destination": "/final-do-ano",
+      "permanent": false
+    },
+    {
+      "source": "/menu-final-do-ano.pdf",
+      "destination": "https://menuriorestaurantbar.vercel.app/final-do-ano/menu.pdf",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "rio-final-do-ano.vercel.app"
+        }
+      ]
+    },
+    {
+      "source": "/((?!final-do-ano/).*)",
+      "destination": "https://menuriorestaurantbar.vercel.app/final-do-ano",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "rio-final-do-ano.vercel.app"
+        }
+      ]
     }
   ],
   "functions": {
     "api/menu.js": {
-      "includeFiles": "menu.json"
+      "includeFiles": "{menu.json,final-do-ano/menu.json}"
     },
     "api/ai.js": {
       "maxDuration": 30
+    },
+    "api/final-do-ano.js": {
+      "includeFiles": "{menu.json,final-do-ano/*.json,final-do-ano/*.jpg,final-do-ano/fontes/**}"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/final-do-ano",
+      "destination": "/api/final-do-ano"
+    },
+    {
+      "source": "/final-do-ano/menu.pdf",
+      "destination": "/api/final-do-ano?doc=menu"
+    }
+  ]
 }

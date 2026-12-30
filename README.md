@@ -26,6 +26,18 @@ O menu pode ser mudado em dois sítios: no ficheiro `menu.json` (pelo código) e
 - os esgotados vêm sempre do admin;
 - se duas pessoas gravarem ao mesmo tempo (por exemplo, um garçom e o administrador), as duas mudanças são juntadas.
 
+## Menu da festa de Final do Ano
+
+- Página: `/final-do-ano`. Menu em PDF para os clientes: `/final-do-ano/menu.pdf`. Os dois são feitos no momento, com os preços gravados.
+- No admin, o botão **Menu normal / Final do ano** no topo escolhe o menu que se está a gerir. Cada um tem os seus itens, esgotados e histórico.
+- **Baixar PDF das alterações** (só administrador): preço normal, preço da festa e diferença de cada item, os que saem e os que são novos, para atualizar o sistema de gestão.
+- `final-do-ano/menu.json` é o menu inicial da festa. O campo `ref` liga cada item ao do menu normal (`categoria|nome|porção`), para comparar os preços.
+- `rio-final-do-ano.vercel.app`, o endereço antigo, encaminha para aqui (`vercel.json`).
+
+## Limites do armazenamento (Vercel Blob gratuito)
+
+O plano gratuito tem 2 000 operações caras (listar, gravar) e 10 000 simples (ler) por mês. Se forem passadas, o Blob para 30 dias: o site mostra os `menu.json` e o admin não grava. Por isso o menu é lido de um ficheiro fixo, sem listar, e fica na cache da Vercel até à gravação seguinte (`lib/cache.js`).
+
 ## App no telemóvel
 
 O admin é uma app instalável (PWA):

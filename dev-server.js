@@ -18,14 +18,19 @@ const PORT = Number(process.env.PORT) || 3000;
 process.env.ADMIN_PASSWORD ||= "teste";
 process.env.WAITER_PASSWORD ||= "garcom";
 const ROOT = process.cwd();
-const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".pdf": "application/pdf", ".svg": "image/svg+xml", ".js": "text/javascript", ".css": "text/css", ".webmanifest": "application/manifest+json" };
-const API = { menu: "./api/menu.js", login: "./api/login.js", history: "./api/history.js", ai: "./api/ai.js" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".pdf": "application/pdf", ".svg": "image/svg+xml", ".js": "text/javascript", ".css": "text/css", ".webmanifest": "application/manifest+json" };
+const API = { menu: "./api/menu.js", login: "./api/login.js", history: "./api/history.js", ai: "./api/ai.js", "final-do-ano": "./api/final-do-ano.js" };
 const PRIVATE = /[\\/](\.data|\.git|node_modules|lib|api|admin-app|scripts|dist)([\\/]|$)/;
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
-  const m = url.pathname.match(/^\/api\/(\w+)$/);
+  const m = url.pathname.match(/^\/api\/([\w-]+)$/);
   if (m && API[m[1]]) return (await import(API[m[1]])).default(req, res);
+  // O menu da festa: os mesmos endereços que o vercel.json define
+  if (url.pathname === "/final-do-ano" || url.pathname === "/final-do-ano/menu.pdf") {
+    req.url = "/api/final-do-ano" + (url.pathname.endsWith(".pdf") ? "?doc=menu" : "");
+    return (await import(API["final-do-ano"])).default(req, res);
+  }
   if (url.pathname === "/admin" || url.pathname === "/admin.html") { res.writeHead(302, { Location: "/admin/" }); return res.end(); }
   if (url.pathname === "/tablet") { res.writeHead(302, { Location: "/tablet/" }); return res.end(); }
   if (url.pathname === "/tablet/") {
@@ -48,6 +53,7 @@ const server = http.createServer(async (req, res) => {
   let p = decodeURIComponent(url.pathname);
   if (p === "/") p = "/index.html";
   else if (!extname(p)) p += ".html";
+  if (p.startsWith("/final-do-ano/") && !p.endsWith("/menu.json")) p = p.replace("/final-do-ano/", "/final-do-ano/public/");
   const file = normalize(join(ROOT, p));
   if (!file.startsWith(ROOT) || PRIVATE.test(file.slice(ROOT.length))) { res.statusCode = 404; return res.end("404"); }
   try {

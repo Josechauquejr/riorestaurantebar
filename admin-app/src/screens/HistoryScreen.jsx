@@ -16,11 +16,11 @@ function ago(iso) {
   return d === 1 ? "ontem" : `há ${d} dias`;
 }
 
-export default function HistoryScreen({ sync, onRetry, act }) {
+export default function HistoryScreen({ qual, sync, onRetry, act }) {
   const [state, setState] = useState({ loading: true });
   const load = () => {
     setState({ loading: true });
-    listVersions().then(list => setState({ list }), err => setState({ err }));
+    listVersions(qual).then(list => setState({ list }), err => setState({ err }));
   };
   useEffect(load, []);
   return (

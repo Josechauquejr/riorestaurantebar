@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Search, X, ChevronRight, Plus, FolderPlus, EyeOff } from "lucide-react";
+import { Search, X, ChevronRight, Plus, FolderPlus, EyeOff, FileDown } from "lucide-react";
 import { TopBar, MoreButton, ItemRow } from "./common.jsx";
 import { State } from "../ui/Illustration.jsx";
 import { InstallCard } from "../ui/Install.jsx";
 import { GROUP_ICONS, catIcon, norm, plural } from "../icons.jsx";
 
-export default function MenuScreen({ menu, curG, setCurG, sync, onRetry, go, act, admin }) {
+export default function MenuScreen({ qual, menu, curG, setCurG, sync, onRetry, go, act, admin }) {
   const [q, setQ] = useState("");
   const G = menu.groups[curG];
   const t = norm(q.trim());
@@ -20,6 +20,12 @@ export default function MenuScreen({ menu, curG, setCurG, sync, onRetry, go, act
       <TopBar title="Menu" sync={sync} onRetry={onRetry} />
 
       {!t && <InstallCard />}
+
+      {!t && admin && qual === "final-do-ano" && (
+        <button type="button" className="opt" style={{ marginBottom: 12 }} onClick={act.alteracoes}>
+          <span className="tile sm"><FileDown size={19} /></span><span className="ct"><b>Baixar PDF das alterações</b><small>Preço normal, preço da festa e diferença de cada item</small></span><ChevronRight className="chev" size={19} />
+        </button>
+      )}
 
       {(
         <div className="search">

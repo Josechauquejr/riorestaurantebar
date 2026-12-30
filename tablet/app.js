@@ -37,7 +37,7 @@ function reloadWhenIdle() {
 async function check() {
   if (!changed && window.rioMenu && navigator.onLine) {
     try {
-      const r = await fetch("/api/menu?t=" + Date.now(), { cache: "no-store" });
+      const r = await fetch("/api/menu", { cache: "no-store" });
       if (r.ok) changed = JSON.stringify(await r.json()) !== JSON.stringify(window.rioMenu);
     } catch { /* sem rede: fica o menu que está no ecrã */ }
   }

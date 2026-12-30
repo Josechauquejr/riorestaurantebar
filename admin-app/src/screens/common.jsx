@@ -1,5 +1,7 @@
 const LOGO = import.meta.env.BASE_URL + "icons/icon-192.png";
-import { ChevronLeft, MoreHorizontal } from "lucide-react";
+import { createContext, useContext } from "react";
+import { ChevronLeft, MoreHorizontal, UtensilsCrossed, PartyPopper } from "lucide-react";
+import { MENUS } from "../api.js";
 import Toggle from "../ui/Toggle.jsx";
 import { UpdateBanner } from "../ui/Install.jsx";
 import { usePWA } from "../pwa.js";
@@ -13,6 +15,18 @@ export function SyncPill({ sync, onRetry }) {
   return <span className={"sync" + (sync === "saving" ? " saving" : "")} role="status"><i />{sync === "saving" ? "A publicar…" : "Publicado"}</span>;
 }
 
+// Que menu se está a gerir: sempre à vista, para não se mudar o preço no menu errado
+export const MenuSwitch = createContext(null);
+const ICONE = { "menu": UtensilsCrossed, "final-do-ano": PartyPopper };
+function Trocar() {
+  const { qual, trocar } = useContext(MenuSwitch);
+  return (
+    <div className="seg dois" role="group" aria-label="Que menu está a gerir">
+      {MENUS.map(m => { const Icon = ICONE[m.id]; return <button key={m.id} type="button" aria-pressed={qual === m.id} onClick={() => qual !== m.id && trocar(m.id)}><Icon size={18} />{m.nome}</button>; })}
+    </div>
+  );
+}
+
 export function TopBar({ title, back, onBack, right, sync, onRetry }) {
   return (<>
     <header className={"topbar" + (back ? " sub" : "")}>
@@ -24,6 +38,7 @@ export function TopBar({ title, back, onBack, right, sync, onRetry }) {
       {right}
     </header>
     <UpdateBanner />
+    {!back && <Trocar />}
   </>);
 }
 

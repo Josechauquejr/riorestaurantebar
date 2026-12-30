@@ -48,7 +48,7 @@ export default defineConfig({
         runtimeCaching: [
           // Menu: tenta a rede primeiro (dados frescos); sem rede, usa a última cópia guardada
           {
-            urlPattern: ({ url, request }) => url.pathname === "/api/menu" && request.method === "GET",
+            urlPattern: ({ url, request }) => url.pathname === "/api/menu" && !url.searchParams.has("m") && request.method === "GET",
             handler: "NetworkFirst",
             options: { cacheName: "rio-menu", networkTimeoutSeconds: 5, matchOptions: { ignoreSearch: true }, expiration: { maxEntries: 3 }, cacheableResponse: { statuses: [200] } },
           },

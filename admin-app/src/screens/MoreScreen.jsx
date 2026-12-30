@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { ExternalLink, LogOut, Layers, Plus, ChevronRight, Download, CircleCheck, QrCode, UserRound, FileDown, Sun, Moon, Monitor } from "lucide-react";
 import { getPref, setPref } from "../theme.js";
+import { MENUS } from "../api.js";
 import { useInstall } from "../ui/Install.jsx";
 import { TopBar } from "./common.jsx";
 import { GROUP_ICONS, plural } from "../icons.jsx";
 
-export default function MoreScreen({ menu, sync, onRetry, act, onLogout, admin }) {
+export default function MoreScreen({ qual, menu, sync, onRetry, act, onLogout, admin }) {
   const { pwa, available, install, sheet } = useInstall();
   const [theme, setTheme] = useState(getPref());
   const pick = p => { setPref(p); setTheme(p); };
@@ -13,9 +14,15 @@ export default function MoreScreen({ menu, sync, onRetry, act, onLogout, admin }
     <div className="screen">
       <TopBar title="Mais" sync={sync} onRetry={onRetry} />
       <div className="opts">
-        <a className="opt" href="/" target="_blank" rel="noopener">
-          <span className="tile sm"><ExternalLink size={19} /></span><span className="ct"><b>Ver o site</b><small>Como os clientes veem o menu</small></span>
+        <a className="opt" href={MENUS.find(m => m.id === qual).site} target="_blank" rel="noopener">
+          <span className="tile sm"><ExternalLink size={19} /></span><span className="ct"><b>{qual === "menu" ? "Ver o site" : "Ver a página da festa"}</b><small>Como os clientes veem o menu</small></span>
         </a>
+        {qual === "final-do-ano" && <a className="opt" href="/final-do-ano/menu.pdf" target="_blank" rel="noopener">
+          <span className="tile sm"><FileDown size={19} /></span><span className="ct"><b>Menu da festa em PDF</b><small>Para mandar aos clientes ou imprimir</small></span>
+        </a>}
+        {qual === "final-do-ano" && admin && <button type="button" className="opt" onClick={act.alteracoes}>
+          <span className="tile sm"><FileDown size={19} /></span><span className="ct"><b>PDF das alterações</b><small>O que mudar no sistema de gestão</small></span><ChevronRight className="chev" size={19} />
+        </button>}
         {available && <button type="button" className="opt" onClick={install}><span className="tile sm"><Download size={19} /></span><span className="ct"><b>Instalar a app</b><small>Ícone no telemóvel, abre num toque e funciona sem rede</small></span><ChevronRight className="chev" size={19} /></button>}
         {pwa.installed && <div className="opt"><span className="tile sm"><CircleCheck size={19} /></span><span className="ct"><b>App instalada</b><small>Atualiza-se sozinha quando houver versão nova</small></span></div>}
       </div>

@@ -15,4 +15,7 @@ for (const f of files) await cp(f.name, `dist/${f.name}`);
 // O menu do cliente como app para o tablet dos garçons
 await cp("tablet", "dist/tablet", { recursive: true });
 await writeFile("dist/tablet/index.html", tabletHtml(await readFile("index.html", "utf8")));
+// O menu da festa: a página e os PDFs vêm de /api/final-do-ano; aqui vão as imagens e o menu inicial
+await cp("final-do-ano/public", "dist/final-do-ano", { recursive: true });
+await cp("final-do-ano/menu.json", "dist/final-do-ano/menu.json");
 console.log(`Site copiado para dist/: ${files.map(f => f.name).join(", ")}`);
