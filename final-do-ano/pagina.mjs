@@ -34,7 +34,7 @@ const I = n => `<svg class="ic i-${n}" viewBox="0 0 24 24" aria-hidden="true">${
 function lista(c) {
   return `<ul class="lin">${c.pratos.map(q => {
     const um = q.v.length === 1, [v] = q.v;
-    return `<li><div><b>${T(q.name, q.nameEn)}</b>${um && v.size ? `<small class="tam">${T(v.size, v.sizeEn)}</small>` : ""}${q.desc ? `<p>${T(q.desc, q.descEn)}</p>` : ""}</div>${um ? mt(v.price) : `<div class="var">${q.v.map(x => `<span><small>${T(x.size, x.sizeEn)}</small>${mt(x.price)}</span>`).join("")}</div>`}</li>`;
+    return `<li><div><b>${T(q.name, q.nameEn)}</b>${q.desc ? `<p>${T(q.desc, q.descEn)}</p>` : ""}${um && v.size ? `<small class="tam">${T(v.size, v.sizeEn)}</small>` : ""}</div>${um ? mt(v.price) : `<div class="var">${q.v.map(x => `<span><small>${T(x.size, x.sizeEn)}</small>${mt(x.price)}</span>`).join("")}</div>`}</li>`;
   }).join("")}</ul>`;
 }
 
@@ -152,7 +152,7 @@ ${FONTES}
   .lin > li + li { border-top: 1px solid var(--risco) }
   /* Tamanhos: sempre por baixo do nome, à esquerda; o preço de cada um à direita, na mesma linha */
   .tam { display: block; margin-top: 3px; font-size: 16px }
-  .var { grid-column: 1 / -1; display: grid; gap: 10px; margin-top: -8px } .var > span { display: flex; justify-content: space-between; align-items: baseline; gap: 16px } .var small { font-size: 17px } .var small::first-letter { text-transform: uppercase }
+  .var { grid-column: 1 / -1; display: grid; gap: 10px; margin-top: -6px } .var > span { display: flex; justify-content: space-between; align-items: baseline; gap: 16px } .var small { font-size: 17px } .var small::first-letter { text-transform: uppercase }
   .prox { margin: 16px 16px 0; font-size: 17px; min-height: 52px }
   footer { text-align: center; padding: 48px 24px calc(56px + env(safe-area-inset-bottom, 0px)) }
   footer img { width: 170px; height: auto } footer .botoes { max-width: 460px; margin: 16px auto 0 }

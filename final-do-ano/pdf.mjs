@@ -88,7 +88,7 @@ export function menuPdf(menu) {
   const pagina = (titulo, cats) => {
     let f = 16.3, c = colunas(doc, cats, f);
     while (c.alto > ALTURA && f > 7) c = colunas(doc, cats, f -= .2);
-    if (f < 10 && cats.length > 1) {   // não cabe com letra legível: continua noutra página
+    if (f < 12 && cats.length > 1) {   // não cabe com letra legível: continua noutra página
       const meio = Math.ceil(cats.length / 2);
       pagina(titulo, cats.slice(0, meio)); return pagina(titulo, cats.slice(meio));
     }
