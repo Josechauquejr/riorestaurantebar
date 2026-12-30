@@ -79,7 +79,7 @@ ${FONTES}
   [data-t=light] .logo { content: url(/final-do-ano/rio-logo-escuro.png) }
   [data-t=light] .foto.escura, html:not([data-t=light]) .foto.clara { display: none }
   [data-t=light] article, [data-t=light] .cartao { box-shadow: 0 1px 3px rgba(29,23,24,.1) }
-  .tema { display: grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--campo); color: var(--txt) }
+  .tema { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--campo); color: var(--txt) }
   [data-t=light] .i-sol, html:not([data-t=light]) .i-lua { display: none }
   *, *::before, *::after { box-sizing: border-box }
   html { background: var(--bg) }
@@ -117,15 +117,14 @@ ${FONTES}
     .foto.clara { position: absolute; left: 0; bottom: 0; margin: 0; width: calc(78vw - 370px); max-width: 780px; mask: linear-gradient(90deg, #000 60%, transparent 66%) }
     [data-t=light] .onda { mask: linear-gradient(90deg, transparent 36%, #000 62%) }
   }
-  .capa > .tema { position: absolute; z-index: 5; top: calc(8px + env(safe-area-inset-top, 0px)); left: 12px; background: none; color: var(--suave) }
-  #lang { position: absolute; z-index: 5; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; display: flex }
+  #ajustes { position: absolute; z-index: 5; top: calc(10px + env(safe-area-inset-top, 0px)); right: 14px; display: flex; align-items: center; gap: 6px } #lang { display: flex }
   #lang button { background: none; border: 0; min-width: 44px; min-height: 40px; font-weight: 700; font-size: 14px; color: var(--suave) }
   #lang button[aria-pressed=true] { color: var(--ouro); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px }
   #menu { max-width: 1080px; margin: auto; padding: 0 0 8px; min-height: 100svh }
   h2.gr { display: none }
   .ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
   #topo-menu { position: sticky; z-index: 6; top: 0; background: var(--bg); padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 8px }
-  .linha-busca { display: flex; gap: 8px } .busca { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 6px 0 16px; border-radius: 24px; background: var(--campo) }
+  .busca { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 6px 0 16px; border-radius: 24px; background: var(--campo) }
   .busca:focus-within { outline: 2px solid var(--ouro) } .busca > .ic { color: var(--suave) }
   .busca input { flex: 1; min-width: 0; height: 100%; padding: 0; background: none; border: 0; outline: 0; appearance: none; color: var(--txt); font: 600 17px Urbanist, sans-serif }
   .busca input::placeholder { color: var(--suave); opacity: 1 } .busca input::-webkit-search-cancel-button { display: none }
@@ -167,8 +166,7 @@ ${FONTES}
 </head>
 <body>
 <header class="capa" id="topo">
-  <div id="lang" role="group" aria-label="Idioma / Language"><button data-l="pt" aria-pressed="true">PT</button><button data-l="en" aria-pressed="false">EN</button></div>
-  <button type="button" class="tema">${I("sol")}${I("lua")}</button>
+  <div id="ajustes"><div id="lang" role="group" aria-label="Idioma / Language"><button data-l="pt" aria-pressed="true">PT</button><button data-l="en" aria-pressed="false">EN</button></div><button type="button" class="tema">${I("sol")}${I("lua")}</button></div>
   ${ONDA}
   ${TITULO}
   <div class="info">
@@ -181,7 +179,7 @@ ${FONTES}
 </header>
 <main id="menu">
 <div id="topo-menu">
-<div class="linha-busca"><div class="busca" role="search">${I("lupa")}<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Procurar no menu" aria-label="Procurar no menu"><button type="button" id="limpa" aria-label="Limpar a pesquisa" hidden>${I("fecha")}</button></div><button type="button" class="tema">${I("sol")}${I("lua")}</button></div>
+<div class="busca" role="search">${I("lupa")}<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Procurar no menu" aria-label="Procurar no menu"><button type="button" id="limpa" aria-label="Limpar a pesquisa" hidden>${I("fecha")}</button></div>
 <nav id="tabs" aria-label="Menu">${grupos.map(s => `<a href="#sep-${s.id}" data-s="${s.id}">${I(s.icon)}<span>${T(s.name, s.nameEn)}</span></a>`).join("")}</nav>
 </div>
 <section id="res" aria-live="polite" hidden></section>
