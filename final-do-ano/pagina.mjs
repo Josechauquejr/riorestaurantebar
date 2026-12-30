@@ -26,7 +26,6 @@ const TR = {
   sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.900 4.900l1.400 1.400m11.400 11.400 1.400 1.400M2 12h2m16 0h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>',
   lua: '<path d="M20.500 14.500A8.500 8.500 0 0 1 9.500 3.500a8.500 8.500 0 1 0 11 11Z"/>',
   seta: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
-  tel: '<path d="M22 16.900v3a2 2 0 0 1-2.200 2A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2Z"/>',
   baixar: '<path d="M12 3v12m0 0-4-4m4 4 4-4M4 20h16"/>',
 };
 const I = n => `<svg class="ic i-${n}" viewBox="0 0 24 24" aria-hidden="true">${TR[n]}</svg>`;
@@ -102,13 +101,6 @@ ${FONTES}
   .botoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px }
   .bt { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 8px 4px; border-radius: 12px; border: 1px solid var(--ouro); text-decoration: none; font-weight: 700; font-size: clamp(13px, 3.8vw, 15px); text-align: center }
   .bt.cheio { grid-column: 1 / -1; border-color: var(--cheio); background: var(--cheio); color: #17110a; font-size: 17px }
-  .bt.reservar { grid-column: 1 / -1; background: none; font-size: 17px }
-  #reservas { width: min(calc(100vw - 32px), 380px); padding: 24px; border: 0; border-radius: 20px; background: var(--cartao); color: var(--txt); text-align: center }
-  #reservas::backdrop { background: rgba(0,0,0,.65) }
-  #reservas h2 { margin: 0; font-size: 26px; font-weight: 700; color: var(--ouro) }
-  #reservas p { margin: 6px 0 18px; font-size: 16px; font-weight: 500; color: var(--suave) }
-  #reservas .bt { width: 100%; min-height: 54px; margin-top: 10px; font-size: 19px }
-  #reservas .fechar { border-color: transparent; background: none; font-size: 16px; color: var(--suave) }
   .foto { width: 100vw; max-width: 1131px; margin-top: auto; display: block; height: auto; flex: none; aspect-ratio: 1131/625; object-fit: cover; object-position: 50% 0; mask: linear-gradient(transparent, #000 26%, #000 78%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect }
   /* Modo claro: o fundo da foto é branco e, com multiply, fica da cor da página */
   .foto.clara { mask: none; mix-blend-mode: multiply; aspect-ratio: 1400/1250; max-width: 640px; align-self: flex-start; margin-left: -24px }
@@ -177,9 +169,6 @@ ${FONTES}
   .bt, .tema, #lang button, #tabs a { transition: transform 140ms var(--sai), color 160ms ease, background-color 160ms ease }
   .sep.on .cats, .sep.on .gr { animation: surge 200ms var(--sai) backwards }
   .entrada :where(.t1, .t2, .t3, .onda, .linha, .prog, .capa .botoes, .foto) { animation: surge 300ms var(--sai) backwards }
-  #reservas, #reservas::backdrop { opacity: 0; transition: opacity 160ms var(--sai), transform 160ms var(--sai), overlay 160ms allow-discrete, display 160ms allow-discrete }
-  #reservas[open], #reservas[open]::backdrop { opacity: 1; transition-duration: 220ms }
-  @starting-style { #reservas[open], #reservas[open]::backdrop { opacity: 0 } }
   ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms }
   @media (prefers-reduced-motion: no-preference) {
     .entrada :where(.t1, .t2, .linha, .prog, .capa .botoes) { animation: sobe 600ms var(--sai) backwards }
@@ -191,8 +180,6 @@ ${FONTES}
     .pronto #tabs a[aria-current] { transition-delay: 0ms, 90ms, 0ms }
     .pronto #pilula { transition: transform 240ms var(--anda), opacity 160ms ease }
     .sep.on .cats, .sep.on .gr { animation: lado 240ms var(--sai) backwards }
-    #reservas { transform: scale(.96) } #reservas[open] { transform: none }
-    @starting-style { #reservas[open] { transform: scale(.96) } }
     :is(.bt, .tema, #lang button, #tabs a):active { transform: scale(.96) }
     .i-seta { transition: transform 160ms var(--sai) }
     /* Claro/escuro: abre em círculo a partir do botão (as medidas vêm do script) */
@@ -214,7 +201,7 @@ ${FONTES}
   <div class="info">
     <div class="linha"><div class="data"><b>31</b><div><span>DEZ</span><em>${T("DESDE 19H00", "FROM 19H00")}</em></div></div><img class="logo" src="/final-do-ano/rio-logo.png" width="800" height="504" alt="Summer Rio Restaurante e Bar"></div>
     <p class="prog">${T("Música ao vivo com banda e DJ", "Live music with band and DJ")}<br><span>${T("Welcome drink e fogo de artifício", "Welcome drink and fireworks")}</span></p>
-    <div class="botoes"><a class="bt cheio" href="#sep-${grupos[0]?.id}">${T("Ver o menu da festa", "See the party menu")}${I("seta")}</a><button type="button" class="bt reservar" aria-haspopup="dialog">${I("tel")}${T("Reservar mesas", "Book a table")}</button></div>
+    <div class="botoes"><a class="bt cheio" href="#sep-${grupos[0]?.id}">${T("Ver o menu da festa", "See the party menu")}${I("seta")}</a></div>
   </div>
   <img class="foto escura" src="/final-do-ano/champanhe.jpg" width="1131" height="625" alt="" loading="lazy">
   <img class="foto clara" src="/final-do-ano/champanhe-clara.webp" width="1400" height="1250" alt="" loading="lazy">
@@ -232,15 +219,7 @@ ${lista(c)}</article>`).join("\n")}</div>
 ${grupos[i + 1] ? `<a class="bt prox" href="#sep-${grupos[i + 1].id}">${T(`Ver ${grupos[i + 1].name.toLowerCase()}`, `See ${(grupos[i + 1].nameEn || grupos[i + 1].name).toLowerCase()}`)}${I("seta")}</a>` : ""}</section>`).join("\n")}
 </main>
 <footer><img class="logo" src="/final-do-ano/rio-logo.png" width="800" height="504" alt="Summer Rio Restaurante e Bar" loading="lazy">
-<div class="botoes"><button type="button" class="bt reservar" aria-haspopup="dialog">${I("tel")}${T("Reservar mesas", "Book a table")}</button></div>
 <div class="botoes"><a class="bt cheio" href="/final-do-ano/menu.pdf" download="Menu-Final-do-Ano-Rio.pdf">${I("baixar")}${T("Baixar menu em PDF", "Download menu (PDF, in Portuguese)")}</a></div></footer>
-<dialog id="reservas" aria-labelledby="reservas-t">
-<h2 id="reservas-t">${T("Reservar mesas", "Book a table")}</h2>
-<p>${T("Toque num número para ligar", "Tap a number to call")}</p>
-<a class="bt cheio" href="tel:+258850140636">${I("tel")}850140636</a>
-<a class="bt cheio" href="tel:+258874547559">${I("tel")}874547559</a>
-<button type="button" class="bt fechar">${I("fecha")}${T("Fechar", "Close")}</button>
-</dialog>
 <script>
   const root = document.documentElement, $ = s => [...document.querySelectorAll(s)], bs = $("#lang button");
   const lang = l => { root.dataset.l = root.lang = l; bs.forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l)); try { localStorage.setItem("lang", l) } catch {} };
@@ -267,11 +246,6 @@ ${grupos[i + 1] ? `<a class="bt prox" href="#sep-${grupos[i + 1].id}">${T(`Ver $
     ultima = vt;
   });
   bs.forEach(b => b.addEventListener("click", rotulo)); rotulo();
-
-  // Reservas: os números abrem numa janela; fecha no botão, fora dela ou com Esc
-  const reservas = document.getElementById("reservas");
-  $(".reservar").forEach(b => b.onclick = () => reservas.showModal());
-  reservas.onclick = e => { const c = reservas.getBoundingClientRect(), fora = e.target === reservas && (e.clientX < c.left || e.clientX > c.right || e.clientY < c.top || e.clientY > c.bottom); if (fora || e.target.closest(".fechar")) reservas.close() };
 
   // Uma só navegação: os 5 separadores. Dentro de cada um está tudo à vista.
   root.classList.add("js");

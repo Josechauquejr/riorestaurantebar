@@ -104,8 +104,6 @@ export function menuPdf(menu) {
     });
     let x = MARGEM;
     x += linha(doc, "31 de Dezembro", x, 806, 700, 11, OURO); linha(doc, ", desde as 19h00", x, 806, 600, 11, CLARO);
-    x = 257;
-    for (const [s, p, cor] of [["Reservas: ", 600, CLARO], ["850140636", 700, OURO], [" ou ", 600, CLARO], ["874547559", 700, OURO]]) x += linha(doc, s, x, 806, p, 11, cor);
   };
   let paginas = 0;
   for (const g of menu.groups) {
