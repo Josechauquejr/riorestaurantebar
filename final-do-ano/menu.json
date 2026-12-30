@@ -397,17 +397,6 @@
               "ref": "Acompanhantes|Arroz primavera|"
             },
             {
-              "name": "Puré de batata-doce",
-              "nameEn": "Sweet potato purée",
-              "desc": "Puré cremoso de batata-doce",
-              "descEn": "Creamy sweet potato purée",
-              "size": "",
-              "sizeEn": "",
-              "price": 260,
-              "hidden": false,
-              "ref": "Acompanhantes|Puré de batata-doce|"
-            },
-            {
               "name": "Vegetais salteados",
               "nameEn": "Sautéed vegetables",
               "desc": "Legumes salteados",
