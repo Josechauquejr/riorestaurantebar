@@ -4,13 +4,13 @@ Menu digital (PT/EN) com um admin, pensado para o telemóvel, para editar itens,
 
 - `index.html`: o menu público. Lê o menu de `/api/menu`; se ainda não houver nada gravado, usa `menu.json`.
 - `admin-app/`: o admin em React + Vite, servido em `/admin`. Cada alteração é publicada logo, com "Desfazer" no aviso.
-- `api/` e `lib/`: funções da Vercel (`menu`, `login`, `history`) e o sítio onde o menu é guardado (Vercel Blob).
+- `api/` e `lib/`: funções da Vercel (`menu`, `login`, `history`) e o sítio onde o menu é guardado (Upstash Redis).
 - `scripts/build.mjs`: o build. Compila o admin para `dist/admin` e copia o site público para `dist/`.
 - `menu.json`: o menu inicial. Só é usado até à primeira gravação no admin.
 
 ## Configurar na Vercel (uma só vez)
 
-1. **Storage → Create → Blob**, e ligar o Blob store a este projeto. A Vercel cria sozinha a variável `BLOB_READ_WRITE_TOKEN`.
+1. **Storage → Upstash for Redis**, plano Free, região `iad1`, e ligar a este projeto. A Vercel cria sozinha `KV_REST_API_URL` e `KV_REST_API_TOKEN`. (Sem elas, usa-se o Vercel Blob, como antes.)
 2. **Settings → Environment Variables**: criar `ADMIN_PASSWORD` com a palavra-passe do admin (Production e Preview).
 3. Fazer um novo deploy. O `vercel.json` já diz à Vercel para correr `npm run build` e publicar a pasta `dist`.
 4. Abrir `https://<o-seu-site>/admin` e entrar.
@@ -34,9 +34,9 @@ O menu pode ser mudado em dois sítios: no ficheiro `menu.json` (pelo código) e
 - `final-do-ano/menu.json` é o menu inicial da festa. O campo `ref` liga cada item ao do menu normal (`categoria|nome|porção`), para comparar os preços.
 - `rio-final-do-ano.vercel.app`, o endereço antigo, encaminha para aqui (`vercel.json`).
 
-## Limites do armazenamento (Vercel Blob gratuito)
+## Armazenamento
 
-O plano gratuito tem 2 000 operações caras (listar, gravar) e 10 000 simples (ler) por mês. Se forem passadas, o Blob para 30 dias: o site mostra os `menu.json` e o admin não grava. Por isso o menu é lido de um ficheiro fixo, sem listar, e fica na cache da Vercel até à gravação seguinte (`lib/cache.js`).
+Os menus ficam no Upstash Redis (`lib/store.js`). Antes ficavam no Vercel Blob, que parou em dezembro de 2026 por passar o limite do plano gratuito. Se a base de dados falhar, o site mostra os `menu.json` e o admin não grava. O menu fica na cache da Vercel até à gravação seguinte (`lib/cache.js`), para a ler poucas vezes.
 
 ## App no telemóvel
 
@@ -100,7 +100,7 @@ npm run dev
 
 Abrir http://localhost:3000 (site) e http://localhost:3000/admin (admin, palavra-passe local: `teste`).
 O admin recarrega sozinho quando se muda o código em `admin-app/`.
-Sem `BLOB_READ_WRITE_TOKEN`, o que se grava fica na pasta `.data/` e não vai para o site.
+Sem base de dados configurada, o que se grava fica na pasta `.data/` e não vai para o site.
 
 Para ver o build final: `npm run build` (o resultado fica em `dist/`).
 
