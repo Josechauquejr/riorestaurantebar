@@ -4,13 +4,13 @@ Menu digital (PT/EN) com um admin, pensado para o telemóvel, para editar itens,
 
 - `index.html`: o menu público. Lê o menu de `/api/menu`; se ainda não houver nada gravado, usa `menu.json`.
 - `admin-app/`: o admin em React + Vite, servido em `/admin`. Cada alteração é publicada logo, com "Desfazer" no aviso.
-- `api/` e `lib/`: funções da Vercel (`menu`, `login`, `history`) e o sítio onde o menu é guardado (Upstash Redis).
+- `api/` e `lib/`: funções da Vercel (`menu`, `login`, `history`) e o sítio onde o menu é guardado (Supabase).
 - `scripts/build.mjs`: o build. Compila o admin para `dist/admin` e copia o site público para `dist/`.
 - `menu.json`: o menu inicial. Só é usado até à primeira gravação no admin.
 
 ## Configurar na Vercel (uma só vez)
 
-1. **Storage → Upstash for Redis**, plano Free, região `iad1`, e ligar a este projeto. A Vercel cria sozinha `KV_REST_API_URL` e `KV_REST_API_TOKEN`. (Sem elas, usa-se o Vercel Blob, como antes.)
+1. No Supabase, correr `supabase.sql` no SQL Editor. Na Vercel, criar `SUPABASE_URL` e `SUPABASE_SECRET_KEY` (Supabase → Project Settings → API Keys → Secret key). Sem elas, usa-se o Vercel Blob, como antes.
 2. **Settings → Environment Variables**: criar `ADMIN_PASSWORD` com a palavra-passe do admin (Production e Preview).
 3. Fazer um novo deploy. O `vercel.json` já diz à Vercel para correr `npm run build` e publicar a pasta `dist`.
 4. Abrir `https://<o-seu-site>/admin` e entrar.
@@ -36,7 +36,7 @@ O menu pode ser mudado em dois sítios: no ficheiro `menu.json` (pelo código) e
 
 ## Armazenamento
 
-Os menus ficam no Upstash Redis (`lib/store.js`). Antes ficavam no Vercel Blob, que parou em dezembro de 2026 por passar o limite do plano gratuito. Se a base de dados falhar, o site mostra os `menu.json` e o admin não grava. O menu fica na cache da Vercel até à gravação seguinte (`lib/cache.js`), para a ler poucas vezes.
+Os menus ficam no Supabase, na tabela `rio_menus` (`lib/store.js`). Antes ficavam no Vercel Blob, que parou em dezembro de 2026 por passar o limite do plano gratuito. Se a base de dados falhar, o site mostra os `menu.json` e o admin não grava. O menu fica na cache da Vercel até à gravação seguinte (`lib/cache.js`), para a ler poucas vezes.
 
 ## App no telemóvel
 
