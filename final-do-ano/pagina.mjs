@@ -154,9 +154,9 @@ ${FONTES}
   footer { text-align: center; padding: 48px 24px calc(56px + env(safe-area-inset-bottom, 0px)) }
   footer img { width: 170px; height: auto } footer .botoes { max-width: 460px; margin: 16px auto 0 }
   @media (min-width: 900px) {
-    #topo-menu { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: 24px; padding: 14px 24px } .linha-busca { width: 330px }
-    #tabs { display: flex; gap: 4px; margin: 0 }
-    #tabs a { display: flex; align-items: center; gap: 10px; font-size: 17px; padding: 12px 16px; border-radius: 26px }
+    #topo-menu { padding: 14px 24px 10px }
+    #tabs { gap: 8px; margin-top: 10px }
+    #tabs a { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 17px; padding: 12px 8px; border-radius: 26px }
     #tabs a[aria-current] { background: var(--cheio); color: #17110a }
     .prox { display: none } #res { max-width: 640px; margin: 32px auto 0 }
     h2.gr { display: block; margin: 40px 24px 24px; font-size: 72px; font-weight: 300; line-height: 1; color: var(--ouro) }
