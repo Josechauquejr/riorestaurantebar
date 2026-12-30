@@ -1265,66 +1265,114 @@
               "nameEn": "Gordon's",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Cálice",
+              "sizeEn": "Shot",
               "price": 200,
               "hidden": false,
               "ref": "Gin|Gordon's|"
+            },
+            {
+              "name": "Gordon's",
+              "nameEn": "Gordon's",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 5000,
+              "hidden": false
             },
             {
               "name": "Gordon's Pink",
               "nameEn": "Gordon's Pink",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Cálice",
+              "sizeEn": "Shot",
               "price": 250,
               "hidden": false,
               "ref": "Gin|Gordon's Pink|"
+            },
+            {
+              "name": "Gordon's Pink",
+              "nameEn": "Gordon's Pink",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 6250,
+              "hidden": false
             },
             {
               "name": "Tanqueray",
               "nameEn": "Tanqueray",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Cálice",
+              "sizeEn": "Shot",
               "price": 250,
               "hidden": false,
               "ref": "Gin|Tanqueray|"
+            },
+            {
+              "name": "Tanqueray",
+              "nameEn": "Tanqueray",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 6250,
+              "hidden": false
             },
             {
               "name": "Bombay",
               "nameEn": "Bombay",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Cálice",
+              "sizeEn": "Shot",
               "price": 250,
               "hidden": false,
               "ref": "Gin|Bombay|"
+            },
+            {
+              "name": "Bombay",
+              "nameEn": "Bombay",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 6250,
+              "hidden": false
             },
             {
               "name": "Beefeater Dry",
               "nameEn": "Beefeater Dry",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Cálice",
+              "sizeEn": "Shot",
               "price": 250,
               "hidden": false,
               "ref": "Gin|Beefeater Dry|"
+            },
+            {
+              "name": "Beefeater Dry",
+              "nameEn": "Beefeater Dry",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 6250,
+              "hidden": false
             },
             {
               "name": "Beefeater Pink",
               "nameEn": "Beefeater Pink",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Cálice",
+              "sizeEn": "Shot",
               "price": 300,
               "hidden": false,
               "ref": "Gin|Beefeater Pink|"
+            },
+            {
+              "name": "Beefeater Pink",
+              "nameEn": "Beefeater Pink",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 7500,
+              "hidden": false
             }
           ]
         }
@@ -1366,11 +1414,19 @@
               "nameEn": "Jägermeister",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Shot",
+              "sizeEn": "Shot",
               "price": 300,
               "hidden": false,
               "ref": "Shots|Jägermeister|"
+            },
+            {
+              "name": "Jägermeister",
+              "nameEn": "Jägermeister",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 7500,
+              "hidden": false
             }
           ]
         },
@@ -1383,66 +1439,114 @@
               "nameEn": "Jameson Original",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Cálice",
+              "sizeEn": "Shot",
               "price": 200,
               "hidden": false,
               "ref": "Whisky|Jameson Original|"
+            },
+            {
+              "name": "Jameson Original",
+              "nameEn": "Jameson Original",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 5000,
+              "hidden": false
             },
             {
               "name": "Jack Daniel's",
               "nameEn": "Jack Daniel's",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Cálice",
+              "sizeEn": "Shot",
               "price": 250,
               "hidden": false,
               "ref": "Whisky|Jack Daniel's|"
+            },
+            {
+              "name": "Jack Daniel's",
+              "nameEn": "Jack Daniel's",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 6250,
+              "hidden": false
             },
             {
               "name": "Chivas Regal",
               "nameEn": "Chivas Regal",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Cálice",
+              "sizeEn": "Shot",
               "price": 250,
               "hidden": false,
               "ref": "Whisky|Chivas Regal|"
+            },
+            {
+              "name": "Chivas Regal",
+              "nameEn": "Chivas Regal",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 6250,
+              "hidden": false
             },
             {
               "name": "John Walker Black",
               "nameEn": "John Walker Black",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Cálice",
+              "sizeEn": "Shot",
               "price": 300,
               "hidden": false,
               "ref": "Whisky|John Walker Black|"
+            },
+            {
+              "name": "John Walker Black",
+              "nameEn": "John Walker Black",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 7500,
+              "hidden": false
             },
             {
               "name": "Jameson Black Barrel",
               "nameEn": "Jameson Black Barrel",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Cálice",
+              "sizeEn": "Shot",
               "price": 350,
               "hidden": false,
               "ref": "Whisky|Jameson Black Barrel|"
+            },
+            {
+              "name": "Jameson Black Barrel",
+              "nameEn": "Jameson Black Barrel",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 8750,
+              "hidden": false
             },
             {
               "name": "Hennessy V.S. conhaque",
               "nameEn": "Hennessy V.S. cognac",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Cálice",
+              "sizeEn": "Shot",
               "price": 350,
               "hidden": false,
               "ref": "Whisky|Hennessy V.S. conhaque|"
+            },
+            {
+              "name": "Hennessy V.S. conhaque",
+              "nameEn": "Hennessy V.S. cognac",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 8750,
+              "hidden": false
             }
           ]
         },
@@ -1455,33 +1559,57 @@
               "nameEn": "1818",
               "desc": "Smirnoff 1818",
               "descEn": "Smirnoff 1818",
-              "size": "",
-              "sizeEn": "",
+              "size": "Shot",
+              "sizeEn": "Shot",
               "price": 200,
               "hidden": false,
               "ref": "Vodka|1818|"
+            },
+            {
+              "name": "1818",
+              "nameEn": "1818",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 5000,
+              "hidden": false
             },
             {
               "name": "Absolut",
               "nameEn": "Absolut",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Shot",
+              "sizeEn": "Shot",
               "price": 250,
               "hidden": false,
               "ref": "Vodka|Absolut|"
+            },
+            {
+              "name": "Absolut",
+              "nameEn": "Absolut",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 6250,
+              "hidden": false
             },
             {
               "name": "Tequila Silver",
               "nameEn": "Tequila Silver",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Shot",
+              "sizeEn": "Shot",
               "price": 300,
               "hidden": false,
               "ref": "Tequila|Tequila Silver|"
+            },
+            {
+              "name": "Tequila Silver",
+              "nameEn": "Tequila Silver",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 7500,
+              "hidden": false
             }
           ]
         },
@@ -1494,66 +1622,114 @@
               "nameEn": "1920",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Cálice",
+              "sizeEn": "Shot",
               "price": 200,
               "hidden": false,
               "ref": "Aperitivos|1920|"
+            },
+            {
+              "name": "1920",
+              "nameEn": "1920",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 5000,
+              "hidden": false
             },
             {
               "name": "São Domingos",
               "nameEn": "São Domingos",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Cálice",
+              "sizeEn": "Shot",
               "price": 200,
               "hidden": false,
               "ref": "Aperitivos|São Domingos|"
+            },
+            {
+              "name": "São Domingos",
+              "nameEn": "São Domingos",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 5000,
+              "hidden": false
             },
             {
               "name": "Amarula",
               "nameEn": "Amarula",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Cálice",
+              "sizeEn": "Shot",
               "price": 200,
               "hidden": false,
               "ref": "Aperitivos|Amarula|"
+            },
+            {
+              "name": "Amarula",
+              "nameEn": "Amarula",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 5000,
+              "hidden": false
             },
             {
               "name": "Martini",
               "nameEn": "Martini",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Cálice",
+              "sizeEn": "Shot",
               "price": 200,
               "hidden": false,
               "ref": "Aperitivos|Martini|"
+            },
+            {
+              "name": "Martini",
+              "nameEn": "Martini",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 5000,
+              "hidden": false
             },
             {
               "name": "Bacardi Branco",
               "nameEn": "Bacardi Branco",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Cálice",
+              "sizeEn": "Shot",
               "price": 200,
               "hidden": false,
               "ref": "Aperitivos|Bacardi Branco|"
+            },
+            {
+              "name": "Bacardi Branco",
+              "nameEn": "Bacardi Branco",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 5000,
+              "hidden": false
             },
             {
               "name": "Martini Rosso",
               "nameEn": "Martini Rosso",
               "desc": "",
               "descEn": "",
-              "size": "",
-              "sizeEn": "",
+              "size": "Cálice",
+              "sizeEn": "Shot",
               "price": 250,
               "hidden": false,
               "ref": "Aperitivos|Martini Rosso|"
+            },
+            {
+              "name": "Martini Rosso",
+              "nameEn": "Martini Rosso",
+              "size": "Garrafa",
+              "sizeEn": "Bottle",
+              "price": 6250,
+              "hidden": false
             }
           ]
         }
