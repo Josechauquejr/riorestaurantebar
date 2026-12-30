@@ -144,10 +144,11 @@ export function alteracoesPdf(d, quando = new Date()) {
   y += 84;
 
   const nota = "Marque o quadrado de cada item quando já o tiver mudado no sistema.";
+  let numero = 0;
   function parte(titulo, texto, itens, cabecalho, valores) {
     if (!itens.length) return;
     cab = null; espaco(110);
-    linha(doc, titulo, E, y, 700, 15, TXT); y += 15;
+    linha(doc, `${++numero}. ${titulo}`, E, y, 700, 15, TXT); y += 15;
     linha(doc, texto, E, y, 500, 10, CINZA); y += 20;
     cab = () => { for (const [k, t] of cabecalho) linha(doc, t, COLS[k], y, 600, 9, CINZA, true); linha(doc, "Item", E + 20, y, 600, 9, CINZA); y += 6; fio(y, TXT, .8); y += 4; };
     cab();
@@ -165,17 +166,17 @@ export function alteracoesPdf(d, quando = new Date()) {
     }
     cab = null; y += 38;
   }
-  parte("1. Preços que mudam", nota, d.mudam, [["normal", "Preço normal"], ["festa", "Preço da festa"], ["dif", "Diferença"]], (i, yy) => {
+  parte("Preços que mudam", nota, d.mudam, [["normal", "Preço normal"], ["festa", "Preço da festa"], ["dif", "Diferença"]], (i, yy) => {
     linha(doc, num(i.normal), COLS.normal, yy, 500, 10.5, TXT, true);
     linha(doc, num(i.festa), COLS.festa, yy, 700, 10.5, TXT, true);
     linha(doc, `${i.diferenca > 0 ? "+" : "-"}${num(i.diferenca)}`, COLS.dif, yy, 600, 10.5, TXT, true);
   });
-  parte("2. Itens que saem do menu na festa", "Desative-os no sistema durante a festa e volte a ativá-los depois.", d.saem, [["dif", "Preço normal"]],
+  parte("Itens que saem do menu na festa", "Desative-os no sistema durante a festa e volte a ativá-los depois.", d.saem, [["dif", "Preço normal"]],
     (i, yy) => linha(doc, num(i.normal), COLS.dif, yy, 500, 10.5, TXT, true));
-  parte("3. Itens que só existem na festa", "Não têm item igual no menu normal: crie-os no sistema.", d.novos, [["dif", "Preço da festa"]],
+  parte("Itens que só existem na festa", "Não têm item igual no menu normal: crie-os no sistema.", d.novos, [["dif", "Preço da festa"]],
     (i, yy) => linha(doc, num(i.festa), COLS.dif, yy, 700, 10.5, TXT, true));
 
-  parte("4. Itens que ficam iguais", "Mesmo preço no menu normal e na festa: não é preciso mudar nada.", d.iguais, [["dif", "Preço"]],
+  parte("Itens que ficam iguais", "Mesmo preço no menu normal e na festa: não é preciso mudar nada.", d.iguais, [["dif", "Preço"]],
     (i, yy) => linha(doc, num(i.normal), COLS.dif, yy, 500, 10.5, TXT, true));
 
   const r = doc.bufferedPageRange();
