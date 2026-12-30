@@ -34,7 +34,7 @@ const I = n => `<svg class="ic i-${n}" viewBox="0 0 24 24" aria-hidden="true">${
 function lista(c) {
   return `<ul class="lin">${c.pratos.map(q => {
     const um = q.v.length === 1, [v] = q.v;
-    return `<li><div><b>${T(q.name, q.nameEn)}</b>${um && v.size ? ` <small>${T(v.size, v.sizeEn)}</small>` : ""}${q.desc ? `<p>${T(q.desc, q.descEn)}</p>` : ""}</div>${um ? mt(v.price) : `<div class="var">${q.v.map(x => `<span><small>${T(x.size, x.sizeEn)}</small>${mt(x.price)}</span>`).join("")}</div>`}</li>`;
+    return `<li><div><b>${T(q.name, q.nameEn)}</b>${um && v.size ? `<small class="tam">${T(v.size, v.sizeEn)}</small>` : ""}${q.desc ? `<p>${T(q.desc, q.descEn)}</p>` : ""}</div>${um ? mt(v.price) : `<div class="var">${q.v.map(x => `<span><small>${T(x.size, x.sizeEn)}</small>${mt(x.price)}</span>`).join("")}</div>`}</li>`;
   }).join("")}</ul>`;
 }
 
@@ -72,8 +72,8 @@ export function pagina(menu) {
 ${FONTES}
 <style>
   /* Escuro por defeito, como o cartaz. --ouro é para texto e linhas; --cheio para fundos dourados. */
-  :root { --cartao: #1f1a1b; --campo: #2e2829; --cheio: #e2b04a; --bg: #151112; --ouro: #e2b04a; --txt: #f7f2e8; --suave: #bdb3a6; --fio: rgba(226,176,74,.22); color-scheme: dark }
-  [data-t=light] { --bg: #f5f3f0; --cartao: #fff; --campo: #e7e3dd; --ouro: #8a5a00; --txt: #1d1718; --suave: #62584f; --fio: rgba(29,23,24,.14); color-scheme: light }
+  :root { --risco: rgba(247,242,232,.09); --cartao: #1f1a1b; --campo: #2e2829; --cheio: #e2b04a; --bg: #151112; --ouro: #e2b04a; --txt: #f7f2e8; --suave: #bdb3a6; --fio: rgba(226,176,74,.22); color-scheme: dark }
+  [data-t=light] { --risco: rgba(29,23,24,.1); --bg: #f5f3f0; --cartao: #fff; --campo: #e7e3dd; --ouro: #8a5a00; --txt: #1d1718; --suave: #62584f; --fio: rgba(29,23,24,.14); color-scheme: light }
   [data-t=light] .t1 { color: #b27a14 } [data-t=light] .t2 { color: #b27a14 }
   [data-t=light] .t3 { color: #1d1718; -webkit-text-stroke-color: #1d1718; text-shadow: none }
   [data-t=light] .logo { content: url(/final-do-ano/rio-logo-escuro.png) }
@@ -129,15 +129,15 @@ ${FONTES}
   .busca input { flex: 1; min-width: 0; height: 100%; padding: 0; background: none; border: 0; outline: 0; appearance: none; color: var(--txt); font: 600 17px Urbanist, sans-serif }
   .busca input::placeholder { color: var(--suave); opacity: 1 } .busca input::-webkit-search-cancel-button { display: none }
   .busca button { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0 } .busca button[hidden] { display: none }
-  #tabs { --vao: 0px; position: relative; display: grid; grid-template-columns: repeat(${grupos.length || 1}, minmax(0, 1fr)); margin-top: 8px }
+  #tabs { --vao: 0px; margin-inline: -8px; position: relative; display: grid; grid-template-columns: repeat(${grupos.length || 1}, minmax(0, 1fr)); margin-top: 8px }
   #pilula { position: absolute; inset: 0 auto 0 0; width: calc((100% - var(--vao) * ${grupos.length - 1}) / ${grupos.length || 1}); border-radius: 12px; background: var(--cheio) } #pilula:not([style]) { display: none }
-  #tabs a { position: relative; display: grid; justify-items: center; gap: 4px; padding: 8px 0; border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: 700; color: var(--suave) }
+  #tabs a { position: relative; display: grid; justify-items: center; gap: 4px; padding: 8px 0; border-radius: 12px; text-decoration: none; font-size: clamp(11.5px, 3.3vw, 13px); font-weight: 700; color: var(--suave) }
   #tabs a[aria-current] { color: #17110a }
   .sep { scroll-margin-top: 134px }
   .js .sep:not(.on) { display: none }
-  .cats, #res { display: grid; gap: 12px; padding: 8px 16px 0 } #res[hidden] { display: none }
-  article, .cartao { padding: 20px 20px 14px; background: var(--cartao); border-radius: 16px; scroll-margin-top: 140px }
-  h3 { margin: 0 0 8px; font-size: 26px; font-weight: 700; line-height: 1.15; color: var(--ouro) }
+  .cats, #res { display: grid; gap: 16px; padding: 10px 12px 0 } #res[hidden] { display: none }
+  article, .cartao { padding: 24px 18px 10px; background: var(--cartao); border-radius: 16px; scroll-margin-top: 140px }
+  h3 { margin: 0 0 6px; font-size: 26px; font-weight: 700; line-height: 1.15; color: var(--ouro) }
   .sub { margin: -4px 0 8px; font-size: 16px; font-weight: 500; color: var(--suave) }
   .buscar .sep, .buscar .prox { display: none !important }
   .buscar #tabs a[aria-current] { color: var(--suave) } .buscar #pilula { opacity: 0 }
@@ -146,16 +146,19 @@ ${FONTES}
   small { font-size: 15px; font-weight: 500; color: var(--suave); white-space: nowrap }
   .p { font-weight: 700; font-size: 20px; line-height: 1.25; white-space: nowrap; font-variant-numeric: tabular-nums }
   .p i { font-style: normal; font-size: 12px; font-weight: 600; margin-left: 4px; color: var(--suave) }
-  .lin > li { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 10px 0 }
+  .lin > li { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 14px 0 }
   .lin b { font-weight: 600; font-size: 20px; line-height: 1.25 }
-  .lin p { margin: 3px 0 0; font-size: 15px; font-weight: 500; line-height: 1.35; color: var(--suave) }
-  .var { display: grid; gap: 6px; justify-items: end } .var small { margin-right: 12px }
+  .lin p { margin: 4px 0 0; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--suave) }
+  .lin > li + li { border-top: 1px solid var(--risco) }
+  /* Tamanhos: sempre por baixo do nome, à esquerda; o preço de cada um à direita, na mesma linha */
+  .tam { display: block; margin-top: 3px; font-size: 16px }
+  .var { grid-column: 1 / -1; display: grid; gap: 10px; margin-top: -8px } .var > span { display: flex; justify-content: space-between; align-items: baseline; gap: 16px } .var small { font-size: 17px } .var small::first-letter { text-transform: uppercase }
   .prox { margin: 16px 16px 0; font-size: 17px; min-height: 52px }
   footer { text-align: center; padding: 48px 24px calc(56px + env(safe-area-inset-bottom, 0px)) }
   footer img { width: 170px; height: auto } footer .botoes { max-width: 460px; margin: 16px auto 0 }
   @media (min-width: 900px) {
     #topo-menu { padding: 14px 24px 10px }
-    #tabs { --vao: 8px; gap: 8px; margin-top: 10px } #pilula { border-radius: 26px }
+    #tabs { --vao: 8px; margin-inline: 0; gap: 8px; margin-top: 10px } #pilula { border-radius: 26px }
     #tabs a { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 17px; padding: 12px 8px; border-radius: 26px }
     .prox { display: none } #res { max-width: 640px; margin: 32px auto 0 }
     h2.gr { display: block; margin: 40px 24px 24px; font-size: 72px; font-weight: 300; line-height: 1; color: var(--ouro) }
