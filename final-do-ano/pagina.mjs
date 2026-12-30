@@ -102,7 +102,13 @@ ${FONTES}
   .botoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px }
   .bt { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 8px 4px; border-radius: 12px; border: 1px solid var(--ouro); text-decoration: none; font-weight: 700; font-size: clamp(13px, 3.8vw, 15px); text-align: center }
   .bt.cheio { grid-column: 1 / -1; border-color: var(--cheio); background: var(--cheio); color: #17110a; font-size: 17px }
-  .bt .res { text-align: left; line-height: 1.25 } .bt .res small { display: block; font-size: 13px; font-weight: 600 }
+  .bt.reservar { grid-column: 1 / -1; background: none; font-size: 17px }
+  #reservas { width: min(calc(100vw - 32px), 380px); padding: 24px; border: 0; border-radius: 20px; background: var(--cartao); color: var(--txt); text-align: center }
+  #reservas::backdrop { background: rgba(0,0,0,.65) }
+  #reservas h2 { margin: 0; font-size: 26px; font-weight: 700; color: var(--ouro) }
+  #reservas p { margin: 6px 0 18px; font-size: 16px; font-weight: 500; color: var(--suave) }
+  #reservas .bt { width: 100%; min-height: 54px; margin-top: 10px; font-size: 19px }
+  #reservas .fechar { border-color: transparent; background: none; font-size: 16px; color: var(--suave) }
   .foto { width: 100vw; max-width: 1131px; margin-top: auto; display: block; height: auto; flex: none; aspect-ratio: 1131/625; object-fit: cover; object-position: 50% 0; mask: linear-gradient(transparent, #000 26%, #000 78%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect }
   .foto.clara { mask: none }
   @media (min-width: 1132px) { .foto.clara { mask: linear-gradient(90deg, transparent, #000 14%) } }
@@ -163,7 +169,7 @@ ${FONTES}
   <div class="info">
     <div class="linha"><div class="data"><b>31</b><div><span>DEZ</span><em>${T("DESDE 19H00", "FROM 19H00")}</em></div></div><img class="logo" src="/final-do-ano/rio-logo.png" width="800" height="504" alt="Summer Rio Restaurante e Bar"></div>
     <p class="prog">${T("Música ao vivo com banda e DJ", "Live music with band and DJ")}<br><span>${T("Welcome drink e fogo de artifício", "Welcome drink and fireworks")}</span></p>
-    <div class="botoes"><a class="bt cheio" href="#sep-${grupos[0]?.id}">${T("Ver o menu da festa", "See the party menu")}${I("seta")}</a><a class="bt" href="tel:+258850140636">${I("tel")}<span class="res">${T("Reservar mesas", "Book a table")}<small>850140636</small></span></a><a class="bt" href="tel:+258874547559">${I("tel")}<span class="res">${T("Reservar mesas", "Book a table")}<small>874547559</small></span></a></div>
+    <div class="botoes"><a class="bt cheio" href="#sep-${grupos[0]?.id}">${T("Ver o menu da festa", "See the party menu")}${I("seta")}</a><button type="button" class="bt reservar" aria-haspopup="dialog">${I("tel")}${T("Reservar mesas", "Book a table")}</button></div>
   </div>
   <img class="foto escura" src="/final-do-ano/champanhe.jpg" width="1131" height="625" alt="" loading="lazy">
   <img class="foto clara" src="/final-do-ano/champanhe-clara.webp" width="1131" height="625" alt="" loading="lazy">
@@ -181,8 +187,15 @@ ${lista(c)}</article>`).join("\n")}</div>
 ${grupos[i + 1] ? `<a class="bt prox" href="#sep-${grupos[i + 1].id}">${T(`Ver ${grupos[i + 1].name.toLowerCase()}`, `See ${(grupos[i + 1].nameEn || grupos[i + 1].name).toLowerCase()}`)}${I("seta")}</a>` : ""}</section>`).join("\n")}
 </main>
 <footer><img class="logo" src="/final-do-ano/rio-logo.png" width="800" height="504" alt="Summer Rio Restaurante e Bar" loading="lazy">
-<div class="botoes"><a class="bt" href="tel:+258850140636">${I("tel")}<span class="res">${T("Reservar mesas", "Book a table")}<small>850140636</small></span></a><a class="bt" href="tel:+258874547559">${I("tel")}<span class="res">${T("Reservar mesas", "Book a table")}<small>874547559</small></span></a></div>
+<div class="botoes"><button type="button" class="bt reservar" aria-haspopup="dialog">${I("tel")}${T("Reservar mesas", "Book a table")}</button></div>
 <div class="botoes"><a class="bt cheio" href="/final-do-ano/menu.pdf" download="Menu-Final-do-Ano-Rio.pdf">${I("baixar")}${T("Baixar menu em PDF", "Download menu (PDF, in Portuguese)")}</a></div></footer>
+<dialog id="reservas" aria-labelledby="reservas-t">
+<h2 id="reservas-t">${T("Reservar mesas", "Book a table")}</h2>
+<p>${T("Toque num número para ligar", "Tap a number to call")}</p>
+<a class="bt cheio" href="tel:+258850140636">${I("tel")}850140636</a>
+<a class="bt cheio" href="tel:+258874547559">${I("tel")}874547559</a>
+<button type="button" class="bt fechar">${I("fecha")}${T("Fechar", "Close")}</button>
+</dialog>
 <script>
   const root = document.documentElement, $ = s => [...document.querySelectorAll(s)], bs = $("#lang button");
   const lang = l => { root.dataset.l = root.lang = l; bs.forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l)); try { localStorage.setItem("lang", l) } catch {} };
@@ -198,6 +211,11 @@ ${grupos[i + 1] ? `<a class="bt prox" href="#sep-${grupos[i + 1].id}">${T(`Ver $
     rotulo();
   });
   bs.forEach(b => b.addEventListener("click", rotulo)); rotulo();
+
+  // Reservas: os números abrem numa janela; fecha no botão, fora dela ou com Esc
+  const reservas = document.getElementById("reservas");
+  $(".reservar").forEach(b => b.onclick = () => reservas.showModal());
+  reservas.onclick = e => { const c = reservas.getBoundingClientRect(), fora = e.target === reservas && (e.clientX < c.left || e.clientX > c.right || e.clientY < c.top || e.clientY > c.bottom); if (fora || e.target.closest(".fechar")) reservas.close() };
 
   // Uma só navegação: os 5 separadores. Dentro de cada um está tudo à vista.
   root.classList.add("js");
