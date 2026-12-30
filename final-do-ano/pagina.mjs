@@ -55,7 +55,7 @@ export function pagina(menu) {
     .filter(g => g.categories.length)
     .map(g => { let x = id(g.name); while (usados.has(x)) x += "-2"; usados.add(x); return { ...g, id: x }; });
   return `<!doctype html>
-<html lang="pt" data-l="pt">
+<html lang="pt" data-l="pt" class="entrada">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -120,7 +120,7 @@ ${FONTES}
   #ajustes { position: absolute; z-index: 5; top: calc(10px + env(safe-area-inset-top, 0px)); right: 14px; display: flex; align-items: center; gap: 6px } #lang { display: flex }
   #lang button { background: none; border: 0; min-width: 44px; min-height: 40px; font-weight: 700; font-size: 14px; color: var(--suave) }
   #lang button[aria-pressed=true] { color: var(--ouro); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px }
-  #menu { max-width: 1080px; margin: auto; padding: 0 0 8px; min-height: 100svh }
+  #menu { max-width: 1080px; margin: auto; padding: 0 0 8px; min-height: 100svh; overflow-x: clip }
   h2.gr { display: none }
   .ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
   #topo-menu { position: sticky; z-index: 6; top: 0; background: var(--bg); padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 8px }
@@ -129,9 +129,10 @@ ${FONTES}
   .busca input { flex: 1; min-width: 0; height: 100%; padding: 0; background: none; border: 0; outline: 0; appearance: none; color: var(--txt); font: 600 17px Urbanist, sans-serif }
   .busca input::placeholder { color: var(--suave); opacity: 1 } .busca input::-webkit-search-cancel-button { display: none }
   .busca button { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0 } .busca button[hidden] { display: none }
-  #tabs { display: grid; grid-template-columns: repeat(${grupos.length || 1}, minmax(0, 1fr)); margin-top: 8px }
-  #tabs a { display: grid; justify-items: center; gap: 4px; padding: 8px 0; border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: 700; color: var(--suave) }
-  #tabs a[aria-current] { background: var(--cheio); color: #17110a }
+  #tabs { --vao: 0px; position: relative; display: grid; grid-template-columns: repeat(${grupos.length || 1}, minmax(0, 1fr)); margin-top: 8px }
+  #pilula { position: absolute; inset: 0 auto 0 0; width: calc((100% - var(--vao) * ${grupos.length - 1}) / ${grupos.length || 1}); border-radius: 12px; background: var(--cheio) } #pilula:not([style]) { display: none }
+  #tabs a { position: relative; display: grid; justify-items: center; gap: 4px; padding: 8px 0; border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: 700; color: var(--suave) }
+  #tabs a[aria-current] { color: #17110a }
   .sep { scroll-margin-top: 134px }
   .js .sep:not(.on) { display: none }
   .cats, #res { display: grid; gap: 12px; padding: 8px 16px 0 } #res[hidden] { display: none }
@@ -139,7 +140,7 @@ ${FONTES}
   h3 { margin: 0 0 8px; font-size: 26px; font-weight: 700; line-height: 1.15; color: var(--ouro) }
   .sub { margin: -4px 0 8px; font-size: 16px; font-weight: 500; color: var(--suave) }
   .buscar .sep, .buscar .prox { display: none !important }
-  .buscar #tabs a[aria-current] { background: none; color: var(--suave) }
+  .buscar #tabs a[aria-current] { color: var(--suave) } .buscar #pilula { opacity: 0 }
   .nada { text-align: center; padding: 32px 20px } .nada b { display: block; font-size: 20px } .nada p { margin: 6px 0 20px; color: var(--suave); font-weight: 500 } .nada .bt { width: 100%; background: none }
   ul { list-style: none; margin: 0; padding: 0 }
   small { font-size: 15px; font-weight: 500; color: var(--suave); white-space: nowrap }
@@ -154,14 +155,52 @@ ${FONTES}
   footer img { width: 170px; height: auto } footer .botoes { max-width: 460px; margin: 16px auto 0 }
   @media (min-width: 900px) {
     #topo-menu { padding: 14px 24px 10px }
-    #tabs { gap: 8px; margin-top: 10px }
+    #tabs { --vao: 8px; gap: 8px; margin-top: 10px } #pilula { border-radius: 26px }
     #tabs a { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 17px; padding: 12px 8px; border-radius: 26px }
-    #tabs a[aria-current] { background: var(--cheio); color: #17110a }
     .prox { display: none } #res { max-width: 640px; margin: 32px auto 0 }
     h2.gr { display: block; margin: 40px 24px 24px; font-size: 72px; font-weight: 300; line-height: 1; color: var(--ouro) }
     .cats { display: block; columns: 2; column-gap: 24px; padding: 0 24px }
     article { break-inside: avoid; margin: 0 0 24px; padding: 28px 32px 22px }
       }
+
+  /* ---------- Movimento ----------
+     Curto, só com transform, opacity e clip-path. A lista de preços e a pesquisa não se mexem: são para ler.
+     Quem pede menos movimento no aparelho vê apenas esbatidos. */
+  :root { --sai: cubic-bezier(.23, 1, .32, 1); --anda: cubic-bezier(.77, 0, .175, 1) }
+  @keyframes surge { from { opacity: 0 } }
+  @keyframes sobe { from { opacity: 0; transform: translateY(16px) } }
+  @keyframes escreve { from { clip-path: inset(-40% 110% -40% -10%) } to { clip-path: inset(-40% -15% -40% -10%) } }
+  @keyframes lado { from { opacity: 0; transform: translateX(calc(var(--d, 0) * 20px)) } }
+  .bt, .tema, #lang button, #tabs a { transition: transform 140ms var(--sai), color 160ms ease, background-color 160ms ease }
+  .sep.on .cats, .sep.on .gr { animation: surge 200ms var(--sai) backwards }
+  .entrada :where(.t1, .t2, .t3, .onda, .linha, .prog, .capa .botoes, .foto) { animation: surge 300ms var(--sai) backwards }
+  #reservas, #reservas::backdrop { opacity: 0; transition: opacity 160ms var(--sai), transform 160ms var(--sai), overlay 160ms allow-discrete, display 160ms allow-discrete }
+  #reservas[open], #reservas[open]::backdrop { opacity: 1; transition-duration: 220ms }
+  @starting-style { #reservas[open], #reservas[open]::backdrop { opacity: 0 } }
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms }
+  @media (prefers-reduced-motion: no-preference) {
+    .entrada :where(.t1, .t2, .linha, .prog, .capa .botoes) { animation: sobe 600ms var(--sai) backwards }
+    .entrada .t2 { animation-delay: 70ms }
+    .entrada .t3 { animation: escreve 800ms var(--anda) 280ms backwards }
+    .entrada .onda { animation: escreve 1000ms var(--anda) 120ms backwards }
+    .entrada .linha { animation-delay: 240ms } .entrada .prog { animation-delay: 300ms } .entrada .capa .botoes { animation-delay: 360ms }
+    .entrada .foto { animation: sobe 800ms var(--sai) 300ms backwards }
+    .pronto #tabs a[aria-current] { transition-delay: 0ms, 90ms, 0ms }
+    .pronto #pilula { transition: transform 240ms var(--anda), opacity 160ms ease }
+    .sep.on .cats, .sep.on .gr { animation: lado 240ms var(--sai) backwards }
+    #reservas { transform: scale(.96) } #reservas[open] { transform: none }
+    @starting-style { #reservas[open] { transform: scale(.96) } }
+    :is(.bt, .tema, #lang button, #tabs a):active { transform: scale(.96) }
+    .i-seta { transition: transform 160ms var(--sai) }
+    /* Claro/escuro: abre em círculo a partir do botão (as medidas vêm do script) */
+    .circulo :is(.bt, .tema, #lang button, #tabs a) { transition: none }
+    .circulo::view-transition-old(root) { animation: none }
+    .circulo::view-transition-new(root) { animation: none; mix-blend-mode: normal }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .bt.cheio:hover { background: #ecc066 } .bt:not(.cheio):hover, #tabs a:not([aria-current]):hover, .tema:hover { color: var(--ouro) }
+    .bt:hover .i-seta { transform: translateX(3px) }
+  }
 </style>
 </head>
 <body>
@@ -180,7 +219,7 @@ ${FONTES}
 <main id="menu">
 <div id="topo-menu">
 <div class="busca" role="search">${I("lupa")}<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Procurar no menu" aria-label="Procurar no menu"><button type="button" id="limpa" aria-label="Limpar a pesquisa" hidden>${I("fecha")}</button></div>
-<nav id="tabs" aria-label="Menu">${grupos.map(s => `<a href="#sep-${s.id}" data-s="${s.id}">${I(s.icon)}<span>${T(s.name, s.nameEn)}</span></a>`).join("")}</nav>
+<nav id="tabs" aria-label="Menu"><span id="pilula" aria-hidden="true"></span>${grupos.map(s => `<a href="#sep-${s.id}" data-s="${s.id}">${I(s.icon)}<span>${T(s.name, s.nameEn)}</span></a>`).join("")}</nav>
 </div>
 <section id="res" aria-live="polite" hidden></section>
 ${grupos.map((s, i) => `<section class="sep" id="sep-${s.id}" data-s="${s.id}">
@@ -205,13 +244,24 @@ ${grupos[i + 1] ? `<a class="bt prox" href="#sep-${grupos[i + 1].id}">${T(`Ver $
   bs.forEach(b => b.onclick = () => lang(b.dataset.l));
   try { if (localStorage.getItem("lang") === "en") lang("en") } catch {}
   // Claro ou escuro: a escolha fica guardada no aparelho
-  const temas = $(".tema");
+  const temas = $(".tema"), calmo = matchMedia("(prefers-reduced-motion: reduce)");
+  let ultima = null;
+  setTimeout(() => root.classList.remove("entrada"), 1600);
   const rotulo = () => { const en = root.dataset.l === "en", claro = root.dataset.t === "light"; temas.forEach(b => { b.title = claro ? (en ? "Dark mode" : "Modo escuro") : (en ? "Light mode" : "Modo claro"); b.setAttribute("aria-label", b.title) }) };
   temas.forEach(b => b.onclick = () => {
-    const t = root.dataset.t === "light" ? "dark" : "light"; root.dataset.t = t;
-    document.querySelector("meta[name=theme-color]").content = t === "light" ? "#f5f3f0" : "#151112";
+    const t = root.dataset.t === "light" ? "dark" : "light", foto = document.querySelector(t === "light" ? ".foto.clara" : ".foto.escura");
+    const muda = () => { root.dataset.t = t; document.querySelector("meta[name=theme-color]").content = t === "light" ? "#f5f3f0" : "#151112"; rotulo() };
     try { localStorage.setItem("festa-tema", t) } catch {}
-    rotulo();
+    root.classList.remove("entrada");
+    if (!document.startViewTransition) return muda();
+    // Espera um instante pela foto do outro modo, para não aparecer depois
+    foto.loading = "eager";
+    const c = b.getBoundingClientRect(), x = c.left + c.width / 2, y = c.top + c.height / 2, raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    if (!calmo.matches) root.classList.add("circulo");
+    const vt = document.startViewTransition(async () => { await Promise.race([foto.decode().catch(() => {}), new Promise(f => setTimeout(f, 400))]); muda() });
+    vt.ready.then(() => { if (!calmo.matches) root.animate({ clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + raio + "px at " + x + "px " + y + "px)"] }, { duration: 450, easing: "cubic-bezier(.77, 0, .175, 1)", pseudoElement: "::view-transition-new(root)" }) }).catch(() => {});
+    vt.finished.finally(() => { if (vt === ultima) root.classList.remove("circulo") });
+    ultima = vt;
   });
   bs.forEach(b => b.addEventListener("click", rotulo)); rotulo();
 
@@ -223,16 +273,24 @@ ${grupos[i + 1] ? `<a class="bt prox" href="#sep-${grupos[i + 1].id}">${T(`Ver $
   // Uma só navegação: os 5 separadores. Dentro de cada um está tudo à vista.
   root.classList.add("js");
   const menu = document.getElementById("menu"), q = document.getElementById("q"), res = document.getElementById("res"), limpa = document.getElementById("limpa");
-  const aoTopo = () => scrollTo({ top: Math.ceil(menu.getBoundingClientRect().top + scrollY), behavior: "instant" });
-  const mostra = () => {
+  const aoTopo = (suave) => scrollTo({ top: Math.ceil(menu.getBoundingClientRect().top + scrollY), behavior: suave ? "smooth" : "instant" });
+  const seps = $(".sep"), pilula = document.getElementById("pilula");
+  let atual = 0;
+  const mostra = (suave) => {
     const alvo = document.getElementById(location.hash.slice(1)), sep = alvo?.closest(".sep");
     const on = sep || document.querySelector(".sep");
     q.value = ""; procura();
     if (!on) return;
-    $(".sep").forEach(s => s.classList.toggle("on", s === on));
+    // O conteúdo entra do lado para onde a pílula anda
+    const i = seps.indexOf(on);
+    on.style.setProperty("--d", Math.sign(i - atual)); atual = i;
+    pilula.style.transform = "translateX(calc(" + i * 100 + "% + " + i + " * var(--vao)))";
+    seps.forEach(s => s.classList.toggle("on", s === on));
     $("#tabs a").forEach(a => a.dataset.s === on.dataset.s ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
-    if (alvo?.matches("article")) alvo.scrollIntoView(); else if (sep) aoTopo();
+    if (alvo?.matches("article")) alvo.scrollIntoView(); else if (sep) aoTopo(suave);
   };
+  // Da capa para o menu desce-se à vista, para se perceber onde ele está
+  document.querySelector(".capa .bt.cheio").onclick = e => { if (calmo.matches) return; e.preventDefault(); history.pushState(null, "", e.currentTarget.hash); mostra(true) };
   document.getElementById("tabs").onclick = e => { const a = e.target.closest("a"); if (a && a.hash === location.hash) { e.preventDefault(); mostra() } };
 
   // Pesquisa em todo o menu, sem ligar a acentos nem maiúsculas, nas duas línguas
@@ -259,7 +317,8 @@ ${grupos[i + 1] ? `<a class="bt prox" href="#sep-${grupos[i + 1].id}">${T(`Ver $
   q.onkeydown = e => { if (e.key === "Enter") q.blur(); if (e.key === "Escape") zera() };
   limpa.onclick = zera; res.onclick = e => { if (e.target.closest("button")) zera() };
   bs.forEach(b => b.addEventListener("click", procura));
-  addEventListener("hashchange", mostra); mostra();
+  addEventListener("hashchange", () => mostra()); mostra();
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("pronto")));
 </script>
 </body>
 </html>
