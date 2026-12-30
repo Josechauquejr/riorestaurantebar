@@ -110,8 +110,13 @@ ${FONTES}
   #reservas .bt { width: 100%; min-height: 54px; margin-top: 10px; font-size: 19px }
   #reservas .fechar { border-color: transparent; background: none; font-size: 16px; color: var(--suave) }
   .foto { width: 100vw; max-width: 1131px; margin-top: auto; display: block; height: auto; flex: none; aspect-ratio: 1131/625; object-fit: cover; object-position: 50% 0; mask: linear-gradient(transparent, #000 26%, #000 78%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect }
-  .foto.clara { mask: none }
-  @media (min-width: 1132px) { .foto.clara { mask: linear-gradient(90deg, transparent, #000 14%) } }
+  /* Modo claro: o fundo da foto é branco e, com multiply, fica da cor da página */
+  .foto.clara { mask: none; mix-blend-mode: multiply; aspect-ratio: 1400/1250; max-width: 640px; align-self: flex-start; margin-left: -24px }
+  @media (min-width: 900px) {
+    [data-t=light] .capa { padding-bottom: 56px } [data-t=light] .info { z-index: 1 }
+    .foto.clara { position: absolute; left: 0; bottom: 0; margin: 0; width: calc(78vw - 370px); max-width: 780px; mask: linear-gradient(90deg, #000 60%, transparent 66%) }
+    [data-t=light] .onda { mask: linear-gradient(90deg, transparent 36%, #000 62%) }
+  }
   .capa > .tema { position: absolute; z-index: 5; top: calc(8px + env(safe-area-inset-top, 0px)); left: 12px; background: none; color: var(--suave) }
   #lang { position: absolute; z-index: 5; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; display: flex }
   #lang button { background: none; border: 0; min-width: 44px; min-height: 40px; font-weight: 700; font-size: 14px; color: var(--suave) }
@@ -172,7 +177,7 @@ ${FONTES}
     <div class="botoes"><a class="bt cheio" href="#sep-${grupos[0]?.id}">${T("Ver o menu da festa", "See the party menu")}${I("seta")}</a><button type="button" class="bt reservar" aria-haspopup="dialog">${I("tel")}${T("Reservar mesas", "Book a table")}</button></div>
   </div>
   <img class="foto escura" src="/final-do-ano/champanhe.jpg" width="1131" height="625" alt="" loading="lazy">
-  <img class="foto clara" src="/final-do-ano/champanhe-clara.webp" width="1131" height="625" alt="" loading="lazy">
+  <img class="foto clara" src="/final-do-ano/champanhe-clara.webp" width="1400" height="1250" alt="" loading="lazy">
 </header>
 <main id="menu">
 <div id="topo-menu">
