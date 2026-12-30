@@ -102,6 +102,7 @@ ${FONTES}
   .botoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px }
   .bt { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 8px 4px; border-radius: 12px; border: 1px solid var(--ouro); text-decoration: none; font-weight: 700; font-size: clamp(13px, 3.8vw, 15px); text-align: center }
   .bt.cheio { grid-column: 1 / -1; border-color: var(--cheio); background: var(--cheio); color: #17110a; font-size: 17px }
+  .bt .res { text-align: left; line-height: 1.25 } .bt .res small { display: block; font-size: 13px; font-weight: 600 }
   .foto { width: 100vw; max-width: 1131px; margin-top: auto; display: block; height: auto; flex: none; aspect-ratio: 1131/625; object-fit: cover; object-position: 50% 0; mask: linear-gradient(transparent, #000 26%, #000 78%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect }
   .foto.clara { mask: none }
   @media (min-width: 1132px) { .foto.clara { mask: linear-gradient(90deg, transparent, #000 14%) } }
@@ -162,7 +163,7 @@ ${FONTES}
   <div class="info">
     <div class="linha"><div class="data"><b>31</b><div><span>DEZ</span><em>${T("DESDE 19H00", "FROM 19H00")}</em></div></div><img class="logo" src="/final-do-ano/rio-logo.png" width="800" height="504" alt="Summer Rio Restaurante e Bar"></div>
     <p class="prog">${T("Música ao vivo com banda e DJ", "Live music with band and DJ")}<br><span>${T("Welcome drink e fogo de artifício", "Welcome drink and fireworks")}</span></p>
-    <div class="botoes"><a class="bt cheio" href="#sep-${grupos[0]?.id}">${T("Ver o menu da festa", "See the party menu")}${I("seta")}</a><a class="bt" href="tel:+258850140636">${I("tel")}850140636</a><a class="bt" href="tel:+258874547559">${I("tel")}874547559</a></div>
+    <div class="botoes"><a class="bt cheio" href="#sep-${grupos[0]?.id}">${T("Ver o menu da festa", "See the party menu")}${I("seta")}</a><a class="bt" href="tel:+258850140636">${I("tel")}<span class="res">${T("Reservar mesas", "Book a table")}<small>850140636</small></span></a><a class="bt" href="tel:+258874547559">${I("tel")}<span class="res">${T("Reservar mesas", "Book a table")}<small>874547559</small></span></a></div>
   </div>
   <img class="foto escura" src="/final-do-ano/champanhe.jpg" width="1131" height="625" alt="" loading="lazy">
   <img class="foto clara" src="/final-do-ano/champanhe-clara.webp" width="1131" height="625" alt="" loading="lazy">
@@ -180,7 +181,7 @@ ${lista(c)}</article>`).join("\n")}</div>
 ${grupos[i + 1] ? `<a class="bt prox" href="#sep-${grupos[i + 1].id}">${T(`Ver ${grupos[i + 1].name.toLowerCase()}`, `See ${(grupos[i + 1].nameEn || grupos[i + 1].name).toLowerCase()}`)}${I("seta")}</a>` : ""}</section>`).join("\n")}
 </main>
 <footer><img class="logo" src="/final-do-ano/rio-logo.png" width="800" height="504" alt="Summer Rio Restaurante e Bar" loading="lazy">
-<div class="botoes"><a class="bt" href="tel:+258850140636">${I("tel")}850140636</a><a class="bt" href="tel:+258874547559">${I("tel")}874547559</a></div>
+<div class="botoes"><a class="bt" href="tel:+258850140636">${I("tel")}<span class="res">${T("Reservar mesas", "Book a table")}<small>850140636</small></span></a><a class="bt" href="tel:+258874547559">${I("tel")}<span class="res">${T("Reservar mesas", "Book a table")}<small>874547559</small></span></a></div>
 <div class="botoes"><a class="bt cheio" href="/final-do-ano/menu.pdf" download="Menu-Final-do-Ano-Rio.pdf">${I("baixar")}${T("Baixar menu em PDF", "Download menu (PDF, in Portuguese)")}</a></div></footer>
 <script>
   const root = document.documentElement, $ = s => [...document.querySelectorAll(s)], bs = $("#lang button");
